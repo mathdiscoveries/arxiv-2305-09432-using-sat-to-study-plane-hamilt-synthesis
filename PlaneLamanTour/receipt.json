@@ -1,0 +1,3345 @@
+{
+  "status": "PASS",
+  "verify_file": "PlaneLamanTour/Verify.lean",
+  "print_axioms_statements": 191,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "nat_truncating_sub",
+      "declaration": "PlaneLamanTour.IsLamanGraph",
+      "snippet": "H.card = 2 * n - 3 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "PlaneLamanTour.convexRot",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 207,
+      "kind": "nat_truncating_sub",
+      "declaration": "PlaneLamanTour.convexRot",
+      "snippet": "fun i => (List.finRange (n - 1)).map fun k =>",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 309,
+      "kind": "nat_truncating_sub",
+      "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
+      "snippet": "∀ H : Finset (Edge n), IsPlane (rotCross R) H → H.card ≤ 2 * n - 3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 254,
+      "kind": "nat_truncating_sub",
+      "declaration": "PlaneLamanTour.joinRot",
+      "snippet": "let w : Fin m₂ := ⟨v.val - m₁, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hv) v.isLt⟩",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "PlaneLamanTour.nextFin",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "PlaneLamanTour.treePathVec",
+      "details": [
+        "Exists.choose"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 10,
+    "exact_lean_claims": 10,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 10,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "PlaneLamanTour",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "PlaneLamanTour/Sanity.lean",
+  "source_files": 12,
+  "sources_sha256": "4fadbb174ac88b37dcf3b7be037794755736020ea8961d9a81b7d8c9872333b8",
+  "per_file_sha256": {
+    "PlaneLamanTour.lean": "a60458f33e1b63130defae98882e733b2b10f669f919ad750222674f01dd9ac9",
+    "PlaneLamanTour/ConvexSharpness.lean": "926fa2110ce194fe997b9d4262903a5e70f4782359c82adb2b435f057864b961",
+    "PlaneLamanTour/Defs.lean": "ccb33e5e81efcf3a0cd2eb87fe8691ba12ce5b21cfd10dd4c4122203792780c1",
+    "PlaneLamanTour/JoinAndOrder32.lean": "5d080d69a2c89b5eb061261eee7e5ea41e6253a36d3708d8cbe1cc75efdb2b92",
+    "PlaneLamanTour/LamanCompletion.lean": "56a78204e0bfaad3c9d13425db6f717bf0af7b9710da58b89179d984503f8112",
+    "PlaneLamanTour/LaminarTree.lean": "011f33a1fb48c52f0edc092bb0e4ebba090fd06bdfda1c257521d91dfce52576",
+    "PlaneLamanTour/RotationSys.lean": "8f1b8c33ca67f00cb6cc4beb2b661b8fa914e31f2a11234a56d77af2399a09fd",
+    "PlaneLamanTour/Sanity.lean": "8abfb96032a757a19ddc2ca918ec368110cb3663e9512d929e80c3f63883a274",
+    "PlaneLamanTour/SimpleGraphTreeBridge.lean": "ef2d6ffdc2e3968c7ec0b431dd39b8f3997e872da2835a3f2f2535e734796851",
+    "PlaneLamanTour/SmallCertificates.lean": "b2284100aed6da38ac9bb884d518d32b96bd8cded6931383a42caa843902f90b",
+    "PlaneLamanTour/SubtourDuality.lean": "26df0c6d4e0fa2c060eb97a26c7187413795fb45bbe9db2394915f16462c07e8",
+    "PlaneLamanTour/Verify.lean": "1d4cd30798cc0f046c2e0ffa7c6950cd9df8794569652356c8bb896adef81cee"
+  },
+  "inputs_sha256": {
+    "PlaneLamanTour/Verify.lean": "1d4cd30798cc0f046c2e0ffa7c6950cd9df8794569652356c8bb896adef81cee",
+    "PlaneLamanTour.lean": "a60458f33e1b63130defae98882e733b2b10f669f919ad750222674f01dd9ac9",
+    "PlaneLamanTour/ConvexSharpness.lean": "926fa2110ce194fe997b9d4262903a5e70f4782359c82adb2b435f057864b961",
+    "PlaneLamanTour/Defs.lean": "ccb33e5e81efcf3a0cd2eb87fe8691ba12ce5b21cfd10dd4c4122203792780c1",
+    "PlaneLamanTour/JoinAndOrder32.lean": "5d080d69a2c89b5eb061261eee7e5ea41e6253a36d3708d8cbe1cc75efdb2b92",
+    "PlaneLamanTour/LamanCompletion.lean": "56a78204e0bfaad3c9d13425db6f717bf0af7b9710da58b89179d984503f8112",
+    "PlaneLamanTour/LaminarTree.lean": "011f33a1fb48c52f0edc092bb0e4ebba090fd06bdfda1c257521d91dfce52576",
+    "PlaneLamanTour/RotationSys.lean": "8f1b8c33ca67f00cb6cc4beb2b661b8fa914e31f2a11234a56d77af2399a09fd",
+    "PlaneLamanTour/SimpleGraphTreeBridge.lean": "ef2d6ffdc2e3968c7ec0b431dd39b8f3997e872da2835a3f2f2535e734796851",
+    "PlaneLamanTour/SmallCertificates.lean": "b2284100aed6da38ac9bb884d518d32b96bd8cded6931383a42caa843902f90b",
+    "PlaneLamanTour/SubtourDuality.lean": "26df0c6d4e0fa2c060eb97a26c7187413795fb45bbe9db2394915f16462c07e8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ce1db9ddc9010e5516a6ff28b15c0b6c69772faaf12391ad8ef1f00b70f8da1e"
+  },
+  "per_file_code_signatures": {
+    "PlaneLamanTour.lean": {
+      "code_sha256": "8dfe0f54c8fe2cdc5842061266db72a445e304cbfdd6c6772a00f38ccf3dc67e",
+      "code_lines": 10,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/ConvexSharpness.lean": {
+      "code_sha256": "73af327faa1647109c66c0727e427d26ca587590c3d5c0aedc61d17ba2e7fcef",
+      "code_lines": 610,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          438,
+          false,
+          "mod_doc"
+        ],
+        [
+          438,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "mod_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/Defs.lean": {
+      "code_sha256": "ecc59419fbd0de22ae3d8d9356d13aeeaa986032e98ea40c942cd018bb91b4a1",
+      "code_lines": 155,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/JoinAndOrder32.lean": {
+      "code_sha256": "5958fd5e608fd3bfb5b09afbb79a1ed3830b1473946e69492187009cc8f8d20a",
+      "code_lines": 1873,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "mod_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          1095,
+          false,
+          "mod_doc"
+        ],
+        [
+          1095,
+          false,
+          "decl_doc"
+        ],
+        [
+          1097,
+          false,
+          "decl_doc"
+        ],
+        [
+          1119,
+          false,
+          "decl_doc"
+        ],
+        [
+          1319,
+          false,
+          "mod_doc"
+        ],
+        [
+          1860,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/LamanCompletion.lean": {
+      "code_sha256": "07de611474476e5abd262f37ae35701fc162144968ad3a25b47ea0813f91c58f",
+      "code_lines": 998,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "mod_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          966,
+          false,
+          "mod_doc"
+        ],
+        [
+          966,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/LaminarTree.lean": {
+      "code_sha256": "19bd3fc8934375e033a7bce442fdfe11ef0c3d3b88769287f550fe0d2bf8a681",
+      "code_lines": 1475,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          61,
+          false,
+          "mod_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "mod_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "mod_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          1082,
+          false,
+          "mod_doc"
+        ],
+        [
+          1082,
+          false,
+          "decl_doc"
+        ],
+        [
+          1169,
+          false,
+          "decl_doc"
+        ],
+        [
+          1331,
+          false,
+          "mod_doc"
+        ],
+        [
+          1331,
+          false,
+          "decl_doc"
+        ],
+        [
+          1451,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/RotationSys.lean": {
+      "code_sha256": "d984713f54fc5c480f0695af95919c9c250c6d5bcf8d40a1d529ddb42e7b229d",
+      "code_lines": 3943,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "mod_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          558,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          602,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "decl_doc"
+        ],
+        [
+          720,
+          false,
+          "decl_doc"
+        ],
+        [
+          832,
+          false,
+          "mod_doc"
+        ],
+        [
+          832,
+          false,
+          "decl_doc"
+        ],
+        [
+          845,
+          false,
+          "decl_doc"
+        ],
+        [
+          853,
+          false,
+          "decl_doc"
+        ],
+        [
+          856,
+          false,
+          "decl_doc"
+        ],
+        [
+          859,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          940,
+          false,
+          "decl_doc"
+        ],
+        [
+          1098,
+          false,
+          "mod_doc"
+        ],
+        [
+          1098,
+          false,
+          "decl_doc"
+        ],
+        [
+          1116,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1220,
+          false,
+          "mod_doc"
+        ],
+        [
+          1220,
+          false,
+          "decl_doc"
+        ],
+        [
+          1223,
+          false,
+          "decl_doc"
+        ],
+        [
+          1226,
+          false,
+          "decl_doc"
+        ],
+        [
+          1447,
+          false,
+          "decl_doc"
+        ],
+        [
+          1517,
+          false,
+          "decl_doc"
+        ],
+        [
+          1585,
+          false,
+          "decl_doc"
+        ],
+        [
+          1647,
+          false,
+          "mod_doc"
+        ],
+        [
+          1659,
+          false,
+          "decl_doc"
+        ],
+        [
+          1661,
+          false,
+          "decl_doc"
+        ],
+        [
+          1663,
+          false,
+          "decl_doc"
+        ],
+        [
+          1850,
+          false,
+          "decl_doc"
+        ],
+        [
+          1900,
+          false,
+          "decl_doc"
+        ],
+        [
+          1956,
+          false,
+          "decl_doc"
+        ],
+        [
+          2145,
+          false,
+          "decl_doc"
+        ],
+        [
+          2240,
+          false,
+          "decl_doc"
+        ],
+        [
+          2519,
+          false,
+          "decl_doc"
+        ],
+        [
+          2528,
+          false,
+          "decl_doc"
+        ],
+        [
+          2925,
+          false,
+          "decl_doc"
+        ],
+        [
+          3378,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/Sanity.lean": {
+      "code_sha256": "c6244473fbba8c232b478ae1319eafe7f44404f26d6ae8db695cf1db48bcdde5",
+      "code_lines": 721,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "mod_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          551,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          560,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          585,
+          false,
+          "mod_doc"
+        ],
+        [
+          585,
+          false,
+          "decl_doc"
+        ],
+        [
+          671,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ],
+        [
+          717,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/SimpleGraphTreeBridge.lean": {
+      "code_sha256": "b116bf4894ca4e172b0c025c0402d01d83eadffb4c0432ddabe8b7760ed437ec",
+      "code_lines": 957,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/SmallCertificates.lean": {
+      "code_sha256": "c714824e02060e8c06dbe2c1334cf8c466382c56c81ce52956e8aa4c324b8ff7",
+      "code_lines": 734,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "mod_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          439,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/SubtourDuality.lean": {
+      "code_sha256": "06baa24665f9dad7c41bf6543daeea37460f5ba6244ed830ef5ea51e04afcca2",
+      "code_lines": 2199,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "mod_doc"
+        ],
+        [
+          608,
+          false,
+          "decl_doc"
+        ],
+        [
+          782,
+          false,
+          "decl_doc"
+        ],
+        [
+          797,
+          false,
+          "mod_doc"
+        ],
+        [
+          797,
+          false,
+          "decl_doc"
+        ],
+        [
+          1485,
+          false,
+          "mod_doc"
+        ],
+        [
+          1485,
+          false,
+          "decl_doc"
+        ],
+        [
+          1582,
+          false,
+          "decl_doc"
+        ],
+        [
+          1777,
+          false,
+          "decl_doc"
+        ],
+        [
+          2010,
+          false,
+          "mod_doc"
+        ],
+        [
+          2010,
+          false,
+          "decl_doc"
+        ],
+        [
+          2187,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PlaneLamanTour/Verify.lean": {
+      "code_sha256": "f44069ea0f2774bc99f0786411aab53d9500ed70ebb7ab7884a0444ea8685e43",
+      "code_lines": 194,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ce1db9ddc9010e5516a6ff28b15c0b6c69772faaf12391ad8ef1f00b70f8da1e",
+    "lakefile.toml": "02804e37dfe63e3b60b1788f6f08d62615b78ec3322a9cf4cbc46dd8396e4bcf"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "PlaneLamanTour.Sanity.test_isTour_neg",
+      "PlaneLamanTour.Sanity.test_restrictRot_neg",
+      "PlaneLamanTour.Sanity.witness_small_orders_3_4_5",
+      "PlaneLamanTour.Sanity.test_a8Rot_neg",
+      "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5A",
+      "PlaneLamanTour.Sanity.test_treePathVec_pos",
+      "PlaneLamanTour.Sanity.test_isSubtourFeasible_neg",
+      "PlaneLamanTour.Sanity.test_badRot5A_pos",
+      "PlaneLamanTour.Sanity.test_strictUncrossing_neg",
+      "PlaneLamanTour.Sanity.test_isSubtourExact_neg",
+      "PlaneLamanTour.Sanity.test_rotCross_twistedRot_neg",
+      "PlaneLamanTour.Sanity.test_predOfSuccAbove_neg",
+      "PlaneLamanTour.Sanity.test_isPlane_neg",
+      "PlaneLamanTour.Sanity.witness_convex_sharpness_2n_minus_3",
+      "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_neg",
+      "PlaneLamanTour.Sanity.test_edgeCost_pos",
+      "PlaneLamanTour.Sanity.test_cutEdges_neg",
+      "PlaneLamanTour.Sanity.test_rotEquiv_neg",
+      "PlaneLamanTour.Sanity.test_edgeCost_neg",
+      "PlaneLamanTour.Sanity.test_nextFin_tour_pos",
+      "PlaneLamanTour.Sanity.test_cut_pos",
+      "PlaneLamanTour.Sanity.test_mkEdge_neg",
+      "PlaneLamanTour.Sanity.test_isLamanGraph_neg_card",
+      "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad4",
+      "PlaneLamanTour.Sanity.test_rotCross_quadRot_neg",
+      "PlaneLamanTour.Sanity.test_d6Rot_neg",
+      "PlaneLamanTour.Sanity.witness_order_ge_32",
+      "PlaneLamanTour.Sanity.test_reverseRot_neg",
+      "PlaneLamanTour.Sanity.test_treePathDist_neg",
+      "PlaneLamanTour.Sanity.witness_twistedRot",
+      "PlaneLamanTour.Sanity.test_rotSys_defs_pos",
+      "PlaneLamanTour.Sanity.test_nextFin_neg",
+      "PlaneLamanTour.Sanity.test_restrictRot_pos",
+      "PlaneLamanTour.Sanity.witness_subtourExact_minTour_extends_to_plane_laman",
+      "PlaneLamanTour.Sanity.test_isPlane_pos",
+      "PlaneLamanTour.Sanity.test_subRotIso_neg",
+      "PlaneLamanTour.Sanity.test_star_neg",
+      "PlaneLamanTour.Sanity.test_cutVec_neg",
+      "PlaneLamanTour.Sanity.witness_rotCross_isSimpleCrossingRel",
+      "PlaneLamanTour.Sanity.test_strictUncrossing_pos",
+      "PlaneLamanTour.Sanity.test_isSubtourFeasible_pos",
+      "PlaneLamanTour.Sanity.test_edgeDisjoint_pos",
+      "PlaneLamanTour.Sanity.test_isSubtourExact_pos",
+      "PlaneLamanTour.Sanity.test_mkEdge_pos",
+      "PlaneLamanTour.Sanity.witness_tightPath_laman_completion",
+      "PlaneLamanTour.Sanity.test_badRot5B_pos",
+      "PlaneLamanTour.Sanity.test_edgeDisjoint_neg",
+      "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_pos",
+      "PlaneLamanTour.Sanity.test_joinRot_disjoint_neg",
+      "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5B",
+      "PlaneLamanTour.Sanity.test_d6Rot_pos",
+      "PlaneLamanTour.Sanity.test_a8Rot_pos",
+      "PlaneLamanTour.Sanity.test_isLamanGraph_neg_hereditary",
+      "PlaneLamanTour.Sanity.witness_join_preserves",
+      "PlaneLamanTour.Sanity.test_star_and_induced_pos",
+      "PlaneLamanTour.Sanity.test_isLamanGraph_pos",
+      "PlaneLamanTour.Sanity.test_isMinCostTour_pos",
+      "PlaneLamanTour.Sanity.test_isMinCostTour_neg",
+      "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg",
+      "PlaneLamanTour.Sanity.test_induced_neg",
+      "PlaneLamanTour.Sanity.test_isValidRotSys_neg",
+      "PlaneLamanTour.Sanity.test_isCyclicShift_neg",
+      "PlaneLamanTour.Sanity.test_treePathVec_neg"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 21,
+    "negative_tests": 34,
+    "errors": []
+  },
+  "declarations_verified": 191,
+  "axioms_stdout_sha256": "3767827c4ad4e71d4c5d36203e9e78d88505a36dbc90492e65f500dc26e24405",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "PlaneLamanTour.isCyclicShift_iff_isRotated": "∀ {α : Type} {l₁ l₂ : List α}, Iff (PlaneLamanTour.IsCyclicShift l₁ l₂) (l₁.IsRotated l₂)",
+      "PlaneLamanTour.mkEdge_symm": "∀ {n : Nat} (a b : Fin n) (h : Ne a b), Eq (PlaneLamanTour.mkEdge a b h) (PlaneLamanTour.mkEdge b a ⋯)",
+      "PlaneLamanTour.edgeCost_symm": "∀ {n : Nat} (w : PlaneLamanTour.Edge n → Real) (a b : Fin n),   Eq (PlaneLamanTour.edgeCost w a b) (PlaneLamanTour.edgeCost w b a)",
+      "PlaneLamanTour.edgeCost_self": "∀ {n : Nat} (w : PlaneLamanTour.Edge n → Real) (a : Fin n), Eq (PlaneLamanTour.edgeCost w a a) 0",
+      "PlaneLamanTour.edgeCost_edge": "∀ {n : Nat} (w : PlaneLamanTour.Edge n → Real) (e : PlaneLamanTour.Edge n),   Eq (PlaneLamanTour.edgeCost w e.val.fst e.val.snd) (w e)",
+      "PlaneLamanTour.cutVec_eq_ite": "∀ {n : Nat} (S : Finset (Fin n)) (e : PlaneLamanTour.Edge n),   Eq (PlaneLamanTour.cutVec S e)     (ite (Ne (SetLike.instMembership.mem S e.val.fst) (SetLike.instMembership.mem S e.val.snd)) 1 0)",
+      "PlaneLamanTour.cutVec_mkEdge": "∀ {n : Nat} (S : Finset (Fin n)) (a b : Fin n) (h : Ne a b),   Eq (PlaneLamanTour.cutVec S (PlaneLamanTour.mkEdge a b h))     (ite (Ne (SetLike.instMembership.mem S a) (SetLike.instMembership.mem S b)) 1 0)",
+      "PlaneLamanTour.edgeCost_cutVec": "∀ {n : Nat} (S : Finset (Fin n)) (a b : Fin n),   Eq (PlaneLamanTour.edgeCost (PlaneLamanTour.cutVec S) a b)     (ite (Ne (SetLike.instMembership.mem S a) (SetLike.instMembership.mem S b)) 1 0)",
+      "PlaneLamanTour.cutVec_compl": "∀ {n : Nat} (S : Finset (Fin n)),   Eq (PlaneLamanTour.cutVec (Finset.instSDiff.sdiff Finset.univ S)) (PlaneLamanTour.cutVec S)",
+      "PlaneLamanTour.cutVec_empty": "∀ {n : Nat}, Eq (PlaneLamanTour.cutVec Finset.instEmptyCollection.emptyCollection) 0",
+      "PlaneLamanTour.cutVec_univ": "∀ {n : Nat}, Eq (PlaneLamanTour.cutVec Finset.univ) 0",
+      "PlaneLamanTour.card_nonroot": "∀ {n : Nat} [inst : NeZero n], Eq PlaneLamanTour.nonroot.card (instHSub.hSub n 1)",
+      "PlaneLamanTour.zero_notMem_nonroot": "∀ {n : Nat} [inst : NeZero n], Not (SetLike.instMembership.mem PlaneLamanTour.nonroot 0)",
+      "PlaneLamanTour.mem_nonroot_iff": "∀ {n : Nat} [inst : NeZero n] {i : Fin n}, Iff (SetLike.instMembership.mem PlaneLamanTour.nonroot i) (Ne i 0)",
+      "PlaneLamanTour.nonroot_mem_pendantSplits": "∀ {n : Nat} [inst : NeZero n], SetLike.instMembership.mem PlaneLamanTour.pendantSplits PlaneLamanTour.nonroot",
+      "PlaneLamanTour.singleton_mem_pendantSplits": "∀ {n : Nat} [inst : NeZero n] {i : Fin n},   Ne i 0 → SetLike.instMembership.mem PlaneLamanTour.pendantSplits (Finset.instSingleton.singleton i)",
+      "PlaneLamanTour.nonroot_mem_allSplits": "∀ {n : Nat} [inst : NeZero n] (𝒯 : Finset (Finset (Fin n))),   SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) PlaneLamanTour.nonroot",
+      "PlaneLamanTour.singleton_mem_allSplits": "∀ {n : Nat} [inst : NeZero n] (𝒯 : Finset (Finset (Fin n))) {i : Fin n},   Ne i 0 → SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) (Finset.instSingleton.singleton i)",
+      "PlaneLamanTour.mem_allSplits_subset_nonroot": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {s : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s → Finset.instPartialOrder.le s PlaneLamanTour.nonroot",
+      "PlaneLamanTour.zero_notMem_of_mem_allSplits": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {s : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s → Not (SetLike.instMembership.mem s 0)",
+      "PlaneLamanTour.mem_allSplits_nonempty": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         ∀ {s : Finset (Fin n)}, SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s → s.Nonempty",
+      "PlaneLamanTour.allSplits_laminar": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {A B : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) A →         SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) B →           Or (Disjoint A B) (Or (Finset.instPartialOrder.le A B) (Finset.instPartialOrder.le B A))",
+      "PlaneLamanTour.card_pendantSplits": "∀ {n : Nat} [inst : NeZero n], instLENat.le 3 n → Eq PlaneLamanTour.pendantSplits.card n",
+      "PlaneLamanTour.disjoint_pendantSplits_internal": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 → Disjoint PlaneLamanTour.pendantSplits 𝒯",
+      "PlaneLamanTour.card_allSplits": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 → Eq (PlaneLamanTour.allSplits 𝒯).card (instHAdd.hAdd n 𝒯.card)",
+      "PlaneLamanTour.exists_minimal_strictSuperset": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {s : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s →         Ne s PlaneLamanTour.nonroot →           Exists fun P =>             And (SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) P)               (And (Finset.instPartialOrder.lt s P)                 (∀ (t : Finset (Fin n)),                   SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) t →                     Finset.instPartialOrder.lt s t → Finset.instPartialOrder.le P t))",
+      "PlaneLamanTour.exists_child_containing": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {U : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) U →         instLENat.le 2 U.card →           ∀ {x : Fin n},             SetLike.instMembership.mem U x →               Exists fun c =>                 And (SetLike.instMembership.mem (PlaneLamanTour.children 𝒯 U) c) (SetLike.instMembership.mem c x)",
+      "PlaneLamanTour.children_pairwise_disjoint": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {U : Finset (Fin n)}, (Finset.instSetLike.coe (PlaneLamanTour.children 𝒯 U)).PairwiseDisjoint id",
+      "PlaneLamanTour.biUnion_children": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {U : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) U →         instLENat.le 2 U.card → Eq ((PlaneLamanTour.children 𝒯 U).biUnion id) U",
+      "PlaneLamanTour.card_children_ge_two": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {U : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) U →         instLENat.le 2 U.card → instLENat.le 2 (PlaneLamanTour.children 𝒯 U).card",
+      "PlaneLamanTour.mem_children_iff_minimal_superset": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {c U : Finset (Fin n)},       SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) c →         SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) U →           Iff (SetLike.instMembership.mem (PlaneLamanTour.children 𝒯 U) c)             (And (Finset.instPartialOrder.lt c U)               (∀ (t : Finset (Fin n)),                 SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) t →                   Finset.instPartialOrder.lt c t → Finset.instPartialOrder.le U t))",
+      "PlaneLamanTour.exists_dual_coord": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         ∀ {s : Finset (Fin n)},           SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s →             Exists fun φ =>               And (Eq (LinearMap.instFunLike.coe φ (PlaneLamanTour.cutVec s)) 1)                 (∀ (t : Finset (Fin n)),                   SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) t →                     Ne t s → Eq (LinearMap.instFunLike.coe φ (PlaneLamanTour.cutVec t)) 0)",
+      "PlaneLamanTour.cutVec_linearIndependent": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 → LinearIndependent Real fun s => PlaneLamanTour.cutVec s.val",
+      "PlaneLamanTour.card_internalNodes": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 → Eq (PlaneLamanTour.internalNodes 𝒯).card (instHAdd.hAdd 1 𝒯.card)",
+      "PlaneLamanTour.biUnion_children_internalNodes": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         Eq ((PlaneLamanTour.internalNodes 𝒯).biUnion (PlaneLamanTour.children 𝒯))           ((PlaneLamanTour.allSplits 𝒯).erase PlaneLamanTour.nonroot)",
+      "PlaneLamanTour.children_disjoint_of_ne": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     (Finset.instSetLike.coe (PlaneLamanTour.internalNodes 𝒯)).PairwiseDisjoint (PlaneLamanTour.children 𝒯)",
+      "PlaneLamanTour.sum_card_children": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         Eq ((PlaneLamanTour.internalNodes 𝒯).sum fun U => (PlaneLamanTour.children 𝒯 U).card)           (instHAdd.hAdd (instHSub.hSub n 1) 𝒯.card)",
+      "PlaneLamanTour.laminar_card_le": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))}, PlaneLamanTour.IsLaminar 𝒯 → instLENat.le 𝒯.card (instHSub.hSub n 3)",
+      "PlaneLamanTour.exists_node_three_children": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         instLTNat.lt 𝒯.card (instHSub.hSub n 3) →           Exists fun U =>             And (SetLike.instMembership.mem (PlaneLamanTour.internalNodes 𝒯) U)               (instLENat.le 3 (PlaneLamanTour.children 𝒯 U).card)",
+      "PlaneLamanTour.exists_balanced_splits_of_nonmaximal": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         instLTNat.lt 𝒯.card (instHSub.hSub n 3) →           Exists fun r =>             Exists fun _hr =>               Exists fun pairSplit =>                 And                   (∀ (i j : Fin r),                     instLTFin.lt i j →                       And (PlaneLamanTour.IsInternalSplit (pairSplit i j))                         (And (Not (SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) (pairSplit i j)))                           (PlaneLamanTour.IsLaminar (Finset.instInsert.insert (pairSplit i j) 𝒯))))                   (SetLike.instMembership.mem (PlaneLamanTour.laminarSpace 𝒯)                     (Finset.univ.sum fun i =>                       (Finset.filter (fun j => instLTFin.lt i j) Finset.univ).sum fun j =>                         PlaneLamanTour.cutVec (pairSplit i j)))",
+      "PlaneLamanTour.laminar_card_le_general": "∀ {α : Type} [inst : DecidableEq α] {K : Finset α},   instLENat.le 2 K.card →     ∀ (k₀ : α),       SetLike.instMembership.mem K k₀ →         ∀ {ℱ : Finset (Finset α)},           (∀ (S : Finset α),               SetLike.instMembership.mem ℱ S →                 And (Finset.instPartialOrder.le S (K.erase k₀))                   (And (instLENat.le 2 S.card) (instLENat.le S.card (instHSub.hSub K.card 2)))) →             (∀ (A : Finset α),                 SetLike.instMembership.mem ℱ A →                   ∀ (B : Finset α),                     SetLike.instMembership.mem ℱ B →                       Or (Disjoint A B) (Or (Finset.instPartialOrder.le A B) (Finset.instPartialOrder.le B A))) →               instLENat.le ℱ.card (instHSub.hSub K.card 3)",
+      "PlaneLamanTour.finrank_restrict_laminarSpace_le": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ (K : Finset (Fin n)),       instLENat.le 2 K.card →         instLENat.le           (Module.finrank Real             (Subtype fun x =>               SetLike.instMembership.mem                 ((LinearMap.funLeft Real Real fun e => e.val).comp (PlaneLamanTour.laminarSpace 𝒯).subtype).range x))           (instHSub.hSub (instHMul.hMul 2 K.card) 3)",
+      "PlaneLamanTour.laminarDist_four_point": "∀ {n : Nat} [inst : NeZero n] {𝒯 : Finset (Finset (Fin n))},   PlaneLamanTour.IsLaminar 𝒯 →     ∀ {len : Finset (Fin n) → Real},       (∀ (S : Finset (Fin n)), SetLike.instMembership.mem 𝒯 S → Real.instLE.le 0 (len S)) →         ∀ {e₁ e₂ : PlaneLamanTour.Edge n},           PlaneLamanTour.edgeDisjoint e₁ e₂ →             Real.instLE.le (instHAdd.hAdd (PlaneLamanTour.laminarDist 𝒯 len e₁) (PlaneLamanTour.laminarDist 𝒯 len e₂))               (Real.instMax.max                 (instHAdd.hAdd (PlaneLamanTour.edgeCost (PlaneLamanTour.laminarDist 𝒯 len) e₁.val.fst e₂.val.fst)                   (PlaneLamanTour.edgeCost (PlaneLamanTour.laminarDist 𝒯 len) e₁.val.snd e₂.val.snd))                 (instHAdd.hAdd (PlaneLamanTour.edgeCost (PlaneLamanTour.laminarDist 𝒯 len) e₁.val.fst e₂.val.snd)                   (PlaneLamanTour.edgeCost (PlaneLamanTour.laminarDist 𝒯 len) e₁.val.snd e₂.val.fst)))",
+      "PlaneLamanTour.laminar_tight_isPlane": "∀ {n : Nat} [inst : NeZero n] {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop},   PlaneLamanTour.IsSimpleCrossingRel cross →     ∀ {w : PlaneLamanTour.Edge n → Real},       PlaneLamanTour.StrictUncrossing cross w →         ∀ {𝒯 : Finset (Finset (Fin n))},           PlaneLamanTour.IsLaminar 𝒯 →             ∀ {len : Finset (Fin n) → Real},               (∀ (S : Finset (Fin n)), SetLike.instMembership.mem 𝒯 S → Real.instLE.le 0 (len S)) →                 (∀ (e : PlaneLamanTour.Edge n), Real.instLE.le (PlaneLamanTour.laminarDist 𝒯 len e) (w e)) →                   ∀ {H : Finset (PlaneLamanTour.Edge n)},                     (∀ (e : PlaneLamanTour.Edge n),                         SetLike.instMembership.mem H e → Eq (PlaneLamanTour.laminarDist 𝒯 len e) (w e)) →                       PlaneLamanTour.IsPlane cross H",
+      "PlaneLamanTour.treePath_isPath": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree) (u v : W),   (PlaneLamanTour.treePath hTree u v).IsPath",
+      "PlaneLamanTour.treePath_unique": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree) {u v : W}   {p : G.Walk u v}, p.IsPath → Eq p (PlaneLamanTour.treePath hTree u v)",
+      "PlaneLamanTour.treePath_self": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree) (u : W),   Eq (PlaneLamanTour.treePath hTree u u) SimpleGraph.Walk.nil",
+      "PlaneLamanTour.walk_head?_support": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] {a b : W} (q : G.Walk a b),   Eq q.support.head? (Option.some a)",
+      "PlaneLamanTour.walk_eq_cons_of_ne": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] {a b : W} (q : G.Walk a b),   Ne a b → Exists fun w => Exists fun h => Exists fun q' => Eq q (SimpleGraph.Walk.cons h q')",
+      "PlaneLamanTour.length_takeUntil_add_dropUntil": "∀ {W : Type} [Fintype W] [inst : DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] {a b : W} (q : G.Walk a b)   {x : W} (hx : List.instMembership.mem q.support x),   Eq (instHAdd.hAdd (q.takeUntil x hx).length (q.dropUntil x hx).length) q.length",
+      "PlaneLamanTour.mem_support_takeUntil_of_length_le": "∀ {W : Type} [Fintype W] [inst : DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] {a b : W} (q : G.Walk a b)   (x y : W) (hx : List.instMembership.mem q.support x) (hy : List.instMembership.mem q.support y),   instLENat.le (q.takeUntil x hx).length (q.takeUntil y hy).length →     List.instMembership.mem (q.takeUntil y hy).support x",
+      "PlaneLamanTour.edgeSide_adj_iff": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree) (r : W)   (te : Sym2 W) {u v : W},   G.Adj u v →     Iff (Ne (PlaneLamanTour.edgeSide hTree r te u) (PlaneLamanTour.edgeSide hTree r te v)) (Eq (Sym2.mk u v) te)",
+      "PlaneLamanTour.mem_treePath_edges_iff_edgeSide_ne": "∀ {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree) (r : W)   (te : Sym2 W) (x y : W),   Iff (List.instMembership.mem (PlaneLamanTour.treePath hTree x y).edges te)     (Ne (PlaneLamanTour.edgeSide hTree r te x) (PlaneLamanTour.edgeSide hTree r te y))",
+      "PlaneLamanTour.exists_deg_one_away_from": "∀ {W : Type} [inst : Fintype W] [DecidableEq W] {G : SimpleGraph W} [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree)   {u v : W},   G.Adj u v →     (∀ (x : W), Or (Eq (G.degree x) 1) (instLENat.le 2 (G.degree x))) →       Exists fun z =>         And (Eq (G.degree z) 1) (Not (List.instMembership.mem (PlaneLamanTour.treePath hTree v z).support u))",
+      "PlaneLamanTour.treePathVec_eq_cutVec_splitOfEdge": "∀ {n : Nat} [inst : NeZero n] {W : Type} [inst_1 : Fintype W] [inst_2 : DecidableEq W] {G : SimpleGraph W}   [inst_3 : DecidableRel G.Adj] (hTree : G.IsTree) (leaf : Function.Embedding (Fin n) W) (e : PlaneLamanTour.Edge n)   (te : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x),   Eq (PlaneLamanTour.treePathVec hTree leaf e te) (PlaneLamanTour.cutVec (PlaneLamanTour.splitOfEdge hTree leaf te) e)",
+      "PlaneLamanTour.edge_parent_child": "∀ {W : Type} [inst : Fintype W] [DecidableEq W] {G : SimpleGraph W} [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree)   (r : W) (te : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x),   Exists fun u =>     Exists fun v =>       And (G.Adj u v)         (And (Eq (Sym2.mk u v) te.val)           (And (Not (PlaneLamanTour.edgeSide hTree r te.val u))             (And (PlaneLamanTour.edgeSide hTree r te.val v)               (∀ (x : W),                 Iff (PlaneLamanTour.edgeSide hTree r te.val x)                   (Not (List.instMembership.mem (PlaneLamanTour.treePath hTree v x).support u))))))",
+      "PlaneLamanTour.simpleGraph_tree_to_laminar": "∀ {n : Nat} [inst : NeZero n] {W : Type} [inst_1 : Fintype W] [inst_2 : DecidableEq W] {G : SimpleGraph W}   [inst_3 : DecidableRel G.Adj],   instLENat.le 3 n →     ∀ (hTree : G.IsTree) (leaf : Function.Embedding (Fin n) W),       (∀ (i : Fin n), Eq (G.degree (Function.instFunLikeEmbedding.coe leaf i)) 1) →         (∀ (v : W),             Not (Set.instMembership.mem (Set.range (Function.instFunLikeEmbedding.coe leaf)) v) → Eq (G.degree v) 3) →           ∀ (len : (Subtype fun x => SetLike.instMembership.mem G.edgeFinset x) → Real),             (∀ (te : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x),                 (∀ (i : Fin n), Not (SetLike.instMembership.mem te.val (Function.instFunLikeEmbedding.coe leaf i))) →                   Real.instLE.le 0 (len te)) →               Exists fun 𝒯 =>                 Exists fun _h𝒯 =>                   Exists fun len' =>                     Exists fun _hlen' =>                       Exists fun eMap =>                         And                           (∀ (e : PlaneLamanTour.Edge n)                             (te : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x),                             Eq (PlaneLamanTour.treePathVec hTree leaf e te)                               (PlaneLamanTour.cutVec (EquivLike.toFunLike.coe eMap te).val e))                           (∀ (e : PlaneLamanTour.Edge n),                             Eq (PlaneLamanTour.treePathDist hTree leaf len e) (PlaneLamanTour.laminarDist 𝒯 len' e))",
+      "PlaneLamanTour.exists_in_box_avoiding_subspaces": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] (x₀ : ι → Real) {r : Real},   Real.instLT.lt 0 r →     ∀ (S : Finset (Submodule Real (ι → Real))),       (∀ (U : Submodule Real (ι → Real)), SetLike.instMembership.mem S U → Ne U Submodule.instTop.top) →         Exists fun x =>           And (∀ (i : ι), Real.instLT.lt (abs (instHSub.hSub (x i) (x₀ i))) r)             (∀ (U : Submodule Real (ι → Real)), SetLike.instMembership.mem S U → Not (SetLike.instMembership.mem U x))",
+      "PlaneLamanTour.laminarDist_mem_laminarSpace": "∀ {n : Nat} [inst : NeZero n] (𝒯 : Finset (Finset (Fin n))) (len : Finset (Fin n) → Real),   SetLike.instMembership.mem (PlaneLamanTour.laminarSpace 𝒯) (PlaneLamanTour.laminarDist 𝒯 len)",
+      "PlaneLamanTour.laminarSpace_exists_coords": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         Exists fun coord =>           And             (∀ (s : Finset (Fin n)),               SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s →                 ∀ (t : Finset (Fin n)),                   SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) t →                     Eq (LinearMap.instFunLike.coe (coord s) (PlaneLamanTour.cutVec t)) (ite (Eq t s) 1 0))             (And               (∀ (d : PlaneLamanTour.Edge n → Real),                 SetLike.instMembership.mem (PlaneLamanTour.laminarSpace 𝒯) d →                   Eq (PlaneLamanTour.laminarDist 𝒯 fun s => LinearMap.instFunLike.coe (coord s) d) d)               (∀ (len : Finset (Fin n) → Real) (s : Finset (Fin n)),                 SetLike.instMembership.mem (PlaneLamanTour.allSplits 𝒯) s →                   Eq (LinearMap.instFunLike.coe (coord s) (PlaneLamanTour.laminarDist 𝒯 len)) (len s)))",
+      "PlaneLamanTour.finrank_laminarSpace": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (PlaneLamanTour.laminarSpace 𝒯) x))           (instHAdd.hAdd n 𝒯.card)",
+      "PlaneLamanTour.exists_linear_right_inverse": "∀ {ι κ : Type} [Fintype ι] [inst : Fintype κ] [DecidableEq ι] [DecidableEq κ] {R : ι → κ → Real},   LinearIndependent Real R →     Exists fun Ψ =>       ∀ (y : ι → Real) (i : ι),         Eq (Finset.univ.sum fun k => instHMul.hMul (LinearMap.instFunLike.coe Ψ y k) (R i k)) (y i)",
+      "PlaneLamanTour.laminar_tightPath_laman_completion": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop},       PlaneLamanTour.IsSimpleCrossingRel cross →         ∀ {w : PlaneLamanTour.Edge n → Real},           PlaneLamanTour.StrictUncrossing cross w →             ∀ {𝒯₀ : Finset (Finset (Fin n))},               PlaneLamanTour.IsLaminar 𝒯₀ →                 ∀ {len₀ : Finset (Fin n) → Real},                   (∀ (S : Finset (Fin n)), SetLike.instMembership.mem 𝒯₀ S → Real.instLE.le 0 (len₀ S)) →                     (∀ (e : PlaneLamanTour.Edge n), Real.instLE.le (PlaneLamanTour.laminarDist 𝒯₀ len₀ e) (w e)) →                       ∀ (F : Finset (PlaneLamanTour.Edge n)),                         (∀ (e : PlaneLamanTour.Edge n),                             SetLike.instMembership.mem F e → Eq (PlaneLamanTour.laminarDist 𝒯₀ len₀ e) (w e)) →                           (LinearIndependent Real fun e s => PlaneLamanTour.cutVec s.val e.val) →                             Exists fun H =>                               And (Finset.instPartialOrder.le F H)                                 (And (PlaneLamanTour.IsPlane cross H) (PlaneLamanTour.IsLamanGraph H))",
+      "PlaneLamanTour.tightPath_laman_completion": "∀ {n : Nat},   instLENat.le 3 n →     ∀ {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop},       PlaneLamanTour.IsSimpleCrossingRel cross →         ∀ {w : PlaneLamanTour.Edge n → Real},           PlaneLamanTour.StrictUncrossing cross w →             ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj]               (hTree : G.IsTree) (leaf : Function.Embedding (Fin n) W),               (∀ (i : Fin n), Eq (G.degree (Function.instFunLikeEmbedding.coe leaf i)) 1) →                 (∀ (v : W),                     Not (Set.instMembership.mem (Set.range (Function.instFunLikeEmbedding.coe leaf)) v) →                       Eq (G.degree v) 3) →                   ∀ (len : (Subtype fun x => SetLike.instMembership.mem G.edgeFinset x) → Real),                     (∀ (te : Subtype fun x => SetLike.instMembership.mem G.edgeFinset x),                         (∀ (i : Fin n),                             Not (SetLike.instMembership.mem te.val (Function.instFunLikeEmbedding.coe leaf i))) →                           Real.instLE.le 0 (len te)) →                       (∀ (e : PlaneLamanTour.Edge n),                           Real.instLE.le (PlaneLamanTour.treePathDist hTree leaf len e) (w e)) →                         ∀ (F : Finset (PlaneLamanTour.Edge n)),                           (∀ (e : PlaneLamanTour.Edge n),                               SetLike.instMembership.mem F e →                                 Eq (PlaneLamanTour.treePathDist hTree leaf len e) (w e)) →                             (LinearIndependent Real fun e => PlaneLamanTour.treePathVec hTree leaf e.val) →                               Exists fun H =>                                 And (Finset.instPartialOrder.le F H)                                   (And (PlaneLamanTour.IsPlane cross H) (PlaneLamanTour.IsLamanGraph H))",
+      "PlaneLamanTour.fgCone_convex": "∀ {ι κ : Type} [inst : Fintype ι] (A : ι → κ → Real), Convex Real (PlaneLamanTour.fgCone A)",
+      "PlaneLamanTour.fgCone_zero_mem": "∀ {ι κ : Type} [inst : Fintype ι] (A : ι → κ → Real), Set.instMembership.mem (PlaneLamanTour.fgCone A) 0",
+      "PlaneLamanTour.fgCone_smul_mem": "∀ {ι κ : Type} [inst : Fintype ι] (A : ι → κ → Real) {y : κ → Real},   Set.instMembership.mem (PlaneLamanTour.fgCone A) y →     ∀ {t : Real}, Real.instLE.le 0 t → Set.instMembership.mem (PlaneLamanTour.fgCone A) (instHSMul.hSMul t y)",
+      "PlaneLamanTour.fgCone_caratheodory": "∀ {ι κ : Type} [inst : Fintype ι] [DecidableEq ι] (A : ι → κ → Real) {y : κ → Real},   Set.instMembership.mem (PlaneLamanTour.fgCone A) y →     Exists fun S =>       And (LinearIndependent Real fun i => A i.val)         (Exists fun l =>           And (∀ (i : Subtype fun x => SetLike.instMembership.mem S x), Real.instLE.le 0 (l i))             (Eq (Finset.univ.sum fun i => instHSMul.hSMul (l i) (A i.val)) y))",
+      "PlaneLamanTour.fgCone_isClosed": "∀ {ι κ : Type} [inst : Fintype ι] [Fintype κ] [DecidableEq ι] (A : ι → κ → Real), IsClosed (PlaneLamanTour.fgCone A)",
+      "PlaneLamanTour.conic_lp_attains_inf": "∀ {ι κ : Type} [inst : Fintype ι] [Fintype κ] [DecidableEq ι] (M : ι → κ → Real) (b : κ → Real) (c : ι → Real),   (Exists fun x =>       And (∀ (i : ι), Real.instLE.le 0 (x i)) (Eq (Finset.univ.sum fun i => instHSMul.hSMul (x i) (M i)) b)) →     (Exists fun B =>         ∀ (x : ι → Real),           (∀ (i : ι), Real.instLE.le 0 (x i)) →             Eq (Finset.univ.sum fun i => instHSMul.hSMul (x i) (M i)) b →               Real.instLE.le B (Finset.univ.sum fun i => instHMul.hMul (c i) (x i))) →       Exists fun x_opt =>         And (∀ (i : ι), Real.instLE.le 0 (x_opt i))           (And (Eq (Finset.univ.sum fun i => instHSMul.hSMul (x_opt i) (M i)) b)             (∀ (x : ι → Real),               (∀ (i : ι), Real.instLE.le 0 (x i)) →                 Eq (Finset.univ.sum fun i => instHSMul.hSMul (x i) (M i)) b →                   Real.instLE.le (Finset.univ.sum fun i => instHMul.hMul (c i) (x_opt i))                     (Finset.univ.sum fun i => instHMul.hMul (c i) (x i))))",
+      "PlaneLamanTour.conic_lp_strong_duality": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : Fintype κ] [DecidableEq ι] [DecidableEq κ] (M : ι → κ → Real) (b : κ → Real)   (c : ι → Real),   (Exists fun x =>       And (∀ (i : ι), Real.instLE.le 0 (x i)) (Eq (Finset.univ.sum fun i => instHSMul.hSMul (x i) (M i)) b)) →     (Exists fun B =>         ∀ (x : ι → Real),           (∀ (i : ι), Real.instLE.le 0 (x i)) →             Eq (Finset.univ.sum fun i => instHSMul.hSMul (x i) (M i)) b →               Real.instLE.le B (Finset.univ.sum fun i => instHMul.hMul (c i) (x i))) →       Exists fun x_opt =>         Exists fun y =>           And (∀ (i : ι), Real.instLE.le 0 (x_opt i))             (And (Eq (Finset.univ.sum fun i => instHSMul.hSMul (x_opt i) (M i)) b)               (And (∀ (i : ι), Real.instLE.le (Finset.univ.sum fun k => instHMul.hMul (y k) (M i k)) (c i))                 (Eq (Finset.univ.sum fun k => instHMul.hMul (y k) (b k))                   (Finset.univ.sum fun i => instHMul.hMul (c i) (x_opt i)))))",
+      "PlaneLamanTour.nextFin_ne_self": "∀ {n : Nat} (hn : instLENat.le 2 n) (i : Fin n), Ne i (PlaneLamanTour.nextFin ⋯ i)",
+      "PlaneLamanTour.nextFin_bijective": "∀ {n : Nat} (hn : instLTNat.lt 0 n), Function.Bijective (PlaneLamanTour.nextFin hn)",
+      "PlaneLamanTour.tourStepEdge_injective": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)), Function.Injective (PlaneLamanTour.tourStepEdge hn σ)",
+      "PlaneLamanTour.tourEdges_eq_image": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)),   Eq (PlaneLamanTour.tourEdges ⋯ σ) (Finset.image (PlaneLamanTour.tourStepEdge hn σ) Finset.univ)",
+      "PlaneLamanTour.tourEdges_card": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)), Eq (PlaneLamanTour.tourEdges ⋯ σ).card n",
+      "PlaneLamanTour.tourStepEdge_mem_cutEdges_iff": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)) (S : Finset (Fin n)) (i : Fin n),   Iff (SetLike.instMembership.mem (PlaneLamanTour.cutEdges S) (PlaneLamanTour.tourStepEdge hn σ i))     (Ne (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ i))       (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ (PlaneLamanTour.nextFin ⋯ i))))",
+      "PlaneLamanTour.card_tour_inter_cutEdges_singleton": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)) (v : Fin n),   Eq     (Finset.instInter.inter (PlaneLamanTour.tourEdges ⋯ σ)         (PlaneLamanTour.cutEdges (Finset.instSingleton.singleton v))).card     2",
+      "PlaneLamanTour.card_tour_inter_cutEdges_ge_two": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)) {S : Finset (Fin n)},   S.Nonempty →     Ne S Finset.univ →       instLENat.le 2 (Finset.instInter.inter (PlaneLamanTour.tourEdges ⋯ σ) (PlaneLamanTour.cutEdges S)).card",
+      "PlaneLamanTour.tourInd_isSubtourFeasible": "∀ {n : Nat} (hn : instLENat.le 3 n) {C : Finset (PlaneLamanTour.Edge n)},   PlaneLamanTour.IsTour hn C → PlaneLamanTour.IsSubtourFeasible fun e => ite (SetLike.instMembership.mem C e) 1 0",
+      "PlaneLamanTour.subtourExact_exists_laminar_dual": "∀ {n : Nat} [inst : NeZero n] (hn : instLENat.le 3 n) {w : PlaneLamanTour.Edge n → Real},   PlaneLamanTour.IsSubtourExact hn w →     Exists fun 𝒯 =>       Exists fun _h𝒯 =>         Exists fun len =>           Exists fun _hlen =>             And (∀ (e : PlaneLamanTour.Edge n), Real.instLE.le (PlaneLamanTour.laminarDist 𝒯 len e) (w e))               (∀ (C : Finset (PlaneLamanTour.Edge n)),                 PlaneLamanTour.IsMinCostTour hn w C →                   Eq (instHMul.hMul 2 ((PlaneLamanTour.allSplits 𝒯).sum fun s => len s)) (C.sum fun e => w e))",
+      "PlaneLamanTour.tour_cut_two_is_interval": "∀ {n : Nat} [inst : NeZero n] (hn : instLENat.le 3 n) {σ : Equiv.Perm (Fin n)},   Eq (EquivLike.toFunLike.coe σ 0) 0 →     ∀ {S : Finset (Fin n)},       Finset.instPartialOrder.le S PlaneLamanTour.nonroot →         S.Nonempty →           Eq (Finset.instInter.inter (PlaneLamanTour.tourEdges ⋯ σ) (PlaneLamanTour.cutEdges S)).card 2 →             Exists fun a =>               Exists fun b =>                 And (instLENat.le 1 a)                   (And (instLENat.le a b)                     (And (instLTNat.lt b n)                       (∀ (k : Fin n),                         Iff (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ k))                           (And (instLENat.le a k.val) (instLENat.le k.val b)))))",
+      "PlaneLamanTour.extend_laminar_intervals_to_trivalent": "∀ {n : Nat} [inst : NeZero n],   instLENat.le 3 n →     ∀ {σ : Equiv.Perm (Fin n)},       Eq (EquivLike.toFunLike.coe σ 0) 0 →         ∀ (𝒯 : Finset (Finset (Fin n))),           PlaneLamanTour.IsLaminar 𝒯 →             (∀ (S : Finset (Fin n)),                 SetLike.instMembership.mem 𝒯 S →                   Exists fun a =>                     Exists fun b =>                       And (instLENat.le 1 a)                         (And (instLENat.le a b)                           (And (instLTNat.lt b n)                             (∀ (k : Fin n),                               Iff (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ k))                                 (And (instLENat.le a k.val) (instLENat.le k.val b)))))) →               Exists fun 𝒯' =>                 And (Finset.instPartialOrder.le 𝒯 𝒯')                   (And (PlaneLamanTour.IsLaminar 𝒯')                     (And (Eq 𝒯'.card (instHSub.hSub n 3))                       (∀ (S : Finset (Fin n)),                         SetLike.instMembership.mem 𝒯' S →                           Exists fun a =>                             Exists fun b =>                               And (instLENat.le 1 a)                                 (And (instLENat.le a b)                                   (And (instLTNat.lt b n)                                     (∀ (k : Fin n),                                       Iff (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ k))                                         (And (instLENat.le a k.val) (instLENat.le k.val b))))))))",
+      "PlaneLamanTour.tour_path_rows_linearIndependent": "∀ {n : Nat} [inst : NeZero n] (hn : instLENat.le 3 n) {σ : Equiv.Perm (Fin n)},   Eq (EquivLike.toFunLike.coe σ 0) 0 →     ∀ {𝒯 : Finset (Finset (Fin n))},       PlaneLamanTour.IsLaminar 𝒯 →         Eq 𝒯.card (instHSub.hSub n 3) →           (∀ (S : Finset (Fin n)),               SetLike.instMembership.mem 𝒯 S →                 Exists fun a =>                   Exists fun b =>                     And (instLENat.le 1 a)                       (And (instLENat.le a b)                         (And (instLTNat.lt b n)                           (∀ (k : Fin n),                             Iff (SetLike.instMembership.mem S (EquivLike.toFunLike.coe σ k))                               (And (instLENat.le a k.val) (instLENat.le k.val b)))))) →             LinearIndependent Real fun e s => PlaneLamanTour.cutVec s.val e.val",
+      "PlaneLamanTour.subtourExact_yields_laminar_dual_and_indep_tour": "∀ {n : Nat} [inst : NeZero n] (hn : instLENat.le 3 n) {w : PlaneLamanTour.Edge n → Real},   PlaneLamanTour.IsSubtourExact hn w →     ∀ {C : Finset (PlaneLamanTour.Edge n)},       PlaneLamanTour.IsMinCostTour hn w C →         Exists fun 𝒯 =>           Exists fun _h𝒯 =>             Exists fun len =>               Exists fun _hlen =>                 And (Eq 𝒯.card (instHSub.hSub n 3))                   (And (∀ (e : PlaneLamanTour.Edge n), Real.instLE.le (PlaneLamanTour.laminarDist 𝒯 len e) (w e))                     (And                       (∀ (e : PlaneLamanTour.Edge n),                         SetLike.instMembership.mem C e → Eq (PlaneLamanTour.laminarDist 𝒯 len e) (w e))                       (LinearIndependent Real fun e s => PlaneLamanTour.cutVec s.val e.val)))",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "∀ {n : Nat} (hn : instLENat.le 3 n) {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop},   PlaneLamanTour.IsSimpleCrossingRel cross →     ∀ {w : PlaneLamanTour.Edge n → Real},       PlaneLamanTour.StrictUncrossing cross w →         PlaneLamanTour.IsSubtourExact hn w →           ∀ {C : Finset (PlaneLamanTour.Edge n)},             PlaneLamanTour.IsMinCostTour hn w C →               Exists fun H =>                 And (Finset.instPartialOrder.le C H)                   (And (PlaneLamanTour.IsPlane cross H) (PlaneLamanTour.IsLamanGraph H))",
+      "PlaneLamanTour.IsCyclicShift.refl": "∀ {α : Type} (l : List α), PlaneLamanTour.IsCyclicShift l l",
+      "PlaneLamanTour.IsCyclicShift.symm": "∀ {α : Type} {l₁ l₂ : List α}, PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift l₂ l₁",
+      "PlaneLamanTour.IsCyclicShift.trans": "∀ {α : Type} {l₁ l₂ l₃ : List α},   PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift l₂ l₃ → PlaneLamanTour.IsCyclicShift l₁ l₃",
+      "PlaneLamanTour.IsCyclicShift.reverse": "∀ {α : Type} {l₁ l₂ : List α}, PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift l₁.reverse l₂.reverse",
+      "PlaneLamanTour.IsCyclicShift.map": "∀ {α β : Type} (f : α → β) {l₁ l₂ : List α},   PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift (List.map f l₁) (List.map f l₂)",
+      "PlaneLamanTour.isCyclicShift_exists_split": "∀ {α : Type} {l₁ l₂ : List α},   PlaneLamanTour.IsCyclicShift l₁ l₂ →     Exists fun a =>       Exists fun b => And (Eq l₁ (instHAppendOfAppend.hAppend a b)) (Eq l₂ (instHAppendOfAppend.hAppend b a))",
+      "PlaneLamanTour.IsCyclicShift.filterMap": "∀ {α β : Type} (f : α → Option β) {l₁ l₂ : List α},   PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift (List.filterMap f l₁) (List.filterMap f l₂)",
+      "PlaneLamanTour.IsCyclicShift.flatMap": "∀ {α β : Type} (f : α → List β) {l₁ l₂ : List α},   PlaneLamanTour.IsCyclicShift l₁ l₂ → PlaneLamanTour.IsCyclicShift (List.flatMap f l₁) (List.flatMap f l₂)",
+      "PlaneLamanTour.IsCyclicShift.perm": "∀ {α : Type} {l₁ l₂ : List α}, PlaneLamanTour.IsCyclicShift l₁ l₂ → l₁.Perm l₂",
+      "PlaneLamanTour.RotEquiv.refl": "∀ {n : Nat} (R : PlaneLamanTour.RotSys n), PlaneLamanTour.RotEquiv R R",
+      "PlaneLamanTour.RotEquiv.symm": "∀ {n : Nat} {R₁ R₂ : PlaneLamanTour.RotSys n}, PlaneLamanTour.RotEquiv R₁ R₂ → PlaneLamanTour.RotEquiv R₂ R₁",
+      "PlaneLamanTour.RotEquiv.trans": "∀ {n : Nat} {R₁ R₂ R₃ : PlaneLamanTour.RotSys n},   PlaneLamanTour.RotEquiv R₁ R₂ → PlaneLamanTour.RotEquiv R₂ R₃ → PlaneLamanTour.RotEquiv R₁ R₃",
+      "PlaneLamanTour.RotEquiv.reverse": "∀ {n : Nat} {R₁ R₂ : PlaneLamanTour.RotSys n},   PlaneLamanTour.RotEquiv R₁ R₂ → PlaneLamanTour.RotEquiv (PlaneLamanTour.reverseRot R₁) (PlaneLamanTour.reverseRot R₂)",
+      "PlaneLamanTour.RotEquiv.restrict": "∀ {n k : Nat} {R₁ R₂ : PlaneLamanTour.RotSys n},   PlaneLamanTour.RotEquiv R₁ R₂ →     ∀ (f : Function.Embedding (Fin k) (Fin n)),       PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot R₁ f) (PlaneLamanTour.restrictRot R₂ f)",
+      "PlaneLamanTour.find?_finRange_fn_eq_some_iff": "∀ {n k : Nat} {f : Fin k → Fin n},   Function.Injective f →     ∀ (x : Fin n) (j : Fin k),       Iff (Eq (List.find? (fun i => Fin.instLinearOrderPackage.beq (f i) x) (List.finRange k)) (Option.some j))         (Eq (f j) x)",
+      "PlaneLamanTour.find?_finRange_fn_eq_none_iff": "∀ {n k : Nat} (f : Fin k → Fin n) (x : Fin n),   Iff (Eq (List.find? (fun i => Fin.instLinearOrderPackage.beq (f i) x) (List.finRange k)) Option.none)     (∀ (j : Fin k), Ne (f j) x)",
+      "PlaneLamanTour.find?_finRange_eq_some_iff": "∀ {n k : Nat} (f : Function.Embedding (Fin k) (Fin n)) (x : Fin n) (j : Fin k),   Iff     (Eq       (List.find? (fun i => Fin.instLinearOrderPackage.beq (Function.instFunLikeEmbedding.coe f i) x) (List.finRange k))       (Option.some j))     (Eq (Function.instFunLikeEmbedding.coe f j) x)",
+      "PlaneLamanTour.find?_finRange_eq_none_iff": "∀ {n k : Nat} (f : Function.Embedding (Fin k) (Fin n)) (x : Fin n),   Iff     (Eq       (List.find? (fun i => Fin.instLinearOrderPackage.beq (Function.instFunLikeEmbedding.coe f i) x) (List.finRange k))       Option.none)     (∀ (j : Fin k), Ne (Function.instFunLikeEmbedding.coe f j) x)",
+      "PlaneLamanTour.restrictRot_comp": "∀ {n k m : Nat} (R : PlaneLamanTour.RotSys n) (f : Function.Embedding (Fin k) (Fin n))   (g : Function.Embedding (Fin m) (Fin k)),   Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.restrictRot R f) g) (PlaneLamanTour.restrictRot R (g.trans f))",
+      "PlaneLamanTour.restrictRot_reverse": "∀ {n k : Nat} (R : PlaneLamanTour.RotSys n) (f : Function.Embedding (Fin k) (Fin n)),   Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.reverseRot R) f)     (PlaneLamanTour.reverseRot (PlaneLamanTour.restrictRot R f))",
+      "PlaneLamanTour.restrictRot_isValid": "∀ {n k : Nat} {R : PlaneLamanTour.RotSys n},   PlaneLamanTour.IsValidRotSys R →     ∀ (f : Function.Embedding (Fin k) (Fin n)), PlaneLamanTour.IsValidRotSys (PlaneLamanTour.restrictRot R f)",
+      "PlaneLamanTour.reverseRot_isValid": "∀ {n : Nat} {R : PlaneLamanTour.RotSys n},   PlaneLamanTour.IsValidRotSys R → PlaneLamanTour.IsValidRotSys (PlaneLamanTour.reverseRot R)",
+      "PlaneLamanTour.rotEquiv_isValid": "∀ {n : Nat} {R₁ R₂ : PlaneLamanTour.RotSys n},   PlaneLamanTour.RotEquiv R₁ R₂ → PlaneLamanTour.IsValidRotSys R₁ → PlaneLamanTour.IsValidRotSys R₂",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "∀ {n : Nat} (R : PlaneLamanTour.RotSys n), PlaneLamanTour.IsSimpleCrossingRel (PlaneLamanTour.rotCross R)",
+      "PlaneLamanTour.permEdge_symm_cancel": "∀ {n : Nat} (σ : Equiv.Perm (Fin n)) (e : PlaneLamanTour.Edge n),   Eq (PlaneLamanTour.permEdge (Equiv.symm σ) (PlaneLamanTour.permEdge σ e)) e",
+      "PlaneLamanTour.permEdge_endpoints": "∀ {n : Nat} (σ : Equiv.Perm (Fin n)) (e : PlaneLamanTour.Edge n),   Or     (And (Eq (PlaneLamanTour.permEdge σ e).val.fst (EquivLike.toFunLike.coe σ e.val.fst))       (Eq (PlaneLamanTour.permEdge σ e).val.snd (EquivLike.toFunLike.coe σ e.val.snd)))     (And (Eq (PlaneLamanTour.permEdge σ e).val.fst (EquivLike.toFunLike.coe σ e.val.snd))       (Eq (PlaneLamanTour.permEdge σ e).val.snd (EquivLike.toFunLike.coe σ e.val.fst)))",
+      "PlaneLamanTour.edgeCost_pullback": "∀ {n : Nat} (σ : Equiv.Perm (Fin n)) (w : PlaneLamanTour.Edge n → Real) (a b : Fin n),   Eq (PlaneLamanTour.edgeCost (fun e => w (PlaneLamanTour.permEdge σ e)) a b)     (PlaneLamanTour.edgeCost w (EquivLike.toFunLike.coe σ a) (EquivLike.toFunLike.coe σ b))",
+      "PlaneLamanTour.rotCross_relabel": "∀ {n : Nat} (R : PlaneLamanTour.RotSys n) (σ : Equiv.Perm (Fin n)) (e₁ e₂ : PlaneLamanTour.Edge n),   Iff (PlaneLamanTour.rotCross (PlaneLamanTour.restrictRot R (Equiv.toEmbedding σ)) e₁ e₂)     (PlaneLamanTour.rotCross R (PlaneLamanTour.permEdge σ e₁) (PlaneLamanTour.permEdge σ e₂))",
+      "PlaneLamanTour.isKynclRealizable_relabel": "∀ {n : Nat} (R : PlaneLamanTour.RotSys n) (σ : Equiv.Perm (Fin n)),   Iff (PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.restrictRot R (Equiv.toEmbedding σ)))     (PlaneLamanTour.IsKynclRealizable R)",
+      "PlaneLamanTour.strictUncrossing_pullback": "∀ {n : Nat} {R : PlaneLamanTour.RotSys n} (σ : Equiv.Perm (Fin n)) {w : PlaneLamanTour.Edge n → Real},   PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.restrictRot R (Equiv.toEmbedding σ))) w →     PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) fun e => w (PlaneLamanTour.permEdge (Equiv.symm σ) e)",
+      "PlaneLamanTour.isSubtourExact_pullback": "∀ {n : Nat} (hn : instLENat.le 3 n) (σ : Equiv.Perm (Fin n)) {w : PlaneLamanTour.Edge n → Real},   PlaneLamanTour.IsSubtourExact hn w →     PlaneLamanTour.IsSubtourExact hn fun e => w (PlaneLamanTour.permEdge (Equiv.symm σ) e)",
+      "PlaneLamanTour.rotMin_isCyclicShift": "∀ {k : Nat} (l : List (Fin k)), PlaneLamanTour.IsCyclicShift l (PlaneLamanTour.rotMin l)",
+      "PlaneLamanTour.rotMin_eq_of_isCyclicShift": "∀ {k : Nat} {l₁ l₂ : List (Fin k)},   l₁.Nodup → PlaneLamanTour.IsCyclicShift l₁ l₂ → Eq (PlaneLamanTour.rotMin l₁) (PlaneLamanTour.rotMin l₂)",
+      "PlaneLamanTour.valid_rot4_equiv_rot4OfBits": "∀ {S : PlaneLamanTour.RotSys 4},   PlaneLamanTour.IsValidRotSys S →     PlaneLamanTour.RotEquiv S       (PlaneLamanTour.rot4OfBits (PlaneLamanTour.bit4 S 0) (PlaneLamanTour.bit4 S 1) (PlaneLamanTour.bit4 S 2)         (PlaneLamanTour.bit4 S 3))",
+      "PlaneLamanTour.mem_insertAll_iff": "∀ {α : Type} {x : α} {l₁ l₂ : List α},   Iff (List.instMembership.mem (PlaneLamanTour.insertAll x l₂) l₁)     (Exists fun a =>       Exists fun b =>         And (Eq l₂ (instHAppendOfAppend.hAppend a b)) (Eq l₁ (instHAppendOfAppend.hAppend a (List.cons x b))))",
+      "PlaneLamanTour.mem_allPerms_iff": "∀ {α : Type} {l₁ l₂ : List α}, Iff (List.instMembership.mem (PlaneLamanTour.allPerms l₂) l₁) (l₁.Perm l₂)",
+      "PlaneLamanTour.perm_to_list_mem_allPerms": "∀ {k : Nat} (τ : Equiv.Perm (Fin k)),   And     (List.instMembership.mem (PlaneLamanTour.allPerms (List.finRange k))       (List.map (EquivLike.toFunLike.coe τ) (List.finRange k)))     (Eq (PlaneLamanTour.listToPermFn (List.map (EquivLike.toFunLike.coe τ) (List.finRange k)))       (EquivLike.toFunLike.coe τ))",
+      "PlaneLamanTour.filterMap_eq_id_of_eq_some": "∀ {α : Type} (l : List α) (f : α → Option α), (∀ (x : α), Eq (f x) (Option.some x)) → Eq (List.filterMap f l) l",
+      "PlaneLamanTour.subRotIso_badRot4_iff": "∀ {S : PlaneLamanTour.RotSys 4},   PlaneLamanTour.IsValidRotSys S →     Iff (PlaneLamanTour.SubRotIso S PlaneLamanTour.badRot4) (Eq (PlaneLamanTour.isBad4Fast S) Bool.true)",
+      "PlaneLamanTour.rotCross_four_iff": "∀ {S : PlaneLamanTour.RotSys 4},   PlaneLamanTour.IsValidRotSys S →     ∀ (e₁ e₂ : PlaneLamanTour.Edge 4),       Iff (PlaneLamanTour.rotCross S e₁ e₂)         (Or (Eq (PlaneLamanTour.quadCross4Fast S) (Option.some { fst := e₁.val, snd := e₂.val }))           (Eq (PlaneLamanTour.quadCross4Fast S) (Option.some { fst := e₂.val, snd := e₁.val })))",
+      "PlaneLamanTour.normRow0Fn_bijective": "∀ {S : PlaneLamanTour.RotSys 5}, PlaneLamanTour.IsValidRotSys S → Function.Bijective (PlaneLamanTour.normRow0Fn S)",
+      "PlaneLamanTour.normRow0Rot_row0": "∀ {S : PlaneLamanTour.RotSys 5},   PlaneLamanTour.IsValidRotSys S →     Eq (PlaneLamanTour.normRow0Rot S 0) (List.cons 1 (List.cons 2 (List.cons 3 (List.cons 4 List.nil))))",
+      "PlaneLamanTour.subRotIso_badRot5_iff": "∀ {S : PlaneLamanTour.RotSys 5},   PlaneLamanTour.IsValidRotSys S →     Iff (Or (PlaneLamanTour.SubRotIso S PlaneLamanTour.badRot5A) (PlaneLamanTour.SubRotIso S PlaneLamanTour.badRot5B))       (Eq (PlaneLamanTour.isBad5Fast S) Bool.true)",
+      "PlaneLamanTour.embedding_factor_orderEmb": "∀ {n k : Nat} (f : Function.Embedding (Fin k) (Fin n)),   Exists fun g => Exists fun σ => Eq f ((Equiv.toEmbedding σ).trans g.toEmbedding)",
+      "PlaneLamanTour.isKynclRealizable_iff_fast": "∀ {n : Nat} {R : PlaneLamanTour.RotSys n},   PlaneLamanTour.IsValidRotSys R →     Iff (PlaneLamanTour.IsKynclRealizable R)       (And         (∀ (g : OrderEmbedding (Fin 4) (Fin n)),           Eq (PlaneLamanTour.isBad4Fast (PlaneLamanTour.restrictRot R g.toEmbedding)) Bool.false)         (∀ (g : OrderEmbedding (Fin 5) (Fin n)),           Eq (PlaneLamanTour.isBad5Fast (PlaneLamanTour.restrictRot R g.toEmbedding)) Bool.false))",
+      "PlaneLamanTour.rotCross_of_orderEmb": "∀ {n : Nat} {R : PlaneLamanTour.RotSys n},   PlaneLamanTour.IsValidRotSys R →     ∀ (g : OrderEmbedding (Fin 4) (Fin n)) (u₁ u₂ : PlaneLamanTour.Edge 4),       Iff         (PlaneLamanTour.rotCross R           (PlaneLamanTour.mkEdge ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g u₁.val.fst)             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g u₁.val.snd) ⋯)           (PlaneLamanTour.mkEdge ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g u₂.val.fst)             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g u₂.val.snd) ⋯))         (Or           (Eq (PlaneLamanTour.quadCross4Fast (PlaneLamanTour.restrictRot R g.toEmbedding))             (Option.some { fst := u₁.val, snd := u₂.val }))           (Eq (PlaneLamanTour.quadCross4Fast (PlaneLamanTour.restrictRot R g.toEmbedding))             (Option.some { fst := u₂.val, snd := u₁.val })))",
+      "PlaneLamanTour.convexRot_row_isCyclicShift": "∀ {n : Nat} (i : Fin n),   PlaneLamanTour.IsCyclicShift (PlaneLamanTour.convexRot n i)     (List.filter (fun x => instDecidableNot.decide (Ne x i)) (List.finRange n))",
+      "PlaneLamanTour.convexRot_isValid": "∀ (n : Nat), PlaneLamanTour.IsValidRotSys (PlaneLamanTour.convexRot n)",
+      "PlaneLamanTour.restrictRot_convexRot_equiv": "∀ {n k : Nat} (g : OrderEmbedding (Fin k) (Fin n)),   PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot (PlaneLamanTour.convexRot n) g.toEmbedding)     (PlaneLamanTour.convexRot k)",
+      "PlaneLamanTour.convexRot_isKynclRealizable": "∀ (n : Nat), PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.convexRot n)",
+      "PlaneLamanTour.rotCross_convexRot_iff": "∀ {n : Nat} (e₁ e₂ : PlaneLamanTour.Edge n),   Iff (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot n) e₁ e₂) (PlaneLamanTour.convexCross e₁ e₂)",
+      "PlaneLamanTour.restrictRot_twistedRot_eq": "∀ {m k : Nat} (g : OrderEmbedding (Fin k) (Fin m)),   Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.twistedRot m) g.toEmbedding) (PlaneLamanTour.twistedRot k)",
+      "PlaneLamanTour.twistedRot_isValid": "∀ (m : Nat), PlaneLamanTour.IsValidRotSys (PlaneLamanTour.twistedRot m)",
+      "PlaneLamanTour.twistedRot_isKynclRealizable": "∀ (m : Nat), PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.twistedRot m)",
+      "PlaneLamanTour.rotCross_twistedRot_iff": "∀ {m : Nat} (e₁ e₂ : PlaneLamanTour.Edge m),   Iff (PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot m) e₁ e₂) (PlaneLamanTour.twistedCross e₁ e₂)",
+      "PlaneLamanTour.predOfSuccAbove_eq_some_iff": "∀ {m : Nat} (p x : Fin (instHAdd.hAdd m 1)) (i : Fin m),   Iff (Eq (PlaneLamanTour.predOfSuccAbove p x) (Option.some i)) (Eq (p.succAbove i) x)",
+      "PlaneLamanTour.predOfSuccAbove_self": "∀ {m : Nat} (p : Fin (instHAdd.hAdd m 1)), Eq (PlaneLamanTour.predOfSuccAbove p p) Option.none",
+      "PlaneLamanTour.predOfSuccAbove_succAbove": "∀ {m : Nat} (p : Fin (instHAdd.hAdd m 1)) (i : Fin m),   Eq (PlaneLamanTour.predOfSuccAbove p (p.succAbove i)) (Option.some i)",
+      "PlaneLamanTour.joinRot_isValid": "∀ {m₁ m₂ : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ → PlaneLamanTour.IsValidRotSys (PlaneLamanTour.joinRot R₁ p R₂ q)",
+      "PlaneLamanTour.joinRot_swap": "∀ {m₁ m₂ : Nat} (R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)) (p : Fin (instHAdd.hAdd m₁ 1))   (R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)) (q : Fin (instHAdd.hAdd m₂ 1)),   Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) (PlaneLamanTour.swapSumEquiv m₂ m₁).toEmbedding)     (PlaneLamanTour.joinRot R₂ q R₁ p)",
+      "PlaneLamanTour.restrictRot_joinRot_left": "∀ {m₁ m₂ k : Nat} (R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)) (p : Fin (instHAdd.hAdd m₁ 1))   (R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)) (q : Fin (instHAdd.hAdd m₂ 1))   (f : Function.Embedding (Fin k) (Fin m₁)),   Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) (f.trans (PlaneLamanTour.joinLeftEmb m₁ m₂)))     (PlaneLamanTour.restrictRot R₁ (f.trans p.succAboveEmb))",
+      "PlaneLamanTour.restrictRot_joinRot_left_plus_one": "∀ {m₁ m₂ k : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       ∀ (fL : Function.Embedding (Fin k) (Fin m₁)) (w : Fin m₂),         have gJoin :=           {             toFun := fun i =>               if hi : instLTNat.lt i.val k then Fin.castAdd m₂ (Function.instFunLikeEmbedding.coe fL ⟨i.val, hi⟩)               else Fin.natAdd m₁ w,             inj' := ⋯ };         have gR1 :=           {             toFun := fun i =>               if hi : instLTNat.lt i.val k then p.succAbove (Function.instFunLikeEmbedding.coe fL ⟨i.val, hi⟩) else p,             inj' := ⋯ };         Eq (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) gJoin) (PlaneLamanTour.restrictRot R₁ gR1)",
+      "PlaneLamanTour.rowRank_injective": "∀ {m : Nat} {R : PlaneLamanTour.RotSys (instHAdd.hAdd m 1)} {p : Fin (instHAdd.hAdd m 1)},   PlaneLamanTour.IsValidRotSys R → Function.Injective (PlaneLamanTour.rowRank R p)",
+      "PlaneLamanTour.filterMap_pair_order": "∀ {α β : Type} [inst : DecidableEq α] {l : List α},   l.Nodup →     ∀ {a b : α},       List.instMembership.mem l a →         List.instMembership.mem l b →           instLTNat.lt (List.idxOf a l) (List.idxOf b l) →             ∀ (f : α → Option β) (x y : β),               Eq (f a) (Option.some x) →                 Eq (f b) (Option.some y) →                   (∀ (z : α), List.instMembership.mem l z → Ne z a → Ne z b → Eq (f z) Option.none) →                     Eq (List.filterMap f l) (List.cons x (List.cons y List.nil))",
+      "PlaneLamanTour.filterMap_triple_order": "∀ {α β : Type} [inst : DecidableEq α] {l : List α},   l.Nodup →     ∀ {a b c : α},       List.instMembership.mem l a →         List.instMembership.mem l b →           List.instMembership.mem l c →             instLTNat.lt (List.idxOf a l) (List.idxOf b l) →               instLTNat.lt (List.idxOf b l) (List.idxOf c l) →                 ∀ (f : α → Option β) (x y z : β),                   Eq (f a) (Option.some x) →                     Eq (f b) (Option.some y) →                       Eq (f c) (Option.some z) →                         (∀ (u : α), List.instMembership.mem l u → Ne u a → Ne u b → Ne u c → Eq (f u) Option.none) →                           Eq (List.filterMap f l) (List.cons x (List.cons y (List.cons z List.nil)))",
+      "PlaneLamanTour.restrictRot_joinRot_two_two": "∀ {m₁ m₂ : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       ∀ {u₀ u₁ : Fin m₁} (hu : instLTNat.lt (PlaneLamanTour.rowRank R₁ p u₀) (PlaneLamanTour.rowRank R₁ p u₁))         {w₀ w₁ : Fin m₂} (hw : instLTNat.lt (PlaneLamanTour.rowRank R₂ q w₀) (PlaneLamanTour.rowRank R₂ q w₁)),         have f :=           {             toFun :=               Matrix.vecCons (Fin.castAdd m₂ u₀)                 (Matrix.vecCons (Fin.castAdd m₂ u₁)                   (Matrix.vecCons (Fin.natAdd m₁ w₀) (Matrix.vecCons (Fin.natAdd m₁ w₁) Matrix.vecEmpty))),             inj' := ⋯ };         PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) f) fun x =>           PlaneLamanTour.rot4OfBits.match_1 (fun x => List (Fin 4)) x             (fun _ => List.cons 1 (List.cons 2 (List.cons 3 List.nil)))             (fun _ => List.cons 0 (List.cons 2 (List.cons 3 List.nil)))             (fun _ => List.cons 3 (List.cons 0 (List.cons 1 List.nil))) fun _ =>             List.cons 2 (List.cons 0 (List.cons 1 List.nil))",
+      "PlaneLamanTour.join32Template_not_bad5": "∀ (b0 b1 b2 : Bool),   Eq ((b0.xor b1).xor b2) Bool.false →     Eq (PlaneLamanTour.isBad5Fast (PlaneLamanTour.join32Template b0 b1 b2)) Bool.false",
+      "PlaneLamanTour.restrictRot_joinRot_three_two": "∀ {m₁ m₂ : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       PlaneLamanTour.IsKynclRealizable R₁ →         ∀ {u₀ u₁ u₂ : Fin m₁} (hu01 : instLTNat.lt (PlaneLamanTour.rowRank R₁ p u₀) (PlaneLamanTour.rowRank R₁ p u₁))           (hu12 : instLTNat.lt (PlaneLamanTour.rowRank R₁ p u₁) (PlaneLamanTour.rowRank R₁ p u₂)) {w₀ w₁ : Fin m₂}           (hw : instLTNat.lt (PlaneLamanTour.rowRank R₂ q w₀) (PlaneLamanTour.rowRank R₂ q w₁)),           have f :=             {               toFun :=                 Matrix.vecCons (Fin.castAdd m₂ u₀)                   (Matrix.vecCons (Fin.castAdd m₂ u₁)                     (Matrix.vecCons (Fin.castAdd m₂ u₂)                       (Matrix.vecCons (Fin.natAdd m₁ w₀) (Matrix.vecCons (Fin.natAdd m₁ w₁) Matrix.vecEmpty)))),               inj' := ⋯ };           And             (Not               (PlaneLamanTour.SubRotIso (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) f)                 PlaneLamanTour.badRot5A))             (Not               (PlaneLamanTour.SubRotIso (PlaneLamanTour.restrictRot (PlaneLamanTour.joinRot R₁ p R₂ q) f)                 PlaneLamanTour.badRot5B))",
+      "PlaneLamanTour.joinRot_isKynclRealizable": "∀ {m₁ m₂ : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       PlaneLamanTour.IsKynclRealizable R₁ →         PlaneLamanTour.IsKynclRealizable R₂ → PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.joinRot R₁ p R₂ q)",
+      "PlaneLamanTour.joinRot_rotCross_cases": "∀ {m₁ m₂ : Nat} {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)} {p : Fin (instHAdd.hAdd m₁ 1)}   {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       And         (∀ (u₁ u₂ u₃ u₄ : Fin m₁) (h12 : Ne u₁ u₂) (h34 : Ne u₃ u₄),           Iff             (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)               (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₁) (Fin.castAdd m₂ u₂) ⋯)               (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₃) (Fin.castAdd m₂ u₄) ⋯))             (PlaneLamanTour.rotCross R₁ (PlaneLamanTour.mkEdge (p.succAbove u₁) (p.succAbove u₂) ⋯)               (PlaneLamanTour.mkEdge (p.succAbove u₃) (p.succAbove u₄) ⋯)))         (And           (∀ (w₁ w₂ w₃ w₄ : Fin m₂) (h12 : Ne w₁ w₂) (h34 : Ne w₃ w₄),             Iff               (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)                 (PlaneLamanTour.mkEdge (Fin.natAdd m₁ w₁) (Fin.natAdd m₁ w₂) ⋯)                 (PlaneLamanTour.mkEdge (Fin.natAdd m₁ w₃) (Fin.natAdd m₁ w₄) ⋯))               (PlaneLamanTour.rotCross R₂ (PlaneLamanTour.mkEdge (q.succAbove w₁) (q.succAbove w₂) ⋯)                 (PlaneLamanTour.mkEdge (q.succAbove w₃) (q.succAbove w₄) ⋯)))           (And             (∀ (u₁ u₂ u₃ : Fin m₁) (w : Fin m₂) (h12 : Ne u₁ u₂),               Iff                 (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)                   (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₁) (Fin.castAdd m₂ u₂) ⋯)                   (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₃) (Fin.natAdd m₁ w) ⋯))                 (PlaneLamanTour.rotCross R₁ (PlaneLamanTour.mkEdge (p.succAbove u₁) (p.succAbove u₂) ⋯)                   (PlaneLamanTour.mkEdge (p.succAbove u₃) p ⋯)))             (And               (∀ (w₁ w₂ w₃ : Fin m₂) (u : Fin m₁) (h12 : Ne w₁ w₂),                 Iff                   (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)                     (PlaneLamanTour.mkEdge (Fin.natAdd m₁ w₁) (Fin.natAdd m₁ w₂) ⋯)                     (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u) (Fin.natAdd m₁ w₃) ⋯))                   (PlaneLamanTour.rotCross R₂ (PlaneLamanTour.mkEdge (q.succAbove w₁) (q.succAbove w₂) ⋯)                     (PlaneLamanTour.mkEdge (q.succAbove w₃) q ⋯)))               (And                 (∀ (u₀ u₁ : Fin m₁) (w₀ w₁ : Fin m₂),                   Iff                     (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)                       (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₀) (Fin.natAdd m₁ w₀) ⋯)                       (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₁) (Fin.natAdd m₁ w₁) ⋯))                     (And (Ne u₀ u₁)                       (And (Ne w₀ w₁)                         (Iff (instLTNat.lt (PlaneLamanTour.rowRank R₁ p u₀) (PlaneLamanTour.rowRank R₁ p u₁))                           (instLTNat.lt (PlaneLamanTour.rowRank R₂ q w₀) (PlaneLamanTour.rowRank R₂ q w₁))))))                 (∀ (u₁ u₂ : Fin m₁) (w₁ w₂ : Fin m₂) (hu : Ne u₁ u₂) (hw : Ne w₁ w₂),                   Not                     (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)                       (PlaneLamanTour.mkEdge (Fin.castAdd m₂ u₁) (Fin.castAdd m₂ u₂) ⋯)                       (PlaneLamanTour.mkEdge (Fin.natAdd m₁ w₁) (Fin.natAdd m₁ w₂) ⋯)))))))",
+      "PlaneLamanTour.dist2_symm": "∀ (p q : Prod Real Real), Eq (PlaneLamanTour.dist2 p q) (PlaneLamanTour.dist2 q p)",
+      "PlaneLamanTour.dist2_nonneg": "∀ (p q : Prod Real Real), Real.instLE.le 0 (PlaneLamanTour.dist2 p q)",
+      "PlaneLamanTour.dist2_sq": "∀ (p q : Prod Real Real),   Eq (instHPow.hPow (PlaneLamanTour.dist2 p q) 2)     (instHAdd.hAdd (instHPow.hPow (instHSub.hSub p.fst q.fst) 2) (instHPow.hPow (instHSub.hSub p.snd q.snd) 2))",
+      "PlaneLamanTour.dist2_triangle_strict": "∀ (p q r : Prod Real Real),   Ne       (instHSub.hSub (instHMul.hMul (instHSub.hSub p.fst r.fst) (instHSub.hSub r.snd q.snd))         (instHMul.hMul (instHSub.hSub p.snd r.snd) (instHSub.hSub r.fst q.fst)))       0 →     Real.instLT.lt (PlaneLamanTour.dist2 p q) (instHAdd.hAdd (PlaneLamanTour.dist2 p r) (PlaneLamanTour.dist2 r q))",
+      "PlaneLamanTour.dist2_collinear_split": "∀ (A B : Prod Real Real) {t : Real},   Real.instLE.le 0 t →     Real.instLE.le t 1 →       have P :=         { fst := instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 t) A.fst) (instHMul.hMul t B.fst),           snd := instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 t) A.snd) (instHMul.hMul t B.snd) };       Eq (instHAdd.hAdd (PlaneLamanTour.dist2 A P) (PlaneLamanTour.dist2 P B)) (PlaneLamanTour.dist2 A B)",
+      "PlaneLamanTour.dist2_unitCircle": "∀ (α β : Real),   Real.instLT.lt α β →     Real.instLT.lt (instHSub.hSub β α) (instHMul.hMul 2 Real.pi) →       Eq (PlaneLamanTour.dist2 { fst := Real.cos α, snd := Real.sin α } { fst := Real.cos β, snd := Real.sin β })         (instHMul.hMul 2 (Real.sin (instHDiv.hDiv (instHSub.hSub β α) 2)))",
+      "PlaneLamanTour.det_unitCircle_triple_pos": "∀ {α β γ : Real},   Real.instLT.lt α β →     Real.instLT.lt β γ →       Real.instLT.lt γ (instHAdd.hAdd α (instHMul.hMul 2 Real.pi)) →         Real.instLT.lt 0           (instHSub.hSub             (instHMul.hMul (instHSub.hSub (Real.cos β) (Real.cos α)) (instHSub.hSub (Real.sin γ) (Real.sin α)))             (instHMul.hMul (instHSub.hSub (Real.sin β) (Real.sin α)) (instHSub.hSub (Real.cos γ) (Real.cos α))))",
+      "PlaneLamanTour.unitCircle_strict_crossing": "∀ {φ₁ φ₂ φ₃ φ₄ : Real},   Real.instLT.lt φ₁ φ₂ →     Real.instLT.lt φ₂ φ₃ →       Real.instLT.lt φ₃ φ₄ →         Real.instLT.lt φ₄ (instHAdd.hAdd φ₁ (instHMul.hMul 2 Real.pi)) →           have A := { fst := Real.cos φ₁, snd := Real.sin φ₁ };           have B := { fst := Real.cos φ₂, snd := Real.sin φ₂ };           have C := { fst := Real.cos φ₃, snd := Real.sin φ₃ };           have D := { fst := Real.cos φ₄, snd := Real.sin φ₄ };           And             (Real.instLT.lt (instHAdd.hAdd (PlaneLamanTour.dist2 A B) (PlaneLamanTour.dist2 C D))               (instHAdd.hAdd (PlaneLamanTour.dist2 A C) (PlaneLamanTour.dist2 B D)))             (Real.instLT.lt (instHAdd.hAdd (PlaneLamanTour.dist2 A D) (PlaneLamanTour.dist2 B C))               (instHAdd.hAdd (PlaneLamanTour.dist2 A C) (PlaneLamanTour.dist2 B D)))",
+      "PlaneLamanTour.ngonCost_strictUncrossing": "∀ {n : Nat},   instLENat.le 3 n →     PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot n)) (PlaneLamanTour.ngonCost n)",
+      "PlaneLamanTour.ngonCost_isSubtourExact": "∀ {n : Nat} (hn : instLENat.le 3 n), PlaneLamanTour.IsSubtourExact hn (PlaneLamanTour.ngonCost n)",
+      "PlaneLamanTour.convexCross_plane_card_le": "∀ (n : Nat),   instLENat.le 3 n →     ∀ (H : Finset (PlaneLamanTour.Edge n)),       PlaneLamanTour.IsPlane PlaneLamanTour.convexCross H → instLENat.le H.card (instHSub.hSub (instHMul.hMul 2 n) 3)",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "∀ {n : Nat} (hn : instLENat.le 3 n),   Exists fun R =>     Exists fun w =>       And (PlaneLamanTour.IsValidRotSys R)         (And (PlaneLamanTour.IsKynclRealizable R)           (And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w)             (And (PlaneLamanTour.IsSubtourExact hn w)               (∀ (H : Finset (PlaneLamanTour.Edge n)),                 PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R) H →                   instLENat.le H.card (instHSub.hSub (instHMul.hMul 2 n) 3)))))",
+      "PlaneLamanTour.orderEmb4_eq_mkOrd4": "∀ {n : Nat} (g : OrderEmbedding (Fin 4) (Fin n)),   Eq g     (PlaneLamanTour.mkOrd4 ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g 0)       ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g 1) ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g 2)       ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe g 3) ⋯ ⋯ ⋯)",
+      "PlaneLamanTour.orderEmb5_eq_mkOrd5": "∀ {n : Nat} (g : OrderEmbedding (Fin 5) (Fin n)),   Eq g     (PlaneLamanTour.mkOrd5 ((instFunLikeOrderEmbedding (Fin 5) (Fin n)).coe g 0)       ((instFunLikeOrderEmbedding (Fin 5) (Fin n)).coe g 1) ((instFunLikeOrderEmbedding (Fin 5) (Fin n)).coe g 2)       ((instFunLikeOrderEmbedding (Fin 5) (Fin n)).coe g 3) ((instFunLikeOrderEmbedding (Fin 5) (Fin n)).coe g 4) ⋯ ⋯ ⋯       ⋯)",
+      "PlaneLamanTour.d6Rot_isValid": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.d6Rot",
+      "PlaneLamanTour.d6Rot_isKynclRealizable": "PlaneLamanTour.IsKynclRealizable PlaneLamanTour.d6Rot",
+      "PlaneLamanTour.rotCross_of_mkOrd4": "∀ {n : Nat} {R : PlaneLamanTour.RotSys n},   PlaneLamanTour.IsValidRotSys R →     ∀ (v0 v1 v2 v3 : Fin n) (h01 : instLTFin.lt v0 v1) (h12 : instLTFin.lt v1 v2) (h23 : instLTFin.lt v2 v3)       (u₁ u₂ : PlaneLamanTour.Edge 4),       Eq           (PlaneLamanTour.quadCross4Fast             (PlaneLamanTour.restrictRot R (PlaneLamanTour.mkOrd4 v0 v1 v2 v3 h01 h12 h23).toEmbedding))           (Option.some { fst := u₁.val, snd := u₂.val }) →         PlaneLamanTour.rotCross R           (PlaneLamanTour.mkEdge             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe (PlaneLamanTour.mkOrd4 v0 v1 v2 v3 h01 h12 h23) u₁.val.fst)             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe (PlaneLamanTour.mkOrd4 v0 v1 v2 v3 h01 h12 h23) u₁.val.snd)             ⋯)           (PlaneLamanTour.mkEdge             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe (PlaneLamanTour.mkOrd4 v0 v1 v2 v3 h01 h12 h23) u₂.val.fst)             ((instFunLikeOrderEmbedding (Fin 4) (Fin n)).coe (PlaneLamanTour.mkOrd4 v0 v1 v2 v3 h01 h12 h23) u₂.val.snd)             ⋯)",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "And (PlaneLamanTour.IsValidRotSys PlaneLamanTour.d6Rot)   (And (PlaneLamanTour.IsKynclRealizable PlaneLamanTour.d6Rot)     (Not (Exists fun w => PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.d6Rot) w)))",
+      "PlaneLamanTour.a8Rot_isValid": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot",
+      "PlaneLamanTour.a8Rot_isKynclRealizable": "PlaneLamanTour.IsKynclRealizable PlaneLamanTour.a8Rot",
+      "PlaneLamanTour.quadCross4Fast_lt": "∀ (S4 : PlaneLamanTour.RotSys 4) (a1 a2 b1 b2 : Fin 4),   Eq (PlaneLamanTour.quadCross4Fast S4)       (Option.some { fst := { fst := a1, snd := a2 }, snd := { fst := b1, snd := b2 } }) →     And (instLTFin.lt a1 a2) (instLTFin.lt b1 b2)",
+      "PlaneLamanTour.a8_all_edges_crossed_exact_strict_uncrossing": "And (PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot)   (And (PlaneLamanTour.IsKynclRealizable PlaneLamanTour.a8Rot)     (And (∀ (e : PlaneLamanTour.Edge 8), Exists fun f => PlaneLamanTour.rotCross PlaneLamanTour.a8Rot e f)       (And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.a8Rot) PlaneLamanTour.a8Cost)         (PlaneLamanTour.IsSubtourExact PlaneLamanTour.a8_all_edges_crossed_exact_strict_uncrossing._proof_1           PlaneLamanTour.a8Cost))))",
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "And (PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot)   (And (PlaneLamanTour.IsKynclRealizable PlaneLamanTour.a8Rot)     (And (∀ (e : PlaneLamanTour.Edge 8), Exists fun f => PlaneLamanTour.rotCross PlaneLamanTour.a8Rot e f)       (Exists fun w =>         And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.a8Rot) w)           (PlaneLamanTour.IsSubtourExact ⋯ w))))",
+      "PlaneLamanTour.checkK5Entry_all": "∀ (a b c d : Fin 6), Eq (PlaneLamanTour.checkK5Entry a b c d) Bool.true",
+      "PlaneLamanTour.k5CaseTour_ok": "∀ (ci : Fin 5),   And (Function.Injective (PlaneLamanTour.k5CaseTourVec ci))     (∀ (i : Fin 5),       Eq         (PlaneLamanTour.k5CaseCostNat ci (PlaneLamanTour.k5CaseTourVec ci i)           (PlaneLamanTour.k5CaseTourVec ci (PlaneLamanTour.nextFin PlaneLamanTour.k5CaseTour_ok._proof_1 i)))         0)",
+      "PlaneLamanTour.order5_admits_exact_strict_uncrossing": "∀ {R : PlaneLamanTour.RotSys 5},   PlaneLamanTour.IsValidRotSys R →     PlaneLamanTour.IsKynclRealizable R →       Exists fun w =>         And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w)           (PlaneLamanTour.IsSubtourExact PlaneLamanTour.order5_admits_exact_strict_uncrossing._proof_1 w)",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "∀ {n : Nat} (hn3 : instLENat.le 3 n),   instLENat.le n 5 →     ∀ {R : PlaneLamanTour.RotSys n},       PlaneLamanTour.IsValidRotSys R →         PlaneLamanTour.IsKynclRealizable R →           Exists fun w =>             And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w) (PlaneLamanTour.IsSubtourExact hn3 w)",
+      "PlaneLamanTour.edgeCost_mkEdge": "∀ {n : Nat} (w : PlaneLamanTour.Edge n → Real) (a b : Fin n) (h : Ne a b),   Eq (w (PlaneLamanTour.mkEdge a b h)) (PlaneLamanTour.edgeCost w a b)",
+      "PlaneLamanTour.edgeCost_self_edge": "∀ {n : Nat} (w : PlaneLamanTour.Edge n → Real) (e : PlaneLamanTour.Edge n),   Eq (PlaneLamanTour.edgeCost w e.val.fst e.val.snd) (w e)",
+      "PlaneLamanTour.tour_normalize_at_vertex": "∀ {m : Nat} (hm : instLENat.le 2 m) {R : PlaneLamanTour.RotSys (instHAdd.hAdd m 1)},   PlaneLamanTour.IsValidRotSys R →     ∀ (p : Fin (instHAdd.hAdd m 1)) {C : Finset (PlaneLamanTour.Edge (instHAdd.hAdd m 1))},       PlaneLamanTour.IsTour ⋯ C →         Exists fun σ =>           Exists fun u₁ =>             Exists fun u₂ =>               And (Eq C (PlaneLamanTour.tourEdges ⋯ σ))                 (And (Eq (EquivLike.toFunLike.coe σ 0) p)                   (And (Eq (EquivLike.toFunLike.coe σ ⟨1, ⋯⟩) (p.succAbove u₁))                     (And (Eq (EquivLike.toFunLike.coe σ ⟨m, ⋯⟩) (p.succAbove u₂))                       (instLTNat.lt (PlaneLamanTour.rowRank R p u₁) (PlaneLamanTour.rowRank R p u₂)))))",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "∀ {m₁ m₂ : Nat} (hm₁ : instLENat.le 2 m₁) (hm₂ : instLENat.le 2 m₂) {R₁ : PlaneLamanTour.RotSys (instHAdd.hAdd m₁ 1)}   {p : Fin (instHAdd.hAdd m₁ 1)} {R₂ : PlaneLamanTour.RotSys (instHAdd.hAdd m₂ 1)} {q : Fin (instHAdd.hAdd m₂ 1)},   PlaneLamanTour.IsValidRotSys R₁ →     PlaneLamanTour.IsValidRotSys R₂ →       PlaneLamanTour.IsKynclRealizable R₁ →         PlaneLamanTour.IsKynclRealizable R₂ →           ∀ {w₁ : PlaneLamanTour.Edge (instHAdd.hAdd m₁ 1) → Real}             {w₂ : PlaneLamanTour.Edge (instHAdd.hAdd m₂ 1) → Real},             PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁ →               PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂ →                 PlaneLamanTour.IsSubtourExact ⋯ w₁ →                   PlaneLamanTour.IsSubtourExact ⋯ w₂ →                     And (PlaneLamanTour.IsValidRotSys (PlaneLamanTour.joinRot R₁ p R₂ q))                       (And (PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.joinRot R₁ p R₂ q))                         (Exists fun w =>                           And                             (PlaneLamanTour.StrictUncrossing                               (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)) w)                             (PlaneLamanTour.IsSubtourExact ⋯ w)))",
+      "PlaneLamanTour.twistedTourFn_val": "∀ (m : Nat) (i : Fin m),   Eq (PlaneLamanTour.twistedTourFn m i).val     (ite (instLTNat.lt i.val (instHDiv.hDiv (instHAdd.hAdd m 1) 2)) (instHMul.hMul 2 i.val)       (instHAdd.hAdd (instHMul.hMul 2 (instHSub.hSub (instHSub.hSub m 1) i.val)) 1))",
+      "PlaneLamanTour.twistedTourFn_injective": "∀ (m : Nat), Function.Injective (PlaneLamanTour.twistedTourFn m)",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "∀ {m : Nat} (hm : instLENat.le 3 m),   And (PlaneLamanTour.IsValidRotSys (PlaneLamanTour.twistedRot m))     (And (PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.twistedRot m))       (Exists fun w =>         And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot m)) w)           (PlaneLamanTour.IsSubtourExact hm w)))",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "∀ {n : Nat} (hn : instLENat.le 32 n),   Exists fun R =>     Exists fun w =>       And (PlaneLamanTour.IsValidRotSys R)         (And (PlaneLamanTour.IsKynclRealizable R)           (And (PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w)             (And (PlaneLamanTour.IsSubtourExact ⋯ w)               (And (∀ (e : PlaneLamanTour.Edge n), Exists fun f => PlaneLamanTour.rotCross R e f)                 (∀ (v : Fin n) (C : Finset (PlaneLamanTour.Edge n)),                   PlaneLamanTour.IsTour ⋯ C →                     Not                       (PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R)                         (Finset.instUnion.union (PlaneLamanTour.starEdges v) C)))))))"
+    },
+    "verify_axiom_queries_count": 191,
+    "trusted_definition_surface": [
+      "PlaneLamanTour.Edge (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsCyclicShift (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsInternalSplit (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsLamanGraph (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsLaminar (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.IsMinCostTour (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsPlane (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsSimpleCrossingRel (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsSubtourExact (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsSubtourFeasible (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsSubtourFeasible._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsTour (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsTour._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.IsValidRotSys (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.RotEquiv (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.RotSys (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.StrictUncrossing (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.SubRotIso (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.a8Cost (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.a8CostNat (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.a8CostNat.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.a8CostNat.match_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.a8Rot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.a8Rot._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.a8Rot.match_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.a8_all_edges_crossed_exact_strict_uncrossing._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.allPerms (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.allPerms._f (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.allSplits (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.bad5RowsTable (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.bad5RowsTable._proof_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.badRot4 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot4._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot4.match_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot5A (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot5A._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot5A.match_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.badRot5B (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.bit4 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.bit4._sparseCasesOn_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.bit4._sparseCasesOn_2 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.bit4.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.checkK5Entry (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.checkK5Entry._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.checkK5Entry.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.checkK5Entry.match_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.children (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.convexCross (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.convexRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.convexRot._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.cutEdges (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.cutVec (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.d6Rot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.d6Rot._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.d6Rot.match_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.dist2 (PlaneLamanTour.ConvexSharpness)",
+      "PlaneLamanTour.edgeCost (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.edgeDisjoint (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.edgeSide (PlaneLamanTour.SimpleGraphTreeBridge)",
+      "PlaneLamanTour.fgCone (PlaneLamanTour.SubtourDuality)",
+      "PlaneLamanTour.inducedEdges (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.insertAll (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.insertAll._f (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.insertAll.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.internalNodes (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.isBad4Fast (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.isBad4Fast._proof_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.isBad5Fast (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.isBad5Fast._proof_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.join32Template (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.join32Template.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.joinLeftEmb (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.joinRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.joinRot._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.joinRot_rotCross_cases._proof_2 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.joinRot_rotCross_cases._proof_4 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact._proof_2 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact._proof_4 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact._proof_6 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.k5CaseCostNat (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5CaseCostNat.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5CaseCostNat.match_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5CaseTourVec (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5CaseTour_ok._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5FromIdx (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5FromIdx._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5FromIdx.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_2 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_4 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_5 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_6 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Sub4._proof_7 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Witness (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.k5Witness.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.laminarDist (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.laminarSpace (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.listToPermFn (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.mkEdge (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.mkEdge._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.mkOrd4 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.mkOrd4._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.mkOrd5 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.mkOrd5._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.nextFin (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.nextFin._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.nextFin_ne_self._proof_2 (PlaneLamanTour.SubtourDuality)",
+      "PlaneLamanTour.ngonCost (PlaneLamanTour.ConvexSharpness)",
+      "PlaneLamanTour.ngonPt (PlaneLamanTour.ConvexSharpness)",
+      "PlaneLamanTour.ngonPt._proof_1 (PlaneLamanTour.ConvexSharpness)",
+      "PlaneLamanTour.nonroot (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.normRow0Fn (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.normRow0Fn.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.normRow0Rot (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.order5_admits_exact_strict_uncrossing._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb4_eq_mkOrd4._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb4_eq_mkOrd4._proof_2 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb4_eq_mkOrd4._proof_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb5_eq_mkOrd5._proof_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb5_eq_mkOrd5._proof_2 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb5_eq_mkOrd5._proof_3 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.orderEmb5_eq_mkOrd5._proof_4 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour._proof_2 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.pendantSplits (PlaneLamanTour.LaminarTree)",
+      "PlaneLamanTour.perm3List (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.perm3List.match_1 (PlaneLamanTour.SmallCertificates)",
+      "PlaneLamanTour.permEdge (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.permEdge._proof_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.predOfSuccAbove (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.quadCross4Fast (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.quadCross4Fast._sparseCasesOn_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.quadCross4Fast._sparseCasesOn_2 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.quadCross4Fast.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.quadRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.restrictRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.restrictRot_joinRot_left_plus_one._proof_4 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.restrictRot_joinRot_left_plus_one._proof_6 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.restrictRot_joinRot_three_two._proof_13 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.restrictRot_joinRot_two_two._proof_9 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.reverseRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.rot4OfBits (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.rot4OfBits.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.rotCross (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.rotMin (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.rotMin.match_1 (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.rowRank (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.splitOfEdge (PlaneLamanTour.SimpleGraphTreeBridge)",
+      "PlaneLamanTour.splitOfEdge._proof_1 (PlaneLamanTour.SimpleGraphTreeBridge)",
+      "PlaneLamanTour.starEdges (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.swapSumEquiv (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.tourEdges (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.tourStepEdge (PlaneLamanTour.SubtourDuality)",
+      "PlaneLamanTour.tourStepEdge._proof_2 (PlaneLamanTour.SubtourDuality)",
+      "PlaneLamanTour.tourStepEdge._proof_5 (PlaneLamanTour.SubtourDuality)",
+      "PlaneLamanTour.tour_normalize_at_vertex._proof_2 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.tour_normalize_at_vertex._proof_4 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.tour_normalize_at_vertex._proof_6 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.tour_normalize_at_vertex._proof_8 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.treePath (PlaneLamanTour.SimpleGraphTreeBridge)",
+      "PlaneLamanTour.treePathDist (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.treePathVec (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.treePathVec._proof_1 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.treePathVec._proof_2 (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.twistedCross (PlaneLamanTour.RotationSys)",
+      "PlaneLamanTour.twistedRot (PlaneLamanTour.Defs)",
+      "PlaneLamanTour.twistedTourFn (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.twistedTourFn._proof_2 (PlaneLamanTour.JoinAndOrder32)",
+      "PlaneLamanTour.twistedTourFn._proof_4 (PlaneLamanTour.JoinAndOrder32)"
+    ],
+    "custom_definition_count": 171,
+    "spec_comparator_checked": 51,
+    "spec_comparator_theorems_checked": 10,
+    "spec_comparator_definitions_checked": 41,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "PlaneLamanTour.tightPath_laman_completion": "∀ {n : ℕ}, 3 ≤ n → ∀ {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop}, PlaneLamanTour.IsSimpleCrossingRel cross → ∀ {w : PlaneLamanTour.Edge n → ℝ}, PlaneLamanTour.StrictUncrossing cross w → ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree) (leaf : Fin n ↪ W), (∀ (i : Fin n), G.degree (leaf i) = 1) → (∀ v ∉ Set.range ⇑leaf, G.degree v = 3) → ∀ (len : ↥G.edgeFinset → ℝ), (∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), leaf i ∉ ↑te) → 0 ≤ len te) → (∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) → ∀ (F : Finset (PlaneLamanTour.Edge n)), (∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) → (LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf ↑e) → ∃ (H : Finset (PlaneLamanTour.Edge n)), F ⊆ H ∧ PlaneLamanTour.IsPlane cross H ∧ PlaneLamanTour.IsLamanGraph H",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "∀ {n : ℕ} (hn : 3 ≤ n) {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop}, PlaneLamanTour.IsSimpleCrossingRel cross → ∀ {w : PlaneLamanTour.Edge n → ℝ}, PlaneLamanTour.StrictUncrossing cross w → PlaneLamanTour.IsSubtourExact hn w → ∀ {C : Finset (PlaneLamanTour.Edge n)}, PlaneLamanTour.IsMinCostTour hn w C → ∃ (H : Finset (PlaneLamanTour.Edge n)), C ⊆ H ∧ PlaneLamanTour.IsPlane cross H ∧ PlaneLamanTour.IsLamanGraph H",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "∀ {n : ℕ} (hn : 3 ≤ n), ∃ (R : PlaneLamanTour.RotSys n) (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.IsValidRotSys R ∧ PlaneLamanTour.IsKynclRealizable R ∧ PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact hn w ∧ ∀ (H : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R) H → H.card ≤ 2 * n - 3",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.d6Rot ∧ PlaneLamanTour.IsKynclRealizable PlaneLamanTour.d6Rot ∧ ¬∃ (w : PlaneLamanTour.Edge 6 → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.d6Rot) w",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "∀ {n : ℕ} (hn3 : 3 ≤ n), n ≤ 5 → ∀ {R : PlaneLamanTour.RotSys n}, PlaneLamanTour.IsValidRotSys R → PlaneLamanTour.IsKynclRealizable R → ∃ (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact hn3 w",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "∀ {n : ℕ} (hn : 32 ≤ n), ∃ (R : PlaneLamanTour.RotSys n) (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.IsValidRotSys R ∧ PlaneLamanTour.IsKynclRealizable R ∧ PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w ∧ (∀ (e : PlaneLamanTour.Edge n), ∃ (f : PlaneLamanTour.Edge n), PlaneLamanTour.rotCross R e f) ∧ ∀ (v : Fin n) (C : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsTour ⋯ C → ¬PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R) (PlaneLamanTour.starEdges v ∪ C)",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "∀ {n : ℕ} (R : PlaneLamanTour.RotSys n), PlaneLamanTour.IsSimpleCrossingRel (PlaneLamanTour.rotCross R)",
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot ∧ PlaneLamanTour.IsKynclRealizable PlaneLamanTour.a8Rot ∧ (∀ (e : PlaneLamanTour.Edge 8), ∃ (f : PlaneLamanTour.Edge 8), PlaneLamanTour.rotCross PlaneLamanTour.a8Rot e f) ∧ ∃ (w : PlaneLamanTour.Edge 8 → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.a8Rot) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "∀ {m₁ m₂ : ℕ} (hm₁ : 2 ≤ m₁) (hm₂ : 2 ≤ m₂) {R₁ : PlaneLamanTour.RotSys (m₁ + 1)} {p : Fin (m₁ + 1)} {R₂ : PlaneLamanTour.RotSys (m₂ + 1)} {q : Fin (m₂ + 1)}, PlaneLamanTour.IsValidRotSys R₁ → PlaneLamanTour.IsValidRotSys R₂ → PlaneLamanTour.IsKynclRealizable R₁ → PlaneLamanTour.IsKynclRealizable R₂ → ∀ {w₁ : PlaneLamanTour.Edge (m₁ + 1) → ℝ} {w₂ : PlaneLamanTour.Edge (m₂ + 1) → ℝ}, PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁ → PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂ → PlaneLamanTour.IsSubtourExact ⋯ w₁ → PlaneLamanTour.IsSubtourExact ⋯ w₂ → PlaneLamanTour.IsValidRotSys (PlaneLamanTour.joinRot R₁ p R₂ q) ∧ PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.joinRot R₁ p R₂ q) ∧ ∃ (w : PlaneLamanTour.Edge (m₁ + m₂) → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "∀ {m : ℕ} (hm : 3 ≤ m), PlaneLamanTour.IsValidRotSys (PlaneLamanTour.twistedRot m) ∧ PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.twistedRot m) ∧ ∃ (w : PlaneLamanTour.Edge m → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot m)) w ∧ PlaneLamanTour.IsSubtourExact hm w"
+    },
+    "statement_sha256": {
+      "PlaneLamanTour.tightPath_laman_completion": "40452feabde6b850513c1b646f127869106058557315482e67bd8ed0cfe9c5da",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "1f637f90dd4140d1f043fb996b3d5a4e64bb300662c625b61f86e9a0a88c4836",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "1da44e81c79d4d28a35787d73637fb22feb822873a549ab74f014dd0f1b04d37",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "f458cc12720b94dae605c15766e96a60adeaf724ed9549b9e5f7f94cc2ed239c",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "7816c930577cbff7cf8251cc55a056d783e5cf472b8a33244502c47fe48be741",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "990ad85aa77290540cbe29df3f0b4e6f73db18bf826edb5f939cdfc3fbfa72cb",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "7ff9718a53e1ed3e4095a750a668ef17281893f0839c68a2be23b46049070d1a",
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "b45ced4152bef41c94a31aecc0efade7387899099c5bce7a9f57c95902e58c83",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "9fe77fd7d8b400249889cd7ffb4b1ef98cbf8ab6b6ad971cb2b1cb32343787eb",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "5d4ac51519a0bddae10cf80e29c03a27cf1710d3b2a1ea332056e9cc6205d607"
+    },
+    "binders": {
+      "PlaneLamanTour.tightPath_laman_completion": 21,
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": 9,
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": 2,
+      "PlaneLamanTour.d6_no_strict_uncrossing": 0,
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": 6,
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": 2,
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": 2,
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": 0,
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": 18,
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": 2
+    },
+    "witness_coverage": {
+      "PlaneLamanTour.tightPath_laman_completion": "required",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "required",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "required",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "inapplicable",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "required",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "required",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "required",
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "inapplicable",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "required",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "required"
+    },
+    "nonvacuity": {
+      "PlaneLamanTour.tightPath_laman_completion": "∃ (n : ℕ) (_ : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (W : Type) (inst : Fintype W) (inst_1 : DecidableEq W) (G : SimpleGraph W) (inst_2 : DecidableRel G.Adj) (hTree : G.IsTree) (leaf : Fin n ↪ W) (_ : ∀ (i : Fin n), G.degree (leaf i) = 1) (_ : ∀ v ∉ Set.range ⇑leaf, G.degree v = 3) (len : ↥G.edgeFinset → ℝ) (_ : ∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), leaf i ∉ ↑te) → 0 ≤ len te) (_ : ∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) (F : Finset (PlaneLamanTour.Edge n)) (_ : ∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) (_ : LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf ↑e), True",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "∃ (n : ℕ) (hn : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (_ : PlaneLamanTour.IsSubtourExact hn w) (C : Finset (PlaneLamanTour.Edge n)) (_ : PlaneLamanTour.IsMinCostTour hn w C), True",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "True",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "∃ (n : ℕ) (_ : 3 ≤ n) (_ : n ≤ 5) (R : PlaneLamanTour.RotSys n) (_ : PlaneLamanTour.IsValidRotSys R) (_ : PlaneLamanTour.IsKynclRealizable R), True",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "∃ (n : ℕ) (_ : 32 ≤ n), True",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "∃ (n : ℕ) (R : PlaneLamanTour.RotSys n), True",
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "True",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "∃ (m₁ : ℕ) (m₂ : ℕ) (hm₁ : 2 ≤ m₁) (hm₂ : 2 ≤ m₂) (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1)) (q : Fin (m₂ + 1)) (_ : PlaneLamanTour.IsValidRotSys R₁) (_ : PlaneLamanTour.IsValidRotSys R₂) (_ : PlaneLamanTour.IsKynclRealizable R₁) (_ : PlaneLamanTour.IsKynclRealizable R₂) (w₁ : PlaneLamanTour.Edge (m₁ + 1) → ℝ) (w₂ : PlaneLamanTour.Edge (m₂ + 1) → ℝ) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₁) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₂), True",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "∃ (m : ℕ) (_ : 3 ≤ m), True"
+    },
+    "witnesses": {
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": [],
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": [
+        "PlaneLamanTour.Sanity.witness_convex_sharpness_2n_minus_3",
+        "PlaneLamanTour.Sanity.witness_twistedRot"
+      ],
+      "PlaneLamanTour.d6_no_strict_uncrossing": [],
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": [
+        "PlaneLamanTour.Sanity.witness_join_preserves"
+      ],
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": [
+        "PlaneLamanTour.Sanity.witness_order_ge_32"
+      ],
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": [
+        "PlaneLamanTour.Sanity.witness_rotCross_isSimpleCrossingRel"
+      ],
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": [
+        "PlaneLamanTour.Sanity.witness_small_orders_3_4_5"
+      ],
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": [
+        "PlaneLamanTour.Sanity.witness_subtourExact_minTour_extends_to_plane_laman"
+      ],
+      "PlaneLamanTour.tightPath_laman_completion": [
+        "PlaneLamanTour.Sanity.witness_tightPath_laman_completion"
+      ],
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": [
+        "PlaneLamanTour.Sanity.witness_convex_sharpness_2n_minus_3",
+        "PlaneLamanTour.Sanity.witness_twistedRot"
+      ]
+    },
+    "surface": [
+      "PlaneLamanTour.IsLamanGraph",
+      "PlaneLamanTour.inducedEdges",
+      "PlaneLamanTour.Edge",
+      "PlaneLamanTour.IsPlane",
+      "PlaneLamanTour.treePathVec",
+      "PlaneLamanTour.treePathDist",
+      "PlaneLamanTour.StrictUncrossing",
+      "PlaneLamanTour.edgeCost",
+      "PlaneLamanTour.mkEdge",
+      "PlaneLamanTour.IsSimpleCrossingRel",
+      "PlaneLamanTour.edgeDisjoint",
+      "PlaneLamanTour.IsMinCostTour",
+      "PlaneLamanTour.IsTour",
+      "PlaneLamanTour.tourEdges",
+      "PlaneLamanTour.nextFin",
+      "PlaneLamanTour.IsSubtourExact",
+      "PlaneLamanTour.IsSubtourFeasible",
+      "PlaneLamanTour.cutEdges",
+      "PlaneLamanTour.rotCross",
+      "PlaneLamanTour.quadRot",
+      "PlaneLamanTour.RotSys",
+      "PlaneLamanTour.restrictRot",
+      "PlaneLamanTour.RotEquiv",
+      "PlaneLamanTour.IsCyclicShift",
+      "PlaneLamanTour.IsKynclRealizable",
+      "PlaneLamanTour.badRot5B",
+      "PlaneLamanTour.badRot5A",
+      "PlaneLamanTour.badRot4",
+      "PlaneLamanTour.SubRotIso",
+      "PlaneLamanTour.reverseRot",
+      "PlaneLamanTour.IsValidRotSys",
+      "PlaneLamanTour.d6Rot",
+      "PlaneLamanTour.starEdges",
+      "PlaneLamanTour.a8Rot",
+      "PlaneLamanTour.joinRot",
+      "PlaneLamanTour.predOfSuccAbove",
+      "PlaneLamanTour.twistedRot"
+    ],
+    "domain_model_surface": [
+      "PlaneLamanTour.IsLamanGraph",
+      "PlaneLamanTour.inducedEdges",
+      "PlaneLamanTour.Edge",
+      "PlaneLamanTour.IsPlane",
+      "PlaneLamanTour.treePathVec",
+      "PlaneLamanTour.treePathDist",
+      "PlaneLamanTour.StrictUncrossing",
+      "PlaneLamanTour.edgeCost",
+      "PlaneLamanTour.mkEdge",
+      "PlaneLamanTour.IsSimpleCrossingRel",
+      "PlaneLamanTour.edgeDisjoint",
+      "PlaneLamanTour.IsMinCostTour",
+      "PlaneLamanTour.IsTour",
+      "PlaneLamanTour.tourEdges",
+      "PlaneLamanTour.nextFin",
+      "PlaneLamanTour.IsSubtourExact",
+      "PlaneLamanTour.IsSubtourFeasible",
+      "PlaneLamanTour.cutEdges",
+      "PlaneLamanTour.rotCross",
+      "PlaneLamanTour.quadRot",
+      "PlaneLamanTour.RotSys",
+      "PlaneLamanTour.restrictRot",
+      "PlaneLamanTour.RotEquiv",
+      "PlaneLamanTour.IsCyclicShift",
+      "PlaneLamanTour.IsKynclRealizable",
+      "PlaneLamanTour.badRot5B",
+      "PlaneLamanTour.badRot5A",
+      "PlaneLamanTour.badRot4",
+      "PlaneLamanTour.SubRotIso",
+      "PlaneLamanTour.reverseRot",
+      "PlaneLamanTour.IsValidRotSys",
+      "PlaneLamanTour.d6Rot",
+      "PlaneLamanTour.starEdges",
+      "PlaneLamanTour.a8Rot",
+      "PlaneLamanTour.joinRot",
+      "PlaneLamanTour.predOfSuccAbove",
+      "PlaneLamanTour.twistedRot"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "PlaneLamanTour.IsLamanGraph",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "PlaneLamanTour.convexRot",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "PlaneLamanTour.convexRot",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "PlaneLamanTour.joinRot",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "PlaneLamanTour.nextFin",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "PlaneLamanTour.treePathVec",
+        "details": [
+          "Exists.choose"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsTour",
+          "PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isTour_neg",
+        "statement": "¬PlaneLamanTour.IsTour PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2 ∅"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.restrictRot",
+          "PlaneLamanTour.convexRot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_restrictRot_neg",
+        "statement": "PlaneLamanTour.restrictRot (PlaneLamanTour.convexRot 4) Fin.castSuccEmb 2 ≠ [1, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.RotSys",
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.IsKynclRealizable"
+        ],
+        "name": "PlaneLamanTour.Sanity.witness_small_orders_3_4_5",
+        "statement": "∃ (n : ℕ) (_ : 3 ≤ n) (_ : n ≤ 5) (R : PlaneLamanTour.RotSys n) (_ : PlaneLamanTour.IsValidRotSys R) (_ : PlaneLamanTour.IsKynclRealizable R), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsPlane",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.a8Rot",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_a8Rot_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_a8Rot_neg._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_a8Rot_neg",
+        "statement": "¬PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross PlaneLamanTour.a8Rot) {PlaneLamanTour.mkEdge 0 3 PlaneLamanTour.Sanity.test_a8Rot_neg._proof_1, PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_a8Rot_neg._proof_2}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsKynclRealizable",
+          "PlaneLamanTour.badRot5A"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5A",
+        "statement": "¬PlaneLamanTour.IsKynclRealizable PlaneLamanTour.badRot5A"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.treePathVec",
+          "PlaneLamanTour.Sanity.star3Graph",
+          "PlaneLamanTour.Sanity.instDecidableRelFinOfNatNatAdjStar3Graph",
+          "PlaneLamanTour.Sanity.star3Leaf",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_treePathVec_pos._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_treePathVec_pos",
+        "statement": "∀ (hT : PlaneLamanTour.Sanity.star3Graph.IsTree), PlaneLamanTour.treePathVec hT PlaneLamanTour.Sanity.star3Leaf (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1) ⟨s(0, 3), PlaneLamanTour.Sanity.test_treePathVec_pos._proof_1⟩ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsSubtourFeasible",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSubtourFeasible_neg",
+        "statement": "¬PlaneLamanTour.IsSubtourFeasible fun (x : PlaneLamanTour.Edge 3) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.badRot5A"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_badRot5A_pos",
+        "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.badRot5A"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.StrictUncrossing",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_strictUncrossing_neg",
+        "statement": "¬PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot 4)) fun (x : PlaneLamanTour.Edge 4) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsSubtourExact",
+          "PlaneLamanTour.Sanity.test_isSubtourExact_neg._proof_1",
+          "PlaneLamanTour.Sanity.prismCost"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSubtourExact_neg",
+        "statement": "¬PlaneLamanTour.IsSubtourExact PlaneLamanTour.Sanity.test_isSubtourExact_neg._proof_1 PlaneLamanTour.Sanity.prismCost"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.twistedRot",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_rotCross_twistedRot_neg",
+        "statement": "¬PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot 4) (PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1) (PlaneLamanTour.mkEdge 1 3 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.predOfSuccAbove"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_predOfSuccAbove_neg",
+        "statement": "¬PlaneLamanTour.predOfSuccAbove 0 0 = some 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsPlane",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isPlane_neg",
+        "statement": "¬PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot 4)) {PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1, PlaneLamanTour.mkEdge 1 3 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2}"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "PlaneLamanTour.Sanity.witness_convex_sharpness_2n_minus_3",
+        "statement": "∃ (n : ℕ) (_ : 3 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsSimpleCrossingRel",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_neg",
+        "statement": "¬PlaneLamanTour.IsSimpleCrossingRel fun (x x_1 : PlaneLamanTour.Edge 3) => True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.edgeCost",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_edgeCost_pos",
+        "statement": "PlaneLamanTour.edgeCost (fun (x : PlaneLamanTour.Edge 3) => 5) 0 2 = 5 ∧ PlaneLamanTour.edgeCost (fun (x : PlaneLamanTour.Edge 3) => 5) 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.cutEdges",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_cutEdges_neg",
+        "statement": "PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_isPlane_pos._proof_2 ∉ PlaneLamanTour.cutEdges {0}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.RotEquiv",
+          "PlaneLamanTour.quadRot",
+          "PlaneLamanTour.badRot4"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_rotEquiv_neg",
+        "statement": "¬PlaneLamanTour.RotEquiv PlaneLamanTour.quadRot PlaneLamanTour.badRot4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.edgeCost",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_edgeCost_neg",
+        "statement": "¬PlaneLamanTour.edgeCost (fun (x : PlaneLamanTour.Edge 3) => 5) 0 0 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.nextFin",
+          "PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_1",
+          "PlaneLamanTour.IsTour",
+          "PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_nextFin_tour_pos",
+        "statement": "PlaneLamanTour.nextFin PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_1 2 = 0 ∧ PlaneLamanTour.IsTour PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2 Finset.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.cutEdges",
+          "PlaneLamanTour.cutVec",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_cut_pos",
+        "statement": "(PlaneLamanTour.cutEdges {0}).card = 3 ∧ PlaneLamanTour.cutVec {0} (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_isPlane_pos._proof_1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_mkEdge_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_mkEdge_neg",
+        "statement": "¬↑(PlaneLamanTour.mkEdge 2 0 PlaneLamanTour.Sanity.test_mkEdge_pos._proof_2) = (2, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsLamanGraph",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isLamanGraph_neg_card",
+        "statement": "¬PlaneLamanTour.IsLamanGraph Finset.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsKynclRealizable",
+          "PlaneLamanTour.badRot4"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad4",
+        "statement": "¬PlaneLamanTour.IsKynclRealizable PlaneLamanTour.badRot4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.quadRot",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_rotCross_quadRot_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_rotCross_quadRot_neg",
+        "statement": "¬PlaneLamanTour.rotCross PlaneLamanTour.quadRot (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_isPlane_pos._proof_1) (PlaneLamanTour.mkEdge 2 3 PlaneLamanTour.Sanity.test_rotCross_quadRot_neg._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsPlane",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.d6Rot",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_d6Rot_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_d6Rot_neg._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_d6Rot_neg",
+        "statement": "¬PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross PlaneLamanTour.d6Rot) {PlaneLamanTour.mkEdge 0 4 PlaneLamanTour.Sanity.test_d6Rot_neg._proof_1, PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_d6Rot_neg._proof_2}"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "PlaneLamanTour.Sanity.witness_order_ge_32",
+        "statement": "∃ (n : ℕ) (_ : 32 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.reverseRot",
+          "PlaneLamanTour.convexRot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_reverseRot_neg",
+        "statement": "¬PlaneLamanTour.reverseRot (PlaneLamanTour.convexRot 3) 0 = [1, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.treePathDist",
+          "PlaneLamanTour.Sanity.star3Graph",
+          "PlaneLamanTour.Sanity.instDecidableRelFinOfNatNatAdjStar3Graph",
+          "PlaneLamanTour.Sanity.star3Leaf",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_treePathDist_neg",
+        "statement": "∀ (hT : PlaneLamanTour.Sanity.star3Graph.IsTree), ¬PlaneLamanTour.treePathDist hT PlaneLamanTour.Sanity.star3Leaf (fun (x : ↥PlaneLamanTour.Sanity.star3Graph.edgeFinset) => 1) (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1) = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "PlaneLamanTour.Sanity.witness_twistedRot",
+        "statement": "∃ (m : ℕ) (_ : 3 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.IsCyclicShift",
+          "PlaneLamanTour.RotEquiv",
+          "PlaneLamanTour.reverseRot",
+          "PlaneLamanTour.SubRotIso",
+          "PlaneLamanTour.badRot4",
+          "PlaneLamanTour.IsKynclRealizable",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.quadRot",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2",
+          "PlaneLamanTour.twistedRot",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_2",
+          "PlaneLamanTour.predOfSuccAbove",
+          "PlaneLamanTour.joinRot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_rotSys_defs_pos",
+        "statement": "PlaneLamanTour.IsValidRotSys (PlaneLamanTour.convexRot 4) ∧ PlaneLamanTour.IsCyclicShift [1, 2, 3] [2, 3, 1] ∧ PlaneLamanTour.RotEquiv (PlaneLamanTour.convexRot 4) (PlaneLamanTour.convexRot 4) ∧ PlaneLamanTour.reverseRot (PlaneLamanTour.convexRot 3) 0 = [2, 1] ∧ PlaneLamanTour.SubRotIso PlaneLamanTour.badRot4 PlaneLamanTour.badRot4 ∧ PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.convexRot 5) ∧ PlaneLamanTour.rotCross PlaneLamanTour.quadRot (PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1) (PlaneLamanTour.mkEdge 1 3 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2) ∧ PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot 4) (PlaneLamanTour.mkEdge 0 3 PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1) (PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_isPlane_pos._proof_2) ∧ PlaneLamanTour.predOfSuccAbove 0 1 = some 0 ∧ PlaneLamanTour.IsValidRotSys (PlaneLamanTour.joinRot (PlaneLamanTour.convexRot 3) 0 (PlaneLamanTour.convexRot 3) 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.nextFin",
+          "PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_nextFin_neg",
+        "statement": "PlaneLamanTour.nextFin PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_1 2 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.restrictRot",
+          "PlaneLamanTour.convexRot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_restrictRot_pos",
+        "statement": "PlaneLamanTour.restrictRot (PlaneLamanTour.convexRot 4) Fin.castSuccEmb 2 = [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.IsSimpleCrossingRel",
+          "PlaneLamanTour.StrictUncrossing",
+          "PlaneLamanTour.IsSubtourExact",
+          "PlaneLamanTour.IsMinCostTour"
+        ],
+        "name": "PlaneLamanTour.Sanity.witness_subtourExact_minTour_extends_to_plane_laman",
+        "statement": "∃ (n : ℕ) (hn : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (_ : PlaneLamanTour.IsSubtourExact hn w) (C : Finset (PlaneLamanTour.Edge n)) (_ : PlaneLamanTour.IsMinCostTour hn w C), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsPlane",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isPlane_pos",
+        "statement": "PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot 4)) {PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_isPlane_pos._proof_1, PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_isPlane_pos._proof_2}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.SubRotIso",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.badRot4"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_subRotIso_neg",
+        "statement": "¬PlaneLamanTour.SubRotIso (PlaneLamanTour.convexRot 4) PlaneLamanTour.badRot4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.starEdges",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_star_neg",
+        "statement": "PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_isPlane_pos._proof_2 ∉ PlaneLamanTour.starEdges 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.cutVec",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isPlane_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_cutVec_neg",
+        "statement": "¬PlaneLamanTour.cutVec {0} (PlaneLamanTour.mkEdge 1 2 PlaneLamanTour.Sanity.test_isPlane_pos._proof_2) = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.RotSys"
+        ],
+        "name": "PlaneLamanTour.Sanity.witness_rotCross_isSimpleCrossingRel",
+        "statement": "∃ (n : ℕ) (_R : PlaneLamanTour.RotSys n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.StrictUncrossing",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_strictUncrossing_pos",
+        "statement": "PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot 4)) fun (e : PlaneLamanTour.Edge 4) => if ↑e = (0, 2) then 1 else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsSubtourFeasible",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSubtourFeasible_pos",
+        "statement": "PlaneLamanTour.IsSubtourFeasible fun (x : PlaneLamanTour.Edge 3) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.edgeDisjoint",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_edgeDisjoint_pos",
+        "statement": "PlaneLamanTour.edgeDisjoint (PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1) (PlaneLamanTour.mkEdge 1 3 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsSubtourExact",
+          "PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSubtourExact_pos",
+        "statement": "PlaneLamanTour.IsSubtourExact PlaneLamanTour.Sanity.test_nextFin_tour_pos._proof_2 fun (x : PlaneLamanTour.Edge 3) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_mkEdge_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_mkEdge_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_mkEdge_pos",
+        "statement": "↑(PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_mkEdge_pos._proof_1) = (0, 2) ∧ ↑(PlaneLamanTour.mkEdge 2 0 PlaneLamanTour.Sanity.test_mkEdge_pos._proof_2) = (0, 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.IsSimpleCrossingRel",
+          "PlaneLamanTour.StrictUncrossing",
+          "PlaneLamanTour.treePathDist",
+          "PlaneLamanTour.treePathVec"
+        ],
+        "name": "PlaneLamanTour.Sanity.witness_tightPath_laman_completion",
+        "statement": "∃ (n : ℕ) (_ : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (W : Type) (x : Fintype W) (x_1 : DecidableEq W) (G : SimpleGraph W) (x_2 : DecidableRel G.Adj) (hTree : G.IsTree) (leaf : Fin n ↪ W) (_ : ∀ (i : Fin n), G.degree (leaf i) = 1) (_ : ∀ v ∉ Set.range ⇑leaf, G.degree v = 3) (len : ↥G.edgeFinset → ℝ) (_ : ∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), leaf i ∉ ↑te) → 0 ≤ len te) (_ : ∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) (F : Finset (PlaneLamanTour.Edge n)) (_ : ∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) (_ : LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf ↑e), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.badRot5B"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_badRot5B_pos",
+        "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.badRot5B"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.edgeDisjoint",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_edgeDisjoint_neg",
+        "statement": "¬PlaneLamanTour.edgeDisjoint (PlaneLamanTour.mkEdge 0 2 PlaneLamanTour.Sanity.test_edgeDisjoint_pos._proof_1) (PlaneLamanTour.mkEdge 0 3 PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsSimpleCrossingRel",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.convexRot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_pos",
+        "statement": "PlaneLamanTour.IsSimpleCrossingRel (PlaneLamanTour.rotCross (PlaneLamanTour.convexRot 4))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.joinRot",
+          "PlaneLamanTour.convexRot",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_joinRot_disjoint_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_joinRot_disjoint_neg._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_joinRot_disjoint_neg",
+        "statement": "¬PlaneLamanTour.rotCross (PlaneLamanTour.joinRot (PlaneLamanTour.convexRot 3) 0 (PlaneLamanTour.convexRot 3) 0) (PlaneLamanTour.mkEdge (Fin.castAdd 2 0) (Fin.castAdd 2 1) PlaneLamanTour.Sanity.test_joinRot_disjoint_neg._proof_1) (PlaneLamanTour.mkEdge (Fin.natAdd 2 0) (Fin.natAdd 2 1) PlaneLamanTour.Sanity.test_joinRot_disjoint_neg._proof_2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsKynclRealizable",
+          "PlaneLamanTour.badRot5B"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5B",
+        "statement": "¬PlaneLamanTour.IsKynclRealizable PlaneLamanTour.badRot5B"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.d6Rot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_d6Rot_pos",
+        "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.d6Rot"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.a8Rot"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_a8Rot_pos",
+        "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsLamanGraph",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_isLamanGraph_neg_hereditary._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isLamanGraph_neg_hereditary",
+        "statement": "¬PlaneLamanTour.IsLamanGraph ({e : PlaneLamanTour.Edge 5 | ↑(↑e).2 < 4} ∪ {PlaneLamanTour.mkEdge 0 4 PlaneLamanTour.Sanity.test_isLamanGraph_neg_hereditary._proof_1})"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.RotSys",
+          "PlaneLamanTour.IsValidRotSys",
+          "PlaneLamanTour.IsKynclRealizable",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.StrictUncrossing",
+          "PlaneLamanTour.rotCross",
+          "PlaneLamanTour.IsSubtourExact",
+          "PlaneLamanTour.Sanity.witness_join_preserves._proof_2",
+          "PlaneLamanTour.Sanity.witness_join_preserves._proof_4"
+        ],
+        "name": "PlaneLamanTour.Sanity.witness_join_preserves",
+        "statement": "∃ (m₁ : ℕ) (m₂ : ℕ) (hm₁ : 2 ≤ m₁) (hm₂ : 2 ≤ m₂) (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (_p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1)) (_q : Fin (m₂ + 1)) (_ : PlaneLamanTour.IsValidRotSys R₁) (_ : PlaneLamanTour.IsValidRotSys R₂) (_ : PlaneLamanTour.IsKynclRealizable R₁) (_ : PlaneLamanTour.IsKynclRealizable R₂) (w₁ : PlaneLamanTour.Edge (m₁ + 1) → ℝ) (w₂ : PlaneLamanTour.Edge (m₂ + 1) → ℝ) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₁) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₂), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.starEdges",
+          "PlaneLamanTour.inducedEdges"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_star_and_induced_pos",
+        "statement": "(PlaneLamanTour.starEdges 0).card = 3 ∧ (PlaneLamanTour.inducedEdges Finset.univ {0, 1, 2}).card = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsLamanGraph",
+          "PlaneLamanTour.Edge"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isLamanGraph_pos",
+        "statement": "PlaneLamanTour.IsLamanGraph Finset.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.IsMinCostTour",
+          "PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_1",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.tourEdges",
+          "PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_2"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isMinCostTour_pos",
+        "statement": "PlaneLamanTour.IsMinCostTour PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_1 (fun (e : PlaneLamanTour.Edge 4) => if ↑e = (0, 2) then 1 else 0) (PlaneLamanTour.tourEdges PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_2 (Equiv.refl (Fin 4)))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsMinCostTour",
+          "PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_1",
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.tourEdges",
+          "PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_2",
+          "PlaneLamanTour.Sanity.test_isMinCostTour_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isMinCostTour_neg",
+        "statement": "¬PlaneLamanTour.IsMinCostTour PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_1 (fun (e : PlaneLamanTour.Edge 4) => if ↑e = (0, 2) then 1 else 0) (PlaneLamanTour.tourEdges PlaneLamanTour.Sanity.test_isMinCostTour_pos._proof_2 (Equiv.ofBijective ![0, 2, 1, 3] PlaneLamanTour.Sanity.test_isMinCostTour_neg._proof_1))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "PlaneLamanTour.Sanity.star3Graph",
+          "PlaneLamanTour.treePathDist",
+          "PlaneLamanTour.Sanity.instDecidableRelFinOfNatNatAdjStar3Graph",
+          "PlaneLamanTour.Sanity.star3Leaf",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg",
+        "statement": "∃ (hT : PlaneLamanTour.Sanity.star3Graph.IsTree), PlaneLamanTour.treePathDist hT PlaneLamanTour.Sanity.star3Leaf (fun (x : ↥PlaneLamanTour.Sanity.star3Graph.edgeFinset) => 1) (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1) = 2 ∧ ¬PlaneLamanTour.treePathDist hT PlaneLamanTour.Sanity.star3Leaf (fun (x : ↥PlaneLamanTour.Sanity.star3Graph.edgeFinset) => 1) (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.Edge",
+          "PlaneLamanTour.inducedEdges",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_induced_neg",
+        "statement": "PlaneLamanTour.mkEdge 0 3 PlaneLamanTour.Sanity.test_edgeDisjoint_neg._proof_1 ∉ PlaneLamanTour.inducedEdges Finset.univ {0, 1, 2}"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsValidRotSys"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isValidRotSys_neg",
+        "statement": "¬PlaneLamanTour.IsValidRotSys fun (x : Fin 3) => []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.IsCyclicShift"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_isCyclicShift_neg",
+        "statement": "¬PlaneLamanTour.IsCyclicShift [1, 2, 3] [1, 3, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "PlaneLamanTour.treePathVec",
+          "PlaneLamanTour.Sanity.star3Graph",
+          "PlaneLamanTour.Sanity.instDecidableRelFinOfNatNatAdjStar3Graph",
+          "PlaneLamanTour.Sanity.star3Leaf",
+          "PlaneLamanTour.mkEdge",
+          "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1",
+          "PlaneLamanTour.Sanity.test_treePathVec_neg._proof_1"
+        ],
+        "name": "PlaneLamanTour.Sanity.test_treePathVec_neg",
+        "statement": "∀ (hT : PlaneLamanTour.Sanity.star3Graph.IsTree), ¬PlaneLamanTour.treePathVec hT PlaneLamanTour.Sanity.star3Leaf (PlaneLamanTour.mkEdge 0 1 PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg._proof_1) ⟨s(2, 3), PlaneLamanTour.Sanity.test_treePathVec_neg._proof_1⟩ = 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "PlaneLamanTour.Sanity.test_a8Rot_pos",
+        "PlaneLamanTour.Sanity.test_badRot5A_pos",
+        "PlaneLamanTour.Sanity.test_badRot5B_pos",
+        "PlaneLamanTour.Sanity.test_cut_pos",
+        "PlaneLamanTour.Sanity.test_d6Rot_pos",
+        "PlaneLamanTour.Sanity.test_edgeCost_pos",
+        "PlaneLamanTour.Sanity.test_edgeDisjoint_pos",
+        "PlaneLamanTour.Sanity.test_isLamanGraph_pos",
+        "PlaneLamanTour.Sanity.test_isMinCostTour_pos",
+        "PlaneLamanTour.Sanity.test_isPlane_pos",
+        "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_pos",
+        "PlaneLamanTour.Sanity.test_isSubtourExact_pos",
+        "PlaneLamanTour.Sanity.test_isSubtourFeasible_pos",
+        "PlaneLamanTour.Sanity.test_mkEdge_pos",
+        "PlaneLamanTour.Sanity.test_nextFin_tour_pos",
+        "PlaneLamanTour.Sanity.test_restrictRot_pos",
+        "PlaneLamanTour.Sanity.test_rotSys_defs_pos",
+        "PlaneLamanTour.Sanity.test_star_and_induced_pos",
+        "PlaneLamanTour.Sanity.test_strictUncrossing_pos",
+        "PlaneLamanTour.Sanity.test_treePathDist_pos_and_neg",
+        "PlaneLamanTour.Sanity.test_treePathVec_pos"
+      ],
+      "negative": [
+        "PlaneLamanTour.Sanity.test_a8Rot_neg",
+        "PlaneLamanTour.Sanity.test_cutEdges_neg",
+        "PlaneLamanTour.Sanity.test_cutVec_neg",
+        "PlaneLamanTour.Sanity.test_d6Rot_neg",
+        "PlaneLamanTour.Sanity.test_edgeCost_neg",
+        "PlaneLamanTour.Sanity.test_edgeDisjoint_neg",
+        "PlaneLamanTour.Sanity.test_induced_neg",
+        "PlaneLamanTour.Sanity.test_isCyclicShift_neg",
+        "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad4",
+        "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5A",
+        "PlaneLamanTour.Sanity.test_isKynclRealizable_neg_bad5B",
+        "PlaneLamanTour.Sanity.test_isLamanGraph_neg_card",
+        "PlaneLamanTour.Sanity.test_isLamanGraph_neg_hereditary",
+        "PlaneLamanTour.Sanity.test_isMinCostTour_neg",
+        "PlaneLamanTour.Sanity.test_isPlane_neg",
+        "PlaneLamanTour.Sanity.test_isSimpleCrossingRel_neg",
+        "PlaneLamanTour.Sanity.test_isSubtourExact_neg",
+        "PlaneLamanTour.Sanity.test_isSubtourFeasible_neg",
+        "PlaneLamanTour.Sanity.test_isTour_neg",
+        "PlaneLamanTour.Sanity.test_isValidRotSys_neg",
+        "PlaneLamanTour.Sanity.test_joinRot_disjoint_neg",
+        "PlaneLamanTour.Sanity.test_mkEdge_neg",
+        "PlaneLamanTour.Sanity.test_nextFin_neg",
+        "PlaneLamanTour.Sanity.test_predOfSuccAbove_neg",
+        "PlaneLamanTour.Sanity.test_restrictRot_neg",
+        "PlaneLamanTour.Sanity.test_reverseRot_neg",
+        "PlaneLamanTour.Sanity.test_rotCross_quadRot_neg",
+        "PlaneLamanTour.Sanity.test_rotCross_twistedRot_neg",
+        "PlaneLamanTour.Sanity.test_rotEquiv_neg",
+        "PlaneLamanTour.Sanity.test_star_neg",
+        "PlaneLamanTour.Sanity.test_strictUncrossing_neg",
+        "PlaneLamanTour.Sanity.test_subRotIso_neg",
+        "PlaneLamanTour.Sanity.test_treePathDist_neg",
+        "PlaneLamanTour.Sanity.test_treePathVec_neg"
+      ]
+    }
+  }
+}

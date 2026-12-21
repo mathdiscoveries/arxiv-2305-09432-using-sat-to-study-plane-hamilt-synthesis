@@ -1,0 +1,21 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "principal theorem directly formalizing the target statement and range/limitation claims in evidence/target.md",
+    "aux": "supporting structural theorem or building block (rotation-system crossing axioms, all-crossed A8 certificate, join preservation, and twisted drawing family), compared for completeness"
+  },
+  "roles": {
+    "PlaneLamanTour.tightPath_laman_completion": "core",
+    "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "core",
+    "PlaneLamanTour.convex_sharpness_2n_minus_3": "core",
+    "PlaneLamanTour.d6_no_strict_uncrossing": "core",
+    "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "core",
+    "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "core",
+    "PlaneLamanTour.rotCross_isSimpleCrossingRel": "aux",
+    "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "aux",
+    "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "aux",
+    "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "aux"
+  },
+  "note": "All 10 compared declarations in comparator.json (6 core, 4 supporting aux) are proved in pure-kernel Lean 4 with zero sorry outside Challenge.lean, zero native_decide, and standard axioms only."
+}

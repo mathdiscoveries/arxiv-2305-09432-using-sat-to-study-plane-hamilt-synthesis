@@ -1,0 +1,95 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d855bbb72bd20f63e6e6d004404faea7b3f4eebddd6e7fc5eb6367ad7b7c719a",
+    "lake-manifest.json": "ce1db9ddc9010e5516a6ff28b15c0b6c69772faaf12391ad8ef1f00b70f8da1e",
+    "lakefile.toml": "02804e37dfe63e3b60b1788f6f08d62615b78ec3322a9cf4cbc46dd8396e4bcf",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "5964fa24f1b9de87aea54879689c3259b6e52b617b6cd19eddc78c5ac6606354",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PlaneLamanTour.IsLamanGraph",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlaneLamanTour.convexRot",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PlaneLamanTour.convexRot",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlaneLamanTour.joinRot",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PlaneLamanTour.nextFin",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PlaneLamanTour.treePathVec",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "True",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "True",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "∃ (m₁ : ℕ) (m₂ : ℕ) (hm₁ : 2 ≤ m₁) (hm₂ : 2 ≤ m₂) (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1)) (q : Fin (m₂ + 1)) (_ : PlaneLamanTour.IsValidRotSys R₁) (_ : PlaneLamanTour.IsValidRotSys R₂) (_ : PlaneLamanTour.IsKynclRealizable R₁) (_ : PlaneLamanTour.IsKynclRealizable R₂) (w₁ : PlaneLamanTour.Edge (m₁ + 1) → ℝ) (w₂ : PlaneLamanTour.Edge (m₂ + 1) → ℝ) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁) (_ : PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₁) (_ : PlaneLamanTour.IsSubtourExact ⋯ w₂), True",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "∃ (n : ℕ) (_ : 32 ≤ n), True",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "∃ (n : ℕ) (R : PlaneLamanTour.RotSys n), True",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "∃ (n : ℕ) (_ : 3 ≤ n) (_ : n ≤ 5) (R : PlaneLamanTour.RotSys n) (_ : PlaneLamanTour.IsValidRotSys R) (_ : PlaneLamanTour.IsKynclRealizable R), True",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "∃ (n : ℕ) (hn : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (_ : PlaneLamanTour.IsSubtourExact hn w) (C : Finset (PlaneLamanTour.Edge n)) (_ : PlaneLamanTour.IsMinCostTour hn w C), True",
+      "PlaneLamanTour.tightPath_laman_completion": "∃ (n : ℕ) (_ : 3 ≤ n) (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (_ : PlaneLamanTour.IsSimpleCrossingRel cross) (w : PlaneLamanTour.Edge n → ℝ) (_ : PlaneLamanTour.StrictUncrossing cross w) (W : Type) (inst : Fintype W) (inst_1 : DecidableEq W) (G : SimpleGraph W) (inst_2 : DecidableRel G.Adj) (hTree : G.IsTree) (leaf : Fin n ↪ W) (_ : ∀ (i : Fin n), G.degree (leaf i) = 1) (_ : ∀ v ∉ Set.range ⇑leaf, G.degree v = 3) (len : ↥G.edgeFinset → ℝ) (_ : ∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), leaf i ∉ ↑te) → 0 ≤ len te) (_ : ∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) (F : Finset (PlaneLamanTour.Edge n)) (_ : ∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) (_ : LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf ↑e), True",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "∃ (m : ℕ) (_ : 3 ≤ m), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing": "b45ced4152bef41c94a31aecc0efade7387899099c5bce7a9f57c95902e58c83",
+      "PlaneLamanTour.convex_sharpness_2n_minus_3": "1da44e81c79d4d28a35787d73637fb22feb822873a549ab74f014dd0f1b04d37",
+      "PlaneLamanTour.d6_no_strict_uncrossing": "f458cc12720b94dae605c15766e96a60adeaf724ed9549b9e5f7f94cc2ed239c",
+      "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact": "9fe77fd7d8b400249889cd7ffb4b1ef98cbf8ab6b6ad971cb2b1cb32343787eb",
+      "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour": "990ad85aa77290540cbe29df3f0b4e6f73db18bf826edb5f939cdfc3fbfa72cb",
+      "PlaneLamanTour.rotCross_isSimpleCrossingRel": "7ff9718a53e1ed3e4095a750a668ef17281893f0839c68a2be23b46049070d1a",
+      "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing": "7816c930577cbff7cf8251cc55a056d783e5cf472b8a33244502c47fe48be741",
+      "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman": "1f637f90dd4140d1f043fb996b3d5a4e64bb300662c625b61f86e9a0a88c4836",
+      "PlaneLamanTour.tightPath_laman_completion": "40452feabde6b850513c1b646f127869106058557315482e67bd8ed0cfe9c5da",
+      "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing": "5d4ac51519a0bddae10cf80e29c03a27cf1710d3b2a1ea332056e9cc6205d607"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PlaneLamanTour"
+}

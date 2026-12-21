@@ -1,0 +1,121 @@
+{
+  "title": "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Standalone pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization of partial progress on Bergold, Felsner, M. Reddy, and Scheucher's Conjecture 1 (arXiv:2305.09432v1) on plane Hamiltonian (2n - 3)-edge subdrawings in simple drawings of K_n. Proves all 10 compared theorems (6 core and 4 supporting): general tight-path Laman completion on trivalent trees (modeled directly on Mathlib SimpleGraph.IsTree) for any simple crossing relation with strict uncrossing edge costs; extension of every minimum-cost tour to a plane Laman graph whenever strict uncrossing costs have an exact subtour elimination LP relaxation (via self-contained finite-dimensional conic LP duality, laminar uncrossing, and trivalent completion); sharpness of 2n - 3 for all n >= 3 via the regular convex n-gon; exact minimality at order 6 (explicit 6-vertex Kyncl-realizable obstruction D6 admitting no strict uncrossing costs, paired with full verification that every Kyncl-realizable simple drawing of order 3, 4, or 5 admits exact strict uncrossing costs); and an infinite family for every n >= 32 (constructed by double-joining the all-crossed 8-vertex drawing A8 onto twisted drawings) admitting exact strict uncrossing costs in which every edge is crossed and no vertex star plus any tour is plane. Simple drawings in the combinatorial constructions are represented via Kyncl's Theorem 2.3 realizable rotation-system characterization. Unrestricted Conjecture 1 remains open. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2305.09432",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00454-020-00204-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2203.06143",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00454-023-00610-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2208.05819",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2303.15610",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2403.12898",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00454-025-00752-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2409.01723",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2410.09922",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.7155/jgaa.v29i3.3004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2504.02650",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2508.16178",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2209.03072",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1612.06797",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.7155/jgaa.v29i3.2999",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-031-49275-4_3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2308.10735",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "simple drawings",
+    "complete graphs",
+    "plane Hamiltonian subdrawings",
+    "Laman graphs",
+    "subtour elimination polytope",
+    "rotation systems",
+    "discrete geometry"
+  ]
+}

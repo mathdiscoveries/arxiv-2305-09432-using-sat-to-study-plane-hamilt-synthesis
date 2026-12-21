@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlaneLamanTour.tightPath_laman_completion",
+    "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman",
+    "PlaneLamanTour.convex_sharpness_2n_minus_3",
+    "PlaneLamanTour.d6_no_strict_uncrossing",
+    "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing",
+    "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour",
+    "PlaneLamanTour.rotCross_isSimpleCrossingRel",
+    "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing",
+    "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact",
+    "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+# PlaneLamanTour Module Index
+
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) module structure:
+
+- `Defs.lean` — Shared public specifications mirrored verbatim in `Challenge.lean` (`Edge`, `IsSimpleCrossingRel`, `IsPlane`, `IsLamanGraph`, `StrictUncrossing`, `Tour`, `SubtourFeasible`, `SubtourExact`, `TrivalentLeafTree`, `treePathDist`, `RotSys`, `IsValidRotSys`, `IsKynclRealizable`, `rotCross`, `joinRot`, `twistedRot`, `d6Rot`).
+- `LaminarTree.lean` — Unrooted laminar split families (`IsLaminar`, `allSplits`, `cutVec`, `laminarDist`), four-leaf strict-uncrossing planarity, dual length extraction and linear independence (`finrank = n + |T|`), branch contraction and degree-`r >= 4` split identity, and induced subtree rank bound `<= 2k - 3`.
+- `SimpleGraphTreeBridge.lean` — Bidirectional bridge between Mathlib `SimpleGraph.IsTree` trivalent leaf-labeled trees (`TrivalentLeafTree`) and maximal laminar split families (`IsLaminar` of cardinality `n - 3`), preserving path distances and path incidence linear independence.
+- `LamanCompletion.lean` — Open-box subspace avoidance, linear right inverse, general-position cost perturbation, compact upper-level optimization over finite tree cones, degree-`r >= 4` elimination, and Core Theorem 1 (`tightPath_laman_completion`).
+- `SubtourDuality.lean` — Self-contained finite-dimensional conic LP duality for the subtour elimination polytope (`geometric_hahn_banach_point_closed`), submodular laminar uncrossing, complementary slackness, tour-interval trivalent tree construction, tour path-row linear independence, and Core Theorem 2 (`subtourExact_minTour_extends_to_plane_laman`).
+- `RotationSys.lean` — Combinatorial rotation-system infrastructure: `rotCross_isSimpleCrossingRel`, 4-vertex and 5-vertex restriction normalization, `convexRot`, `twistedRot`, `d6Rot`, `a8Rot`, and universal `joinRot` Kynčl-realizability and crossing-case preservation.
+- `ConvexSharpness.lean` — Regular convex `n`-gon chord costs, strict uncrossing via trigonometric identities, perimeter subtour exactness, chord-splitting `<= 2n - 3` bound, and Core Theorem 3 (`convex_sharpness_2n_minus_3`).
+- `SmallCertificates.lean` — `D6` Kynčl realizability and 6-crossing obstruction (`d6_no_strict_uncrossing`), exhaustive order `3, 4, 5` exact strict uncrossing certification (`small_orders_3_4_5_admit_exact_strict_uncrossing`), and `A8` all-crossed exact strict uncrossing certification (`a8_exists_all_edges_crossed_exact_strict_uncrossing`).
+- `JoinAndOrder32.lean` — Cost/dual preservation under `joinRot` (`join_preserves_realizable_strict_uncrossing_and_subtour_exact`), quadratic exact strict uncrossing costs on `twistedRot m` (`twistedRot_realizable_and_exact_strict_uncrossing`), and the double-`A8` `n >= 32` construction (`order_ge_32_all_crossed_no_plane_star_tour`).
+- `Sanity.lean` — Positive and negated negative calibration tests for every specification definition in `Challenge.lean`, plus explicit hypothesis-satisfiability witnesses.
+- `Verify.lean` — `#print axioms` audit across the 191 explicitly listed public declarations in `PlaneLamanTour`.
+- `BARRIERS.md` — Explicit documentation of the Kynčl Theorem 2.3 topological-to-combinatorial modeling boundary and open status of unrestricted Conjecture 1.

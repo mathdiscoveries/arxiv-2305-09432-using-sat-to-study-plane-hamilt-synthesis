@@ -1,0 +1,482 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.Edge",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => { p : Fin n × Fin n // p.1 < p.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsCyclicShift",
+      "type": "{α : Type} → List α → List α → Prop",
+      "value": "fun {α : Type} (l₁ l₂ : List α) => ∃ (k : ℕ), l₂ = l₁.rotate k"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsKynclRealizable",
+      "type": "{n : ℕ} → PlaneLamanTour.RotSys n → Prop",
+      "value": "fun {n : ℕ} (R : PlaneLamanTour.RotSys n) =>\n  ¬PlaneLamanTour.SubRotIso R PlaneLamanTour.badRot4 ∧\n    ¬PlaneLamanTour.SubRotIso R PlaneLamanTour.badRot5A ∧ ¬PlaneLamanTour.SubRotIso R PlaneLamanTour.badRot5B"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsLamanGraph",
+      "type": "{n : ℕ} → Finset (PlaneLamanTour.Edge n) → Prop",
+      "value": "fun {n : ℕ} (H : Finset (PlaneLamanTour.Edge n)) =>\n  H.card = 2 * n - 3 ∧ ∀ (S : Finset (Fin n)), 2 ≤ S.card → (PlaneLamanTour.inducedEdges H S).card ≤ 2 * S.card - 3"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsMinCostTour",
+      "type": "{n : ℕ} → 3 ≤ n → (PlaneLamanTour.Edge n → ℝ) → Finset (PlaneLamanTour.Edge n) → Prop",
+      "value": "fun {n : ℕ} (hn : 3 ≤ n) (w : PlaneLamanTour.Edge n → ℝ) (C : Finset (PlaneLamanTour.Edge n)) =>\n  PlaneLamanTour.IsTour hn C ∧\n    ∀ (C' : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsTour hn C' → ∑ e ∈ C, w e ≤ ∑ e ∈ C', w e"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsPlane",
+      "type": "{n : ℕ} → (PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) → Finset (PlaneLamanTour.Edge n) → Prop",
+      "value": "fun {n : ℕ} (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (H : Finset (PlaneLamanTour.Edge n)) =>\n  ∀ e₁ ∈ H, ∀ e₂ ∈ H, ¬cross e₁ e₂"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsSimpleCrossingRel",
+      "type": "{n : ℕ} → (PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) → Prop",
+      "value": "fun {n : ℕ} (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) =>\n  (∀ (e₁ e₂ : PlaneLamanTour.Edge n), cross e₁ e₂ → cross e₂ e₁) ∧\n    ∀ (e₁ e₂ : PlaneLamanTour.Edge n), cross e₁ e₂ → PlaneLamanTour.edgeDisjoint e₁ e₂"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsSubtourExact",
+      "type": "{n : ℕ} → 3 ≤ n → (PlaneLamanTour.Edge n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (hn : 3 ≤ n) (w : PlaneLamanTour.Edge n → ℝ) =>\n  ∃ (C₀ : Finset (PlaneLamanTour.Edge n)),\n    PlaneLamanTour.IsTour hn C₀ ∧\n      ∀ (x : PlaneLamanTour.Edge n → ℝ),\n        PlaneLamanTour.IsSubtourFeasible x → ∑ e ∈ C₀, w e ≤ ∑ e : PlaneLamanTour.Edge n, w e * x e"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.IsSubtourFeasible.eq_1",
+          "statement": "∀ {n : ℕ} (x : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.IsSubtourFeasible x = ((∀ (e : PlaneLamanTour.Edge n), 0 ≤ x e) ∧ (∀ (i : Fin n), ∑ e ∈ PlaneLamanTour.cutEdges {i}, x e = 2) ∧ ∀ (S : Finset (Fin n)), S.Nonempty → S ≠ Finset.univ → 2 ≤ ∑ e ∈ PlaneLamanTour.cutEdges S, x e)"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.IsSubtourFeasible",
+      "type": "{n : ℕ} → (PlaneLamanTour.Edge n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (x : PlaneLamanTour.Edge n → ℝ) =>\n  (∀ (e : PlaneLamanTour.Edge n), 0 ≤ x e) ∧\n    (∀ (i : Fin n), ∑ e ∈ PlaneLamanTour.cutEdges {i}, x e = 2) ∧\n      ∀ (S : Finset (Fin n)), S.Nonempty → S ≠ Finset.univ → 2 ≤ ∑ e ∈ PlaneLamanTour.cutEdges S, x e"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.IsTour.eq_1",
+          "statement": "∀ {n : ℕ} (hn : 3 ≤ n) (C : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsTour hn C = ∃ (σ : Equiv.Perm (Fin n)), C = PlaneLamanTour.tourEdges ⋯ σ"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.IsTour",
+      "type": "{n : ℕ} → 3 ≤ n → Finset (PlaneLamanTour.Edge n) → Prop",
+      "value": "fun {n : ℕ} (hn : 3 ≤ n) (C : Finset (PlaneLamanTour.Edge n)) =>\n  ∃ (σ : Equiv.Perm (Fin n)), C = PlaneLamanTour.tourEdges ⋯ σ"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.IsValidRotSys",
+      "type": "{n : ℕ} → PlaneLamanTour.RotSys n → Prop",
+      "value": "fun {n : ℕ} (R : PlaneLamanTour.RotSys n) => ∀ (v : Fin n), (R v).Nodup ∧ ∀ (u : Fin n), u ∈ R v ↔ u ≠ v"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.RotEquiv",
+      "type": "{n : ℕ} → PlaneLamanTour.RotSys n → PlaneLamanTour.RotSys n → Prop",
+      "value": "fun {n : ℕ} (R₁ R₂ : PlaneLamanTour.RotSys n) => ∀ (v : Fin n), PlaneLamanTour.IsCyclicShift (R₁ v) (R₂ v)"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.RotSys",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => Fin n → List (Fin n)"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.StrictUncrossing",
+      "type": "{n : ℕ} → (PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) → (PlaneLamanTour.Edge n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (w : PlaneLamanTour.Edge n → ℝ) =>\n  ∀ (e₁ e₂ : PlaneLamanTour.Edge n),\n    cross e₁ e₂ →\n      PlaneLamanTour.edgeCost w (↑e₁).1 (↑e₂).1 + PlaneLamanTour.edgeCost w (↑e₁).2 (↑e₂).2 < w e₁ + w e₂ ∧\n        PlaneLamanTour.edgeCost w (↑e₁).1 (↑e₂).2 + PlaneLamanTour.edgeCost w (↑e₁).2 (↑e₂).1 < w e₁ + w e₂",
+      "value_typed": "fun {n : ℕ} (cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop) (w : PlaneLamanTour.Edge n → ℝ) =>\n  ∀ (e₁ e₂ : PlaneLamanTour.Edge n),\n    cross e₁ e₂ →\n      PlaneLamanTour.edgeCost w (↑e₁ : Fin n × Fin n).1 (↑e₂ : Fin n × Fin n).1 +\n            PlaneLamanTour.edgeCost w (↑e₁ : Fin n × Fin n).2 (↑e₂ : Fin n × Fin n).2 <\n          w e₁ + w e₂ ∧\n        PlaneLamanTour.edgeCost w (↑e₁ : Fin n × Fin n).1 (↑e₂ : Fin n × Fin n).2 +\n            PlaneLamanTour.edgeCost w (↑e₁ : Fin n × Fin n).2 (↑e₂ : Fin n × Fin n).1 <\n          w e₁ + w e₂"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.SubRotIso",
+      "type": "{n k : ℕ} → PlaneLamanTour.RotSys n → PlaneLamanTour.RotSys k → Prop",
+      "value": "fun {n k : ℕ} (R : PlaneLamanTour.RotSys n) (S : PlaneLamanTour.RotSys k) =>\n  ∃ (f : Fin k ↪ Fin n) (rev : Bool),\n    PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot (if rev = true then PlaneLamanTour.reverseRot R else R) f) S"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_1",
+          "statement": "PlaneLamanTour.a8Rot 0 = [1, 2, 3, 4, 5, 6, 7]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_2",
+          "statement": "PlaneLamanTour.a8Rot 1 = [0, 6, 5, 7, 4, 2, 3]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_3",
+          "statement": "PlaneLamanTour.a8Rot 2 = [0, 5, 7, 4, 6, 3, 1]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_4",
+          "statement": "PlaneLamanTour.a8Rot 3 = [0, 2, 6, 7, 1, 4, 5]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_5",
+          "statement": "PlaneLamanTour.a8Rot 4 = [0, 7, 6, 3, 1, 2, 5]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_6",
+          "statement": "PlaneLamanTour.a8Rot 5 = [0, 3, 4, 6, 1, 7, 2]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_7",
+          "statement": "PlaneLamanTour.a8Rot 6 = [0, 1, 5, 3, 4, 2, 7]"
+        },
+        {
+          "name": "PlaneLamanTour.a8Rot.eq_8",
+          "statement": "PlaneLamanTour.a8Rot 7 = [0, 1, 5, 3, 6, 2, 4]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.a8Rot",
+      "type": "PlaneLamanTour.RotSys 8",
+      "value": "fun (x : Fin 8) =>\n  match x with\n  | 0 => [1, 2, 3, 4, 5, 6, 7]\n  | 1 => [0, 6, 5, 7, 4, 2, 3]\n  | 2 => [0, 5, 7, 4, 6, 3, 1]\n  | 3 => [0, 2, 6, 7, 1, 4, 5]\n  | 4 => [0, 7, 6, 3, 1, 2, 5]\n  | 5 => [0, 3, 4, 6, 1, 7, 2]\n  | 6 => [0, 1, 5, 3, 4, 2, 7]\n  | 7 => [0, 1, 5, 3, 6, 2, 4]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.badRot4.eq_1",
+          "statement": "PlaneLamanTour.badRot4 0 = [1, 2, 3]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot4.eq_2",
+          "statement": "PlaneLamanTour.badRot4 1 = [0, 2, 3]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot4.eq_3",
+          "statement": "PlaneLamanTour.badRot4 2 = [0, 3, 1]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot4.eq_4",
+          "statement": "PlaneLamanTour.badRot4 3 = [0, 1, 2]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.badRot4",
+      "type": "PlaneLamanTour.RotSys 4",
+      "value": "fun (x : Fin 4) =>\n  match x with\n  | 0 => [1, 2, 3]\n  | 1 => [0, 2, 3]\n  | 2 => [0, 3, 1]\n  | 3 => [0, 1, 2]"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.badRot5A.eq_1",
+          "statement": "PlaneLamanTour.badRot5A 0 = [1, 2, 3, 4]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot5A.eq_2",
+          "statement": "PlaneLamanTour.badRot5A 1 = [0, 2, 3, 4]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot5A.eq_3",
+          "statement": "PlaneLamanTour.badRot5A 2 = [0, 3, 1, 4]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot5A.eq_4",
+          "statement": "PlaneLamanTour.badRot5A 3 = [0, 4, 2, 1]"
+        },
+        {
+          "name": "PlaneLamanTour.badRot5A.eq_5",
+          "statement": "PlaneLamanTour.badRot5A 4 = [0, 3, 1, 2]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.badRot5A",
+      "type": "PlaneLamanTour.RotSys 5",
+      "value": "fun (x : Fin 5) =>\n  match x with\n  | 0 => [1, 2, 3, 4]\n  | 1 => [0, 2, 3, 4]\n  | 2 => [0, 3, 1, 4]\n  | 3 => [0, 4, 2, 1]\n  | 4 => [0, 3, 1, 2]"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.badRot5B",
+      "type": "PlaneLamanTour.RotSys 5",
+      "value": "fun (x : Fin 5) =>\n  match x with\n  | 0 => [1, 2, 3, 4]\n  | 1 => [0, 2, 4, 3]\n  | 2 => [0, 3, 1, 4]\n  | 3 => [0, 4, 2, 1]\n  | 4 => [0, 1, 3, 2]"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.cutEdges",
+      "type": "{n : ℕ} → Finset (Fin n) → Finset (PlaneLamanTour.Edge n)",
+      "value": "fun {n : ℕ} (S : Finset (Fin n)) => {e : PlaneLamanTour.Edge n | ((↑e).1 ∈ S) ≠ ((↑e).2 ∈ S)}",
+      "value_typed": "fun {n : ℕ} (S : Finset (Fin n)) =>\n  {e : PlaneLamanTour.Edge n | ((↑e : Fin n × Fin n).1 ∈ S) ≠ ((↑e : Fin n × Fin n).2 ∈ S)}"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_1",
+          "statement": "PlaneLamanTour.d6Rot 0 = [1, 2, 3, 4, 5]"
+        },
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_2",
+          "statement": "PlaneLamanTour.d6Rot 1 = [0, 5, 2, 4, 3]"
+        },
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_3",
+          "statement": "PlaneLamanTour.d6Rot 2 = [0, 3, 5, 4, 1]"
+        },
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_4",
+          "statement": "PlaneLamanTour.d6Rot 3 = [0, 2, 5, 4, 1]"
+        },
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_5",
+          "statement": "PlaneLamanTour.d6Rot 4 = [0, 5, 2, 1, 3]"
+        },
+        {
+          "name": "PlaneLamanTour.d6Rot.eq_6",
+          "statement": "PlaneLamanTour.d6Rot 5 = [0, 1, 2, 3, 4]"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.d6Rot",
+      "type": "PlaneLamanTour.RotSys 6",
+      "value": "fun (x : Fin 6) =>\n  match x with\n  | 0 => [1, 2, 3, 4, 5]\n  | 1 => [0, 5, 2, 4, 3]\n  | 2 => [0, 3, 5, 4, 1]\n  | 3 => [0, 2, 5, 4, 1]\n  | 4 => [0, 5, 2, 1, 3]\n  | 5 => [0, 1, 2, 3, 4]"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.edgeCost",
+      "type": "{n : ℕ} → (PlaneLamanTour.Edge n → ℝ) → Fin n → Fin n → ℝ",
+      "value": "fun {n : ℕ} (w : PlaneLamanTour.Edge n → ℝ) (a b : Fin n) => if h : a ≠ b then w (PlaneLamanTour.mkEdge a b h) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.edgeDisjoint",
+      "type": "{n : ℕ} → PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop",
+      "value": "fun {n : ℕ} (e₁ e₂ : PlaneLamanTour.Edge n) =>\n  (↑e₁).1 ≠ (↑e₂).1 ∧ (↑e₁).1 ≠ (↑e₂).2 ∧ (↑e₁).2 ≠ (↑e₂).1 ∧ (↑e₁).2 ≠ (↑e₂).2",
+      "value_typed": "fun {n : ℕ} (e₁ e₂ : PlaneLamanTour.Edge n) =>\n  (↑e₁ : Fin n × Fin n).1 ≠ (↑e₂ : Fin n × Fin n).1 ∧\n    (↑e₁ : Fin n × Fin n).1 ≠ (↑e₂ : Fin n × Fin n).2 ∧\n      (↑e₁ : Fin n × Fin n).2 ≠ (↑e₂ : Fin n × Fin n).1 ∧ (↑e₁ : Fin n × Fin n).2 ≠ (↑e₂ : Fin n × Fin n).2"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.inducedEdges",
+      "type": "{n : ℕ} → Finset (PlaneLamanTour.Edge n) → Finset (Fin n) → Finset (PlaneLamanTour.Edge n)",
+      "value": "fun {n : ℕ} (H : Finset (PlaneLamanTour.Edge n)) (S : Finset (Fin n)) => {e ∈ H | (↑e).1 ∈ S ∧ (↑e).2 ∈ S}",
+      "value_typed": "fun {n : ℕ} (H : Finset (PlaneLamanTour.Edge n)) (S : Finset (Fin n)) =>\n  {e ∈ H | (↑e : Fin n × Fin n).1 ∈ S ∧ (↑e : Fin n × Fin n).2 ∈ S}"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.joinRot.eq_1",
+          "statement": "∀ {m₁ m₂ : ℕ} (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1)) (q : Fin (m₂ + 1)) (v : Fin (m₁ + m₂)),\n  PlaneLamanTour.joinRot R₁ p R₂ q v =\n    if hv : (↑v : ℕ) < m₁ then\n      have u := ⟨(↑v : ℕ), hv⟩;\n      have qRow := List.map (Fin.natAdd m₁) (List.filterMap (PlaneLamanTour.predOfSuccAbove q) (R₂ q));\n      List.flatMap (fun (x : Fin (m₁ + 1)) => if (x == p) = true then qRow else (Option.map (Fin.castAdd m₂) (PlaneLamanTour.predOfSuccAbove p x)).toList) (R₁ (p.succAbove u))\n    else\n      have w := ⟨(↑v : ℕ) - m₁, ⋯⟩;\n      have pRow := List.map (Fin.castAdd m₂) (List.filterMap (PlaneLamanTour.predOfSuccAbove p) (R₁ p));\n      List.flatMap (fun (y : Fin (m₂ + 1)) => if (y == q) = true then pRow else (Option.map (Fin.natAdd m₁) (PlaneLamanTour.predOfSuccAbove q y)).toList) (R₂ (q.succAbove w))"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.joinRot",
+      "type": "{m₁ m₂ : ℕ} →\n  PlaneLamanTour.RotSys (m₁ + 1) →\n    Fin (m₁ + 1) → PlaneLamanTour.RotSys (m₂ + 1) → Fin (m₂ + 1) → PlaneLamanTour.RotSys (m₁ + m₂)",
+      "value": "fun {m₁ m₂ : ℕ} (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1))\n    (q : Fin (m₂ + 1)) (v : Fin (m₁ + m₂)) =>\n  if hv : ↑v < m₁ then\n    have u := ⟨↑v, hv⟩;\n    have qRow := List.map (Fin.natAdd m₁) (List.filterMap (PlaneLamanTour.predOfSuccAbove q) (R₂ q));\n    List.flatMap\n      (fun (x : Fin (m₁ + 1)) =>\n        if (x == p) = true then qRow else (Option.map (Fin.castAdd m₂) (PlaneLamanTour.predOfSuccAbove p x)).toList)\n      (R₁ (p.succAbove u))\n  else\n    have w := ⟨↑v - m₁, ⋯⟩;\n    have pRow := List.map (Fin.castAdd m₂) (List.filterMap (PlaneLamanTour.predOfSuccAbove p) (R₁ p));\n    List.flatMap\n      (fun (y : Fin (m₂ + 1)) =>\n        if (y == q) = true then pRow else (Option.map (Fin.natAdd m₁) (PlaneLamanTour.predOfSuccAbove q y)).toList)\n      (R₂ (q.succAbove w))",
+      "value_typed": "fun {m₁ m₂ : ℕ} (R₁ : PlaneLamanTour.RotSys (m₁ + 1)) (p : Fin (m₁ + 1)) (R₂ : PlaneLamanTour.RotSys (m₂ + 1))\n    (q : Fin (m₂ + 1)) (v : Fin (m₁ + m₂)) =>\n  if hv : (↑v : ℕ) < m₁ then\n    have u := ⟨(↑v : ℕ), hv⟩;\n    have qRow := List.map (Fin.natAdd m₁) (List.filterMap (PlaneLamanTour.predOfSuccAbove q) (R₂ q));\n    List.flatMap\n      (fun (x : Fin (m₁ + 1)) =>\n        if (x == p) = true then qRow else (Option.map (Fin.castAdd m₂) (PlaneLamanTour.predOfSuccAbove p x)).toList)\n      (R₁ (p.succAbove u))\n  else\n    have w := ⟨(↑v : ℕ) - m₁, ⋯⟩;\n    have pRow := List.map (Fin.castAdd m₂) (List.filterMap (PlaneLamanTour.predOfSuccAbove p) (R₁ p));\n    List.flatMap\n      (fun (y : Fin (m₂ + 1)) =>\n        if (y == q) = true then pRow else (Option.map (Fin.natAdd m₁) (PlaneLamanTour.predOfSuccAbove q y)).toList)\n      (R₂ (q.succAbove w))"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.mkEdge.eq_1",
+          "statement": "∀ {n : ℕ} (a b : Fin n) (h : a ≠ b), PlaneLamanTour.mkEdge a b h = if hab : a < b then ⟨(a, b), hab⟩ else ⟨(b, a), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.mkEdge",
+      "type": "{n : ℕ} → (a b : Fin n) → a ≠ b → PlaneLamanTour.Edge n",
+      "value": "fun {n : ℕ} (a b : Fin n) (h : a ≠ b) => if hab : a < b then ⟨(a, b), hab⟩ else ⟨(b, a), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.nextFin.eq_1",
+          "statement": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), PlaneLamanTour.nextFin hn i = ⟨((↑i : ℕ) + 1) % n, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.nextFin",
+      "type": "{n : ℕ} → 0 < n → Fin n → Fin n",
+      "value": "fun {n : ℕ} (hn : 0 < n) (i : Fin n) => ⟨(↑i + 1) % n, ⋯⟩",
+      "value_typed": "fun {n : ℕ} (hn : 0 < n) (i : Fin n) => ⟨((↑i : ℕ) + 1) % n, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.predOfSuccAbove",
+      "type": "{m : ℕ} → Fin (m + 1) → Fin (m + 1) → Option (Fin m)",
+      "value": "fun {m : ℕ} (p x : Fin (m + 1)) => List.find? (fun (i : Fin m) => p.succAbove i == x) (List.finRange m)"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.quadRot",
+      "type": "PlaneLamanTour.RotSys 4",
+      "value": "fun (x : Fin 4) =>\n  match x with\n  | 0 => [1, 2, 3]\n  | 1 => [0, 2, 3]\n  | 2 => [0, 1, 3]\n  | 3 => [0, 1, 2]"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.restrictRot",
+      "type": "{n k : ℕ} → PlaneLamanTour.RotSys n → (Fin k ↪ Fin n) → PlaneLamanTour.RotSys k",
+      "value": "fun {n k : ℕ} (R : PlaneLamanTour.RotSys n) (f : Fin k ↪ Fin n) (i : Fin k) =>\n  List.filterMap (fun (x : Fin n) => List.find? (fun (j : Fin k) => f j == x) (List.finRange k)) (R (f i))",
+      "value_typed": "fun {n k : ℕ} (R : PlaneLamanTour.RotSys n) (f : Fin k ↪ Fin n) (i : Fin k) =>\n  List.filterMap (fun (x : Fin n) => List.find? (fun (j : Fin k) => (f : Fin k → Fin n) j == x) (List.finRange k))\n    (R ((f : Fin k → Fin n) i))"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.reverseRot",
+      "type": "{n : ℕ} → PlaneLamanTour.RotSys n → PlaneLamanTour.RotSys n",
+      "value": "fun {n : ℕ} (R : PlaneLamanTour.RotSys n) (v : Fin n) => (R v).reverse"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.rotCross",
+      "type": "{n : ℕ} → PlaneLamanTour.RotSys n → PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop",
+      "value": "fun {n : ℕ} (R : PlaneLamanTour.RotSys n) (e₁ e₂ : PlaneLamanTour.Edge n) =>\n  ∃ (f : Fin 4 ↪ Fin n),\n    PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot R f) PlaneLamanTour.quadRot ∧\n      ((↑e₁).1 = f 0 ∧ (↑e₁).2 = f 2 ∨ (↑e₁).1 = f 2 ∧ (↑e₁).2 = f 0) ∧\n        ((↑e₂).1 = f 1 ∧ (↑e₂).2 = f 3 ∨ (↑e₂).1 = f 3 ∧ (↑e₂).2 = f 1)",
+      "value_typed": "fun {n : ℕ} (R : PlaneLamanTour.RotSys n) (e₁ e₂ : PlaneLamanTour.Edge n) =>\n  ∃ (f : Fin 4 ↪ Fin n),\n    PlaneLamanTour.RotEquiv (PlaneLamanTour.restrictRot R f) PlaneLamanTour.quadRot ∧\n      ((↑e₁ : Fin n × Fin n).1 = (f : Fin 4 → Fin n) 0 ∧ (↑e₁ : Fin n × Fin n).2 = (f : Fin 4 → Fin n) 2 ∨\n          (↑e₁ : Fin n × Fin n).1 = (f : Fin 4 → Fin n) 2 ∧ (↑e₁ : Fin n × Fin n).2 = (f : Fin 4 → Fin n) 0) ∧\n        ((↑e₂ : Fin n × Fin n).1 = (f : Fin 4 → Fin n) 1 ∧ (↑e₂ : Fin n × Fin n).2 = (f : Fin 4 → Fin n) 3 ∨\n          (↑e₂ : Fin n × Fin n).1 = (f : Fin 4 → Fin n) 3 ∧ (↑e₂ : Fin n × Fin n).2 = (f : Fin 4 → Fin n) 1)"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.starEdges",
+      "type": "{n : ℕ} → Fin n → Finset (PlaneLamanTour.Edge n)",
+      "value": "fun {n : ℕ} (v : Fin n) => {e : PlaneLamanTour.Edge n | (↑e).1 = v ∨ (↑e).2 = v}",
+      "value_typed": "fun {n : ℕ} (v : Fin n) => {e : PlaneLamanTour.Edge n | (↑e : Fin n × Fin n).1 = v ∨ (↑e : Fin n × Fin n).2 = v}"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.tourEdges",
+      "type": "{n : ℕ} → 0 < n → Equiv.Perm (Fin n) → Finset (PlaneLamanTour.Edge n)",
+      "value": "fun {n : ℕ} (hn : 0 < n) (σ : Equiv.Perm (Fin n)) =>\n  {e : PlaneLamanTour.Edge n |\n    ∃ (i : Fin n),\n      (↑e).1 = σ i ∧ (↑e).2 = σ (PlaneLamanTour.nextFin hn i) ∨ (↑e).1 = σ (PlaneLamanTour.nextFin hn i) ∧ (↑e).2 = σ i}",
+      "value_typed": "fun {n : ℕ} (hn : 0 < n) (σ : Equiv.Perm (Fin n)) =>\n  {e : PlaneLamanTour.Edge n |\n    ∃ (i : Fin n),\n      (↑e : Fin n × Fin n).1 = (σ : Fin n → Fin n) i ∧\n          (↑e : Fin n × Fin n).2 = (σ : Fin n → Fin n) (PlaneLamanTour.nextFin hn i) ∨\n        (↑e : Fin n × Fin n).1 = (σ : Fin n → Fin n) (PlaneLamanTour.nextFin hn i) ∧\n          (↑e : Fin n × Fin n).2 = (σ : Fin n → Fin n) i}"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.treePathDist",
+      "type": "{n : ℕ} →\n  {W : Type} →\n    [inst : Fintype W] →\n      [DecidableEq W] →\n        {G : SimpleGraph W} →\n          [inst_2 : DecidableRel G.Adj] → G.IsTree → (Fin n ↪ W) → (↥G.edgeFinset → ℝ) → PlaneLamanTour.Edge n → ℝ",
+      "value": "fun {n : ℕ} {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree)\n    (leaf : Fin n ↪ W) (len : ↥G.edgeFinset → ℝ) (e : PlaneLamanTour.Edge n) =>\n  ∑ te : ↥G.edgeFinset, PlaneLamanTour.treePathVec hTree leaf e te * len te"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlaneLamanTour.treePathVec.eq_1",
+          "statement": "∀ {n : ℕ} {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] {G : SimpleGraph W} [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree) (leaf : Fin n ↪ W) (e : PlaneLamanTour.Edge n) (te : ↥G.edgeFinset), PlaneLamanTour.treePathVec hTree leaf e te = if (↑te : Sym2 W) ∈ (Exists.choose ⋯).edges then 1 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "PlaneLamanTour.treePathVec",
+      "type": "{n : ℕ} →\n  {W : Type} →\n    [inst : Fintype W] →\n      [DecidableEq W] →\n        {G : SimpleGraph W} →\n          [inst_2 : DecidableRel G.Adj] → G.IsTree → (Fin n ↪ W) → PlaneLamanTour.Edge n → ↥G.edgeFinset → ℝ",
+      "value": "fun {n : ℕ} {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree)\n    (leaf : Fin n ↪ W) (e : PlaneLamanTour.Edge n) (te : ↥G.edgeFinset) =>\n  if ↑te ∈ (Exists.choose ⋯).edges then 1 else 0",
+      "value_typed": "fun {n : ℕ} {W : Type} [Fintype W] [DecidableEq W] {G : SimpleGraph W} [DecidableRel G.Adj] (hTree : G.IsTree)\n    (leaf : Fin n ↪ W) (e : PlaneLamanTour.Edge n) (te : ↥G.edgeFinset) =>\n  if (↑te : Sym2 W) ∈ (Exists.choose ⋯).edges then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlaneLamanTour.twistedRot",
+      "type": "(m : ℕ) → PlaneLamanTour.RotSys m",
+      "value": "fun (m : ℕ) (i : Fin m) =>\n  (List.filter (fun (x : Fin m) => decide (i < x)) (List.finRange m)).reverse ++\n    List.filter (fun (x : Fin m) => decide (x < i)) (List.finRange m)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PlaneLamanTour.IsLamanGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlaneLamanTour.convexRot",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PlaneLamanTour.convexRot",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlaneLamanTour.joinRot",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PlaneLamanTour.nextFin",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PlaneLamanTour.treePathVec",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing",
+      "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.a8Rot ∧ PlaneLamanTour.IsKynclRealizable PlaneLamanTour.a8Rot ∧ (∀ (e : PlaneLamanTour.Edge 8), ∃ (f : PlaneLamanTour.Edge 8), PlaneLamanTour.rotCross PlaneLamanTour.a8Rot e f) ∧ ∃ (w : PlaneLamanTour.Edge 8 → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.a8Rot) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w",
+      "statement_sha256": "b45ced4152bef41c94a31aecc0efade7387899099c5bce7a9f57c95902e58c83"
+    },
+    {
+      "name": "PlaneLamanTour.convex_sharpness_2n_minus_3",
+      "statement": "∀ {n : ℕ} (hn : 3 ≤ n), ∃ (R : PlaneLamanTour.RotSys n) (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.IsValidRotSys R ∧ PlaneLamanTour.IsKynclRealizable R ∧ PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact hn w ∧ ∀ (H : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R) H → H.card ≤ 2 * n - 3",
+      "statement_sha256": "1da44e81c79d4d28a35787d73637fb22feb822873a549ab74f014dd0f1b04d37"
+    },
+    {
+      "name": "PlaneLamanTour.d6_no_strict_uncrossing",
+      "statement": "PlaneLamanTour.IsValidRotSys PlaneLamanTour.d6Rot ∧ PlaneLamanTour.IsKynclRealizable PlaneLamanTour.d6Rot ∧ ¬∃ (w : PlaneLamanTour.Edge 6 → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross PlaneLamanTour.d6Rot) w",
+      "statement_sha256": "f458cc12720b94dae605c15766e96a60adeaf724ed9549b9e5f7f94cc2ed239c"
+    },
+    {
+      "name": "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact",
+      "statement": "∀ {m₁ m₂ : ℕ} (hm₁ : 2 ≤ m₁) (hm₂ : 2 ≤ m₂) {R₁ : PlaneLamanTour.RotSys (m₁ + 1)} {p : Fin (m₁ + 1)} {R₂ : PlaneLamanTour.RotSys (m₂ + 1)} {q : Fin (m₂ + 1)}, PlaneLamanTour.IsValidRotSys R₁ → PlaneLamanTour.IsValidRotSys R₂ → PlaneLamanTour.IsKynclRealizable R₁ → PlaneLamanTour.IsKynclRealizable R₂ → ∀ {w₁ : PlaneLamanTour.Edge (m₁ + 1) → ℝ} {w₂ : PlaneLamanTour.Edge (m₂ + 1) → ℝ}, PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₁) w₁ → PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R₂) w₂ → PlaneLamanTour.IsSubtourExact ⋯ w₁ → PlaneLamanTour.IsSubtourExact ⋯ w₂ → PlaneLamanTour.IsValidRotSys (PlaneLamanTour.joinRot R₁ p R₂ q) ∧ PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.joinRot R₁ p R₂ q) ∧ ∃ (w : PlaneLamanTour.Edge (m₁ + m₂) → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.joinRot R₁ p R₂ q)) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w",
+      "statement_sha256": "9fe77fd7d8b400249889cd7ffb4b1ef98cbf8ab6b6ad971cb2b1cb32343787eb"
+    },
+    {
+      "name": "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour",
+      "statement": "∀ {n : ℕ} (hn : 32 ≤ n), ∃ (R : PlaneLamanTour.RotSys n) (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.IsValidRotSys R ∧ PlaneLamanTour.IsKynclRealizable R ∧ PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact ⋯ w ∧ (∀ (e : PlaneLamanTour.Edge n), ∃ (f : PlaneLamanTour.Edge n), PlaneLamanTour.rotCross R e f) ∧ ∀ (v : Fin n) (C : Finset (PlaneLamanTour.Edge n)), PlaneLamanTour.IsTour ⋯ C → ¬PlaneLamanTour.IsPlane (PlaneLamanTour.rotCross R) (PlaneLamanTour.starEdges v ∪ C)",
+      "statement_sha256": "990ad85aa77290540cbe29df3f0b4e6f73db18bf826edb5f939cdfc3fbfa72cb"
+    },
+    {
+      "name": "PlaneLamanTour.rotCross_isSimpleCrossingRel",
+      "statement": "∀ {n : ℕ} (R : PlaneLamanTour.RotSys n), PlaneLamanTour.IsSimpleCrossingRel (PlaneLamanTour.rotCross R)",
+      "statement_sha256": "7ff9718a53e1ed3e4095a750a668ef17281893f0839c68a2be23b46049070d1a"
+    },
+    {
+      "name": "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing",
+      "statement": "∀ {n : ℕ} (hn3 : 3 ≤ n), n ≤ 5 → ∀ {R : PlaneLamanTour.RotSys n}, PlaneLamanTour.IsValidRotSys R → PlaneLamanTour.IsKynclRealizable R → ∃ (w : PlaneLamanTour.Edge n → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross R) w ∧ PlaneLamanTour.IsSubtourExact hn3 w",
+      "statement_sha256": "7816c930577cbff7cf8251cc55a056d783e5cf472b8a33244502c47fe48be741"
+    },
+    {
+      "name": "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman",
+      "statement": "∀ {n : ℕ} (hn : 3 ≤ n) {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop}, PlaneLamanTour.IsSimpleCrossingRel cross → ∀ {w : PlaneLamanTour.Edge n → ℝ}, PlaneLamanTour.StrictUncrossing cross w → PlaneLamanTour.IsSubtourExact hn w → ∀ {C : Finset (PlaneLamanTour.Edge n)}, PlaneLamanTour.IsMinCostTour hn w C → ∃ (H : Finset (PlaneLamanTour.Edge n)), C ⊆ H ∧ PlaneLamanTour.IsPlane cross H ∧ PlaneLamanTour.IsLamanGraph H",
+      "statement_sha256": "1f637f90dd4140d1f043fb996b3d5a4e64bb300662c625b61f86e9a0a88c4836"
+    },
+    {
+      "name": "PlaneLamanTour.tightPath_laman_completion",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → ∀ {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop}, PlaneLamanTour.IsSimpleCrossingRel cross → ∀ {w : PlaneLamanTour.Edge n → ℝ}, PlaneLamanTour.StrictUncrossing cross w → ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree) (leaf : Fin n ↪ W), (∀ (i : Fin n), G.degree (leaf i) = 1) → (∀ v ∉ Set.range ⇑leaf, G.degree v = 3) → ∀ (len : ↥G.edgeFinset → ℝ), (∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), leaf i ∉ ↑te) → 0 ≤ len te) → (∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) → ∀ (F : Finset (PlaneLamanTour.Edge n)), (∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) → (LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf ↑e) → ∃ (H : Finset (PlaneLamanTour.Edge n)), F ⊆ H ∧ PlaneLamanTour.IsPlane cross H ∧ PlaneLamanTour.IsLamanGraph H",
+      "statement_sha256": "40452feabde6b850513c1b646f127869106058557315482e67bd8ed0cfe9c5da",
+      "statement_typed": "∀ {n : ℕ}, 3 ≤ n → ∀ {cross : PlaneLamanTour.Edge n → PlaneLamanTour.Edge n → Prop}, PlaneLamanTour.IsSimpleCrossingRel cross → ∀ {w : PlaneLamanTour.Edge n → ℝ}, PlaneLamanTour.StrictUncrossing cross w → ∀ {W : Type} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (hTree : G.IsTree) (leaf : Fin n ↪ W), (∀ (i : Fin n), G.degree ((leaf : Fin n → W) i) = 1) → (∀ v ∉ Set.range (⇑leaf : Fin n → W), G.degree v = 3) → ∀ (len : ↥G.edgeFinset → ℝ), (∀ (te : ↥G.edgeFinset), (∀ (i : Fin n), (leaf : Fin n → W) i ∉ (↑te : Sym2 W)) → 0 ≤ len te) → (∀ (e : PlaneLamanTour.Edge n), PlaneLamanTour.treePathDist hTree leaf len e ≤ w e) → ∀ (F : Finset (PlaneLamanTour.Edge n)), (∀ e ∈ F, PlaneLamanTour.treePathDist hTree leaf len e = w e) → (LinearIndependent ℝ fun (e : ↥F) => PlaneLamanTour.treePathVec hTree leaf (↑e : PlaneLamanTour.Edge n)) → ∃ (H : Finset (PlaneLamanTour.Edge n)), F ⊆ H ∧ PlaneLamanTour.IsPlane cross H ∧ PlaneLamanTour.IsLamanGraph H"
+    },
+    {
+      "name": "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing",
+      "statement": "∀ {m : ℕ} (hm : 3 ≤ m), PlaneLamanTour.IsValidRotSys (PlaneLamanTour.twistedRot m) ∧ PlaneLamanTour.IsKynclRealizable (PlaneLamanTour.twistedRot m) ∧ ∃ (w : PlaneLamanTour.Edge m → ℝ), PlaneLamanTour.StrictUncrossing (PlaneLamanTour.rotCross (PlaneLamanTour.twistedRot m)) w ∧ PlaneLamanTour.IsSubtourExact hm w",
+      "statement_sha256": "5d4ac51519a0bddae10cf80e29c03a27cf1710d3b2a1ea332056e9cc6205d607"
+    }
+  ]
+}

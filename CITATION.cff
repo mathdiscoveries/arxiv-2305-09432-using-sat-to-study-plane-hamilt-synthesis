@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness (Lean 4 Formalization)"
+message: "If you use this formalization, please cite it as below."
+type: software
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: "Apache-2.0"
+url: "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis"
