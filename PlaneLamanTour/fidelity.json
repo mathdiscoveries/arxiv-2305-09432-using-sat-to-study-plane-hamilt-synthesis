@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "PlaneLamanTour",
   "discipline": "pure-math",
-  "sources_sha256": "4fadbb174ac88b37dcf3b7be037794755736020ea8961d9a81b7d8c9872333b8",
+  "sources_sha256": "c3aeafd03258a6e89811eba9c2e8297a7f949d410e33eb873a4c73c9d3a79ca4",
   "scope": {
     "axiom_reports": 191,
     "specification_definitions": 41,
@@ -85,13 +85,13 @@
     {
       "claim_id": "rotCross_isSimpleCrossingRel",
       "is_main": false,
-      "informal_statement": "Two edges meet at most once, at a shared endpoint\nor a proper interior crossing",
+      "informal_statement": "For every rotation system R of K_n, the induced 4-vertex crossing relation rotCross R is a simple crossing relation (symmetric and holding only between endpoint-disjoint edges).",
       "lean_theorem": "PlaneLamanTour.rotCross_isSimpleCrossingRel",
       "lean_statement_sha256": "7ff9718a53e1ed3e4095a750a668ef17281893f0839c68a2be23b46049070d1a",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The supporting claim is the pairwise crossing invariant implicit in the drawing definition. Swapping the diagonals preserves the induced crossing and injectivity excludes shared endpoints, even for arbitrary rows. The arc and triple-intersection conventions are external to the relation.",
+      "justification": "The statement is exactly the relational invariant: symmetry and endpoint disjointness of rotCross R, for arbitrary rows. Swapping the diagonals preserves the induced crossing and injectivity excludes shared endpoints. The drawing convention that two edges meet at most once, at a shared endpoint or a proper interior crossing, is an external interpretation of this relation and is not what the Lean statement proves; the arc and triple-intersection conventions are likewise external.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_rotCross_isSimpleCrossingRel"
     },
     {
@@ -168,5 +168,6 @@
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "shipped_source_files": 12
 }

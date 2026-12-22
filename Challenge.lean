@@ -180,8 +180,11 @@ def badRot5B : RotSys 5
   | 3 => [0, 4, 2, 1]
   | 4 => [0, 1, 3, 2]
 
-/-- Kynčl's Theorem 2.3 realizability condition: no 4- or 5-vertex restriction is
-isomorphic (up to simultaneous reflection) to `badRot4`, `badRot5A`, or `badRot5B`. -/
+/-- Realizability condition from the forbidden rotations of Bergold et al., Theorem 2.3
+(arXiv:2305.09432v1), which combines a finite obstruction classification with the
+six-vertex prescribed-crossing criterion of Kynčl, Theorem 1 (arXiv:1608.05867v2):
+no 4- or 5-vertex restriction is isomorphic (up to simultaneous reflection) to `badRot4`,
+`badRot5A`, or `badRot5B`. -/
 def IsKynclRealizable {n : ℕ} (R : RotSys n) : Prop :=
   ¬ SubRotIso R badRot4 ∧ ¬ SubRotIso R badRot5A ∧ ¬ SubRotIso R badRot5B
 
