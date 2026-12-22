@@ -18,12 +18,12 @@ sources:
   - title: "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis"
+    id: "https://doi.org/10.5281/zenodo.25519615"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25519615"
     relationship: formalizes
     author_endorsement: participated
-    note: "Standalone formalization archive (10 compared theorems: 6 core and 4 supporting; unrestricted Conjecture 1 remains open). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Standalone formalization archive (10 compared theorems: 6 core and 4 supporting; unrestricted Conjecture 1 remains open). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis."
   - title: "Using SAT to study plane Hamiltonian substructures in simple drawings"
     authors:
       - "Helena Bergold"

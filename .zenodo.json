@@ -11,6 +11,11 @@
   "license": "apache-2.0",
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25519615",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis",
       "relation": "isSupplementTo",
       "scheme": "url"
