@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "PlaneLamanTour",
   "discipline": "pure-math",
-  "sources_sha256": "c3aeafd03258a6e89811eba9c2e8297a7f949d410e33eb873a4c73c9d3a79ca4",
+  "sources_sha256": "30f341730ce19f6106b948e40383fa5d0a88ab3f436c92c4e2d4fa6b61b7ff9e",
   "scope": {
     "axiom_reports": 191,
     "specification_definitions": 41,
@@ -139,22 +139,22 @@
     {
       "declaration": "PlaneLamanTour.convexRot",
       "kind": "modulo_operator",
-      "justification": "Challenge.lean:208. The index i : Fin n forces n > 0. Reduction wraps offsets 1 through n − 1 around the cyclic order."
+      "justification": "Challenge.lean:211. The index i : Fin n forces n > 0. Reduction wraps offsets 1 through n − 1 around the cyclic order."
     },
     {
       "declaration": "PlaneLamanTour.convexRot",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:207. At any row n is positive, so n − 1 counts exactly the other vertices, including zero others at n = 1."
+      "justification": "Challenge.lean:210. At any row n is positive, so n − 1 counts exactly the other vertices, including zero others at n = 1."
     },
     {
       "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:303–309. The explicit hypothesis 3 ≤ n makes natural subtraction agree with integer subtraction."
+      "justification": "Challenge.lean:306–312. The explicit hypothesis 3 ≤ n makes natural subtraction agree with integer subtraction."
     },
     {
       "declaration": "PlaneLamanTour.joinRot",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:254. The right branch has m₁ ≤ v.val < m₁ + m₂. Subtracting m₁ gives the correct index in the second block, starting at zero."
+      "justification": "Challenge.lean:257. The right branch has m₁ ≤ v.val < m₁ + m₂. Subtracting m₁ gives the correct index in the second block, starting at zero."
     },
     {
       "declaration": "PlaneLamanTour.nextFin",

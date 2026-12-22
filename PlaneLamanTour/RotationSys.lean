@@ -3594,12 +3594,14 @@ theorem joinRot_isKynclRealizable {m₁ m₂ : ℕ}
         ⟨Function.Embedding.refl _, rev, by cases rev <;> simpa [restrictRot_reverse, restrictRot_comp] using hrot_sw⟩
 
 set_option maxHeartbeats 600000 in
-/-- Exact crossing characterization of `joinRot R₁ p R₂ q` across all 5 endpoint patterns:
+/-- Exact crossing characterization of `joinRot R₁ p R₂ q` across all 6 endpoint patterns:
 (1) left-left vs left-left inherited from `R₁`,
 (2) right-right vs right-right inherited from `R₂`,
 (3) left-left vs cross-edge inherited from `R₁` spoke to `p`,
 (4) right-right vs cross-edge inherited from `R₂` spoke to `q`,
-(5) cross-edge `(u₀, w₀)` vs cross-edge `(u₁, w₁)` iff `(rowRank u₀ < rowRank u₁) ↔ (rowRank w₀ < rowRank w₁)`! -/
+(5) cross-edge `(u₀, w₀)` vs cross-edge `(u₁, w₁)` iff `u₀ ≠ u₁`, `w₀ ≠ w₁`, and
+`(rowRank R₁ p u₀ < rowRank R₁ p u₁) ↔ (rowRank R₂ q w₀ < rowRank R₂ q w₁)`,
+(6) a left-left edge never crosses a right-right edge. -/
 theorem joinRot_rotCross_cases {m₁ m₂ : ℕ}
     {R₁ : RotSys (m₁ + 1)} {p : Fin (m₁ + 1)}
     {R₂ : RotSys (m₂ + 1)} {q : Fin (m₂ + 1)}

@@ -28,7 +28,7 @@ Unrestricted Conjecture 1 remains open. This archive formalizes the full results
 
 ## Modeling Boundary
 
-Sections 1–2 (`tightPath_laman_completion` and `subtourExact_minTour_extends_to_plane_laman`) hold for any abstract simple crossing relation (`IsSimpleCrossingRel`), strictly generalizing topological simple drawings; trees are modeled directly over Mathlib `SimpleGraph.IsTree`. Sections 3–5 represent simple drawings combinatorially by rotation systems avoiding the forbidden 4- and 5-vertex rotations of [Bergold et al., Theorem 2.3](https://arxiv.org/abs/2305.09432v1), which combines a finite obstruction classification with the six-vertex criterion for prescribed crossings in [Kynčl, Theorem 1](https://arxiv.org/abs/1608.05867v2) ([Kynčl 2020](https://doi.org/10.1007/s00454-020-00204-0)). See [`PlaneLamanTour/BARRIERS.md`](PlaneLamanTour/BARRIERS.md) for details.
+Sections 1–2 (`tightPath_laman_completion` and `subtourExact_minTour_extends_to_plane_laman`) hold for any abstract simple crossing relation (`IsSimpleCrossingRel`), strictly generalizing topological simple drawings; trees are modeled directly over Mathlib `SimpleGraph.IsTree`. The rotation-system results of Sections 2–5 (`convex_sharpness_2n_minus_3` onward) represent simple drawings combinatorially by rotation systems avoiding the forbidden 4- and 5-vertex rotations of [Bergold et al., Theorem 2.3](https://arxiv.org/abs/2305.09432v1), which combines a finite obstruction classification with the six-vertex criterion for prescribed crossings in [Kynčl, Theorem 1](https://arxiv.org/abs/1608.05867v2) ([Kynčl 2020](https://doi.org/10.1007/s00454-020-00204-0)). See [`PlaneLamanTour/BARRIERS.md`](PlaneLamanTour/BARRIERS.md) for details.
 
 ## Building & Checking
 

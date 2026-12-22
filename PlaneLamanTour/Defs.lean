@@ -157,14 +157,14 @@ def SubRotIso {n k : ℕ} (R : RotSys n) (S : RotSys k) : Prop :=
   ∃ (f : Fin k ↪ Fin n) (rev : Bool),
     RotEquiv (restrictRot (if rev then reverseRot R else R) f) S
 
-/-- Kynčl's forbidden 4-vertex rotation system (Bergold et al., Fig. 2). -/
+/-- Forbidden 4-vertex rotation system of Bergold et al., Theorem 2.3 (Fig. 2). -/
 def badRot4 : RotSys 4
   | 0 => [1, 2, 3]
   | 1 => [0, 2, 3]
   | 2 => [0, 3, 1]
   | 3 => [0, 1, 2]
 
-/-- Kynčl's first forbidden 5-vertex rotation system (Bergold et al., Fig. 3). -/
+/-- First forbidden 5-vertex rotation system of Bergold et al., Theorem 2.3 (Fig. 3). -/
 def badRot5A : RotSys 5
   | 0 => [1, 2, 3, 4]
   | 1 => [0, 2, 3, 4]
@@ -172,7 +172,7 @@ def badRot5A : RotSys 5
   | 3 => [0, 4, 2, 1]
   | 4 => [0, 3, 1, 2]
 
-/-- Kynčl's second forbidden 5-vertex rotation system (Bergold et al., Fig. 3). -/
+/-- Second forbidden 5-vertex rotation system of Bergold et al., Theorem 2.3 (Fig. 3). -/
 def badRot5B : RotSys 5
   | 0 => [1, 2, 3, 4]
   | 1 => [0, 2, 4, 3]

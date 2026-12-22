@@ -22,7 +22,7 @@ modules, zero `native_decide`, and only the three standard Lean axioms
   `join_preserves_realizable_strict_uncrossing_and_subtour_exact`,
   `twistedRot_realizable_and_exact_strict_uncrossing`):**
   Simple drawings of `K_n` are represented combinatorially by valid rotation systems
-  `IsValidRotSys R` satisfying Kynčl's local realizability criterion
+  `IsValidRotSys R` satisfying the forbidden-rotation criterion
   `IsKynclRealizable R` (no 4-vertex restriction isomorphic up to simultaneous reflection
   to `badRot4`, and no 5-vertex restriction isomorphic up to simultaneous reflection to
   `badRot5A` or `badRot5B`), with crossings defined by `rotCross R`.
