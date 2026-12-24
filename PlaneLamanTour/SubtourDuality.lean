@@ -842,7 +842,7 @@ lemma card_tour_inter_cutEdges_ge_two {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm 
       (tourStepEdge_mem_cutEdges_iff hn σ S i_ex).mpr (by simp [he_in', he_out])⟩
   exact Finset.one_lt_card.mpr ⟨_, h1, _, h2, fun h => hne_idx (tourStepEdge_injective hn σ h)⟩
 
-/-- The indicator vector of any tour is feasible in the subtour relaxation. -/
+/-- For `n ≥ 3`, the indicator vector of any tour is feasible in the subtour relaxation. -/
 lemma tourInd_isSubtourFeasible {n : ℕ} (hn : 3 ≤ n) {C : Finset (Edge n)} (hC : IsTour hn C) :
     IsSubtourFeasible (fun e => if e ∈ C then (1 : ℝ) else 0) := by
   rcases hC with ⟨σ, rfl⟩
@@ -861,8 +861,9 @@ lemma tourInd_isSubtourFeasible {n : ℕ} (hn : 3 ≤ n) {C : Finset (Edge n)} (
 
 /-! ### Laminar Optimal Subtour Dual via Strong Duality + Uncrossing -/
 
-/-- Exact subtour relaxation yields a laminar optimal dual tree `(𝒯, len)` with nonnegative
-internal lengths, `laminarDist 𝒯 len ≤ w`, and `2 * ∑ s ∈ allSplits 𝒯, len s = ∑ e ∈ C₀, w e`. -/
+/-- For `n ≥ 3`, exact subtour relaxation yields a laminar optimal dual tree `(𝒯, len)` with
+nonnegative internal lengths, `laminarDist 𝒯 len ≤ w`, and
+`2 * ∑ s ∈ allSplits 𝒯, len s = ∑ e ∈ C, w e` for every minimum-cost tour `C`. -/
 theorem subtourExact_exists_laminar_dual {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {w : Edge n → ℝ} (hexact : IsSubtourExact hn w) :
     ∃ (𝒯 : Finset (Finset (Fin n))) (_h𝒯 : IsLaminar 𝒯)
@@ -1581,7 +1582,7 @@ theorem subtourExact_exists_laminar_dual {n : ℕ} [NeZero n] (hn : 3 ≤ n)
 
 /-! ### Tour Intervals, Binary Resolution, and Linear Independence of Tour Path Rows -/
 
-/-- A nonempty subset `S ⊆ nonroot` that crosses a tour `σ` (with `σ 0 = 0`) in exactly 2 edges
+/-- For `n ≥ 3`, a nonempty subset `S ⊆ nonroot` that crosses a tour `σ` (with `σ 0 = 0`) in exactly 2 edges
 is a contiguous interval `σ '' [a, b]` (`1 ≤ a ≤ b < n`). -/
 lemma tour_cut_two_is_interval {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ0 : σ 0 = 0)
@@ -1686,7 +1687,8 @@ lemma tour_cut_two_is_interval {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     have hle := Finset.card_le_card hsub
     omega
 
-/-- Any laminar family `𝒯` of contiguous tour intervals extends to a maximal (trivalent,
+/-- For `n ≥ 3` and a tour `σ` with `σ 0 = 0`, any laminar family `𝒯` of contiguous tour
+intervals `σ '' [a, b]` (`1 ≤ a ≤ b < n`) extends to a maximal (trivalent,
 `|𝒯'| = n - 3`) laminar family `𝒯' ⊇ 𝒯` of contiguous tour intervals. -/
 lemma extend_laminar_intervals_to_trivalent {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ0 : σ 0 = 0)
@@ -1890,8 +1892,9 @@ lemma extend_laminar_intervals_to_trivalent {n : ℕ} [NeZero n] (hn : 3 ≤ n)
         exact ⟨𝒯', Finset.Subset.trans (Finset.subset_insert _ _) hsub', hlam', hcard', hI'⟩
   exact haux ((n - 3) - 𝒯.card) 𝒯 h𝒯 hInt (le_refl _)
 
-/-- In a maximal (trivalent) laminar interval tree on `Fin n` (`n ≥ 3`), the path incidence
-vectors of the tour `C` are linearly independent over `ℝ`. -/
+/-- In a maximal (trivalent, `|𝒯| = n - 3`) laminar tree on `Fin n` (`n ≥ 3`) whose splits are
+intervals `σ '' [a, b]` (`1 ≤ a ≤ b < n`) of a tour `σ` with `σ 0 = 0`, the path incidence
+vectors of the edges of `σ` are linearly independent over `ℝ`. -/
 lemma tour_path_rows_linearIndependent {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {σ : Equiv.Perm (Fin n)} (hσ0 : σ 0 = 0)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) (h𝒯_triv : 𝒯.card = n - 3)

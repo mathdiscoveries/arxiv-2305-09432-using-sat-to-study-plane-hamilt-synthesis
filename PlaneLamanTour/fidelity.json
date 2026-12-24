@@ -1,89 +1,84 @@
 {
   "schema_version": 2,
-  "target": "PlaneLamanTour",
   "discipline": "pure-math",
-  "sources_sha256": "30f341730ce19f6106b948e40383fa5d0a88ab3f436c92c4e2d4fa6b61b7ff9e",
+  "sources_sha256": "0200fe734882e01a7c3c69d4f00c68218c6cd5891f041d0c1f0882e3e2fa8e08",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 191,
-    "specification_definitions": 41,
+    "specification_definitions": 52,
     "compared_theorems": 10,
     "supporting": 181,
-    "note": "Verify.lean queries 10 compared theorems and 181 other declarations. The ten comprise six core and four supporting claims. The receipt compares 41 specification definitions. The packet exposes 37 definitions. Helpers such as the private order_ge_32_aux are used through queried results without a standalone #print axioms query."
+    "note": "Verify.lean queries 191 named results including the 10 comparisons and 181 other results. The private helper order_ge_32_aux has no separate query. The receipt counts 52 definition comparisons and the packet exposes 37 definitions. The ten numbered results comprise six main and four supporting claims. Drawings use the disclosed finite crossing or rotation model. The topological correspondence and unrestricted conjecture are excluded."
   },
   "claims": [
     {
-      "claim_id": "tightPath_laman_completion",
+      "id": "C1",
       "is_main": true,
-      "informal_statement": "More generally, take any strict uncrossing costs, without assuming\nexactness. Let a tree have leaf set \\(V\\), all nonleaves of degree three,\nreal lengths on pendant edges and nonnegative lengths on internal edges.\nLet \\(d_{ij}\\) be the sum of lengths on the unique leaf-to-leaf path\nfrom \\(i\\) to \\(j\\), and assume \\(d\\le w\\) coordinatewise.\nFor every \\(F\\subseteq E\\) with \\(d_e=w_e\\) on \\(F\\) whose path\nincidence vectors in \\(\\mathbb R^{E(\\mathrm{tree})}\\) are linearly\nindependent, there is a plane Laman graph containing \\(F\\). Path incidence\nmeans one on the path edges and zero elsewhere.",
+      "informal_statement": "For every \\(F\\subseteq E\\) with \\(d_e=w_e\\) on \\(F\\) whose path incidence vectors in \\(\\mathbb R^{E(\\mathrm{tree})}\\) are linearly independent, there is a plane Laman graph containing \\(F\\).",
       "lean_theorem": "PlaneLamanTour.tightPath_laman_completion",
       "lean_statement_sha256": "40452feabde6b850513c1b646f127869106058557315482e67bd8ed0cfe9c5da",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The finite trivalent tree has exactly the labeled leaves. Only internal lengths must be nonnegative. The unique path indicator determines both distance and independence. The upper bounds hold globally, equality and independence only on F. Completion needs no LP hypothesis.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_tightPath_laman_completion"
     },
     {
-      "claim_id": "subtourExact_minTour_extends_to_plane_laman",
+      "id": "C2",
       "is_main": true,
-      "informal_statement": "For every such drawing and every strict uncrossing cost vector with\nexact subtour relaxation, **each minimum-cost tour extends to a plane\nLaman graph**. In particular Conjecture 1 holds for every drawing\nadmitting such costs. The extensions may depend on the tour.",
+      "informal_statement": "For every such drawing and every strict uncrossing cost vector with exact subtour relaxation, **each minimum-cost tour extends to a plane Laman graph**.",
       "lean_theorem": "PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman",
       "lean_statement_sha256": "1f637f90dd4140d1f043fb996b3d5a4e64bb300662c625b61f86e9a0a88c4836",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Any minimum tour, including a tie, is an input. A single plane Laman set contains that tour. Every drawing induces the required symmetric relation on disjoint edges. Tour indicator feasibility at line 846 makes the exactness witness minimum and gives the stated corollary.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_subtourExact_minTour_extends_to_plane_laman"
     },
     {
-      "claim_id": "convex_sharpness_2n_minus_3",
+      "id": "C3",
       "is_main": true,
-      "informal_statement": "For every\n\\(n\\ge3\\) some drawing in this class has no plane set larger than\n\\(2n-3\\).",
+      "informal_statement": "For every \\(n\\ge3\\) some drawing in this class has no plane set larger than \\(2n-3\\).",
       "lean_theorem": "PlaneLamanTour.convex_sharpness_2n_minus_3",
       "lean_statement_sha256": "1da44e81c79d4d28a35787d73637fb22feb822873a549ab74f014dd0f1b04d37",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "For each n ≥ 3 the same valid pattern-avoiding system and strict exact costs work for all plane edge sets. The proof supplies convexRot and ngonCost. The upper bound does not require the set to contain a tour.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_convex_sharpness_2n_minus_3"
     },
     {
-      "claim_id": "d6_no_strict_uncrossing",
+      "id": "C4",
       "is_main": true,
-      "informal_statement": "The explicit 6-vertex rotation system d6Rot is valid and Kyncl-realizable, yet admits no real edge cost vector w satisfying strict uncrossing.",
+      "informal_statement": "A drawing of order six admits no strict uncrossing costs",
       "lean_theorem": "PlaneLamanTour.d6_no_strict_uncrossing",
       "lean_statement_sha256": "f458cc12720b94dae605c15766e96a60adeaf724ed9549b9e5f7f94cc2ed239c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable",
-      "justification": "Validity and pattern avoidance hold for the specified six rows. The six strict comparisons would sum to a strict inequality between equal sums. All real costs are excluded. Minimality uses the small-order theorem too."
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "small_orders_3_4_5_admit_exact_strict_uncrossing",
+      "id": "C5",
       "is_main": true,
-      "informal_statement": "Every drawing of order three through\n  five admits strict uncrossing costs with exact subtour relaxation.",
+      "informal_statement": "Every drawing of order three through five admits strict uncrossing costs with exact subtour relaxation.",
       "lean_theorem": "PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing",
       "lean_statement_sha256": "7816c930577cbff7cf8251cc55a056d783e5cf472b8a33244502c47fe48be741",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "For every valid pattern-avoiding system at orders 3, 4 and 5 there is one cost satisfying both requirements. The source uses the necessity of the cited characterization here.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_small_orders_3_4_5"
     },
     {
-      "claim_id": "order_ge_32_all_crossed_no_plane_star_tour",
+      "id": "C6",
       "is_main": true,
-      "informal_statement": "For every \\(n\\ge32\\) there exists a simple drawing admitting strict\n  uncrossing costs with exact subtour relaxation, in which every edge\n  is crossed and for no vertex is the union of its full incident star\n  with any tour plane.",
+      "informal_statement": "For every \\(n\\ge32\\) there exists a simple drawing admitting strict uncrossing costs with exact subtour relaxation, in which every edge is crossed and for no vertex is the union of its full incident star with any tour plane.",
       "lean_theorem": "PlaneLamanTour.order_ge_32_all_crossed_no_plane_star_tour",
       "lean_statement_sha256": "990ad85aa77290540cbe29df3f0b4e6f73db18bf826edb5f939cdfc3fbfa72cb",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "For each n ≥ 32 a single valid pattern-avoiding system has strict exact costs and a partner for every edge. Nonplanarity quantifies over every vertex and every tour. The construction uses k = n − 14 ≥ 18.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_order_ge_32"
     },
     {
-      "claim_id": "rotCross_isSimpleCrossingRel",
+      "id": "C7",
       "is_main": false,
       "informal_statement": "For every rotation system R of K_n, the induced 4-vertex crossing relation rotCross R is a simple crossing relation (symmetric and holding only between endpoint-disjoint edges).",
       "lean_theorem": "PlaneLamanTour.rotCross_isSimpleCrossingRel",
@@ -91,22 +86,20 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The statement is exactly the relational invariant: symmetry and endpoint disjointness of rotCross R, for arbitrary rows. Swapping the diagonals preserves the induced crossing and injectivity excludes shared endpoints. The drawing convention that two edges meet at most once, at a shared endpoint or a proper interior crossing, is an external interpretation of this relation and is not what the Lean statement proves; the arc and triple-intersection conventions are likewise external.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_rotCross_isSimpleCrossingRel"
     },
     {
-      "claim_id": "a8_exists_all_edges_crossed_exact_strict_uncrossing",
+      "id": "C8",
       "is_main": false,
       "informal_statement": "The explicit 8-vertex rotation system a8Rot is valid and Kyncl-realizable, every one of its 28 edges crosses at least one other edge, and it admits strict uncrossing costs w with an exact subtour elimination LP relaxation.",
       "lean_theorem": "PlaneLamanTour.a8_exists_all_edges_crossed_exact_strict_uncrossing",
       "lean_statement_sha256": "b45ced4152bef41c94a31aecc0efade7387899099c5bce7a9f57c95902e58c83",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable",
-      "justification": "The fixed A8 rows are valid and avoid the forbidden restrictions. Each of the 28 edges has a crossing partner. The wrapper uses a8Cost for simultaneous strictness and exactness."
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "join_preserves_realizable_strict_uncrossing_and_subtour_exact",
+      "id": "C9",
       "is_main": false,
       "informal_statement": "Proves universal preservation of Kyncl realizability, strict uncrossing, and subtour LP exactness under the vertex-deletion join operation `joinRot`",
       "lean_theorem": "PlaneLamanTour.join_preserves_realizable_strict_uncrossing_and_subtour_exact",
@@ -114,11 +107,10 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Both inputs are valid and pattern-avoiding, of orders at least three, each with strict exact costs. Any deletion vertices are allowed. The resulting row system has both row properties and admits one new cost satisfying both cost conditions.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_join_preserves"
     },
     {
-      "claim_id": "twistedRot_realizable_and_exact_strict_uncrossing",
+      "id": "C10",
       "is_main": false,
       "informal_statement": "For every m >= 3, the twisted rotation system twistedRot m is valid and Kyncl-realizable, and admits strict uncrossing costs w with an exact subtour elimination LP relaxation.",
       "lean_theorem": "PlaneLamanTour.twistedRot_realizable_and_exact_strict_uncrossing",
@@ -126,7 +118,6 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Every m ≥ 3 is covered by the specified decreasing-then-increasing rows. The existential cost in the type is instantiated in the proof by twistedCost, the square of the difference of endpoint labels.",
       "nonvacuous_witness": "PlaneLamanTour.Sanity.witness_twistedRot"
     }
   ],
@@ -134,40 +125,37 @@
     {
       "declaration": "PlaneLamanTour.IsLamanGraph",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:89–90. Both applications have n ≥ 3. The induced bound is guarded by k ≥ 2, so 2k − 3 is at least one even at k = 2."
+      "justification": "The two uses of IsLamanGraph assume n ≥ 3. Every induced bound assumes k ≥ 2. Thus 2n and 2k both exceed 3, with bound 1 at k = 2."
     },
     {
       "declaration": "PlaneLamanTour.convexRot",
       "kind": "modulo_operator",
-      "justification": "Challenge.lean:211. The index i : Fin n forces n > 0. Reduction wraps offsets 1 through n − 1 around the cyclic order."
+      "justification": "A row index i : Fin n certifies n > 0. Reducing i + 1 through i + n − 1 modulo n lists each other vertex exactly once."
     },
     {
       "declaration": "PlaneLamanTour.convexRot",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:210. At any row n is positive, so n − 1 counts exactly the other vertices, including zero others at n = 1."
+      "justification": "An existing row gives n ≥ 1, so n − 1 is the ordinary number of other vertices. At n = 0 there are no rows."
     },
     {
       "declaration": "PlaneLamanTour.convex_sharpness_2n_minus_3",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:306–312. The explicit hypothesis 3 ≤ n makes natural subtraction agree with integer subtraction."
+      "justification": "The hypothesis 3 ≤ n ensures 2 * n − 3 is untruncated. The smallest order has bound 3."
     },
     {
       "declaration": "PlaneLamanTour.joinRot",
       "kind": "nat_truncating_sub",
-      "justification": "Challenge.lean:257. The right branch has m₁ ≤ v.val < m₁ + m₂. Subtracting m₁ gives the correct index in the second block, starting at zero."
+      "justification": "The right branch excludes v.val < m₁. Together with v.val < m₁ + m₂ this puts v.val − m₁ in [0,m₂), starting at zero."
     },
     {
       "declaration": "PlaneLamanTour.nextFin",
       "kind": "modulo_operator",
-      "justification": "Challenge.lean:59–60. The positivity proof excludes modulus zero. Returning to zero at the final index closes the permutation tour."
+      "justification": "An explicit proof of 0 < n guards the modulus. The successor sends n − 1 to 0 and tour claims require at least three vertices."
     },
     {
       "declaration": "PlaneLamanTour.treePathVec",
       "kind": "junk_value_api",
-      "justification": "Challenge.lean:118–121 and Defs.lean:121. The argument hidden by the packet ellipsis is hTree.existsUnique_path at the two labeled endpoints. Its chosen path exists and is unique. Membership in its edge list computes genuine path incidence."
+      "justification": "Challenge.lean lines 121–122 apply choose to hTree.existsUnique_path between the two labelled endpoints. Existence supplies a path and uniqueness fixes its edge list, so membership measures actual path incidence."
     }
-  ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "shipped_source_files": 12
+  ]
 }

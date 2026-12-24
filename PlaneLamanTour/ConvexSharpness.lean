@@ -90,7 +90,7 @@ lemma dist2_collinear_split (A B : ℝ × ℝ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : 
     rw [hsq, Real.sqrt_mul (sq_nonneg (1 - t)), Real.sqrt_sq (by linarith)]
   rw [h1, h2]; ring
 
-/-- Closed-form chord length on the unit circle: for `0 ≤ α < β < α + 2π`,
+/-- Closed-form chord length on the unit circle: for `α < β < α + 2π`,
 `dist2 (cos α, sin α) (cos β, sin β) = 2 * sin ((β - α) / 2)`. -/
 lemma dist2_unitCircle (α β : ℝ) (h1 : α < β) (h2 : β - α < 2 * Real.pi) :
     dist2 (Real.cos α, Real.sin α) (Real.cos β, Real.sin β) = 2 * Real.sin ((β - α) / 2) := by
@@ -111,7 +111,8 @@ lemma dist2_unitCircle (α β : ℝ) (h1 : α < β) (h2 : β - α < 2 * Real.pi)
     Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
   linarith
 
-/-- Positive signed area of a counterclockwise triple on the unit circle. -/
+/-- Positive signed area of a counterclockwise triple on the unit circle, at angles
+`α < β < γ < α + 2π`. -/
 lemma det_unitCircle_triple_pos {α β γ : ℝ} (h1 : α < β) (h2 : β < γ) (h3 : γ < α + 2 * Real.pi) :
     0 < (Real.cos β - Real.cos α) * (Real.sin γ - Real.sin α) -
         (Real.sin β - Real.sin α) * (Real.cos γ - Real.cos α) := by
@@ -253,7 +254,7 @@ lemma unitCircle_strict_crossing {φ₁ φ₂ φ₃ φ₄ : ℝ}
       _ = (dist2 A P + dist2 P C) + (dist2 B P + dist2 P D) := by ring
       _ = dist2 A C + dist2 B D := by rw [hAC, hBD]
 
-/-- Regular `n`-gon chord costs satisfy strict uncrossing for `rotCross (convexRot n)`. -/
+/-- For `n ≥ 3`, regular `n`-gon chord costs satisfy strict uncrossing for `rotCross (convexRot n)`. -/
 theorem ngonCost_strictUncrossing {n : ℕ} (hn : 3 ≤ n) :
     StrictUncrossing (rotCross (convexRot n)) (ngonCost n) := by
   intro e₁ e₂ hc
@@ -306,7 +307,8 @@ theorem ngonCost_strictUncrossing {n : ℕ} (hn : 3 ≤ n) :
     rw [h1s, h2s, h3s]
     exact ⟨by linarith, by linarith⟩
 
-/-- Regular `n`-gon chord costs have exact subtour relaxation (attained by the boundary `n`-gon tour). -/
+/-- For `n ≥ 3`, regular `n`-gon chord costs have exact subtour relaxation (the proof uses the
+boundary `n`-gon tour). -/
 theorem ngonCost_isSubtourExact {n : ℕ} (hn : 3 ≤ n) :
     IsSubtourExact hn (ngonCost n) := by
   let hn0 : 0 < n := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hn
@@ -656,10 +658,10 @@ theorem convexCross_plane_card_le :
 /-! ### Core Theorem 3 (Sharpness of `2n - 3` in the Subtour-Exact Strict-Uncrossing Class) -/
 
 /-- **Core Theorem 3 (Convex Sharpness, Section 2):**
-For every `n ≥ 3`, there exists a valid Kynčl-realizable rotation system `R : RotSys n`
-(explicitly `convexRot n`) and edge costs `w : Edge n → ℝ` (explicitly regular `n`-gon chord
-lengths `ngonCost n`) satisfying strict uncrossing and exact subtour relaxation such that every
-plane edge set `H` has cardinality at most `2n - 3`. -/
+For every `n ≥ 3`, there exist a valid Kynčl-realizable rotation system `R : RotSys n` and
+edge costs `w : Edge n → ℝ` satisfying strict uncrossing and exact subtour relaxation such that
+every plane edge set `H` has cardinality at most `2n - 3`. The proof takes `R = convexRot n` and
+the regular `n`-gon chord lengths `w = ngonCost n`. -/
 theorem convex_sharpness_2n_minus_3 {n : ℕ} (hn : 3 ≤ n) :
     ∃ (R : RotSys n) (w : Edge n → ℝ),
       IsValidRotSys R ∧

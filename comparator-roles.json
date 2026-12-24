@@ -2,7 +2,7 @@
   "schema": "comparator-roles/1",
   "comparator": "comparator.json",
   "roles_doc": {
-    "core": "principal theorem directly formalizing the target statement and range/limitation claims in evidence/target.md",
+    "core": "principal theorem directly formalizing the target statement and range/limitation claims in sources/target.md",
     "aux": "supporting structural theorem or building block (rotation-system crossing axioms, all-crossed A8 certificate, join preservation, and twisted drawing family), compared for completeness"
   },
   "roles": {

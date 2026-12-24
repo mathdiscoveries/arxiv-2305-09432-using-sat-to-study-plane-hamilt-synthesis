@@ -183,8 +183,8 @@ lemma mem_treePath_edges_iff_edgeSide_ne (hTree : G.IsTree) (r : W) (te : Sym2 W
         simp [hte, heq_au, hih]
   exact hwalk (treePath hTree x y) (treePath_isPath hTree x y)
 
-/-- Helper: given `G.Adj u v`, there exists a vertex `w` of degree `1` reachable from `v`
-by a simple path not containing `u` (equivalently, with `s(u, v)` on `treePath u w`). -/
+/-- Helper: in a tree `G` whose vertices all have degree `1` or at least `2`, given `G.Adj u v`,
+there exists a vertex `z` of degree `1` whose simple path from `v` does not contain `u`. -/
 lemma exists_deg_one_away_from (hTree : G.IsTree) {u v : W} (huv : G.Adj u v)
     (hdeg_ge : ∀ x : W, G.degree x = 1 ∨ 2 ≤ G.degree x) :
     ∃ z : W, G.degree z = 1 ∧ u ∉ (treePath hTree v z).support := by
@@ -363,7 +363,8 @@ lemma edge_parent_child (hTree : G.IsTree) (r : W) (te : G.edgeFinset) :
         by_contra hnb; exact hflip (propext ⟨fun h => False.elim (ha h), fun h => False.elim (hnb h)⟩)
       exact ⟨a, b, hab, rfl, ha, hb, hchar hab rfl ha hb⟩
 
-/-- Main Bridge Theorem: every trivalent tree on `W` with leaf embedding `leaf : Fin n ↪ W`,
+/-- Main Bridge Theorem: for `n ≥ 3`, every trivalent tree on `W` with leaf embedding
+`leaf : Fin n ↪ W` (leaves of degree `1`, all other vertices of degree `3`),
 real pendant lengths, and nonnegative internal lengths is faithfully represented by a laminar
 split system `𝒯` on `Fin n \ {0}` with an explicit edge bijection `eMap : G.edgeFinset ≃ allSplits 𝒯`
 preserving path incidence vectors, distances, and nonnegativity on internal edges. -/

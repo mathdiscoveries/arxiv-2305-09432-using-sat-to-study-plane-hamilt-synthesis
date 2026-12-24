@@ -35,8 +35,8 @@ lemma edgeCost_self_edge {n : ℕ} (w : Edge n → ℝ) (e : Edge n) :
   apply Subtype.ext
   simp [mkEdge, e.2]
 
-/-- Rotate and optionally reverse a tour permutation on `Fin (m + 1)` so that `0 ↦ p`
-and the two neighbors `u₁, u₂ : Fin m` of `p` satisfy `rowRank R p u₁ < rowRank R p u₂`. -/
+/-- For `m ≥ 2` and a valid rotation system `R`, write any tour `C` on `Fin (m + 1)` as a tour
+permutation, rotated and optionally reversed, so that `0 ↦ p` and the two neighbors `u₁, u₂ : Fin m` of `p` satisfy `rowRank R p u₁ < rowRank R p u₂`. -/
 lemma tour_normalize_at_vertex {m : ℕ} (hm : 2 ≤ m) {R : RotSys (m + 1)} (hV : IsValidRotSys R)
     (p : Fin (m + 1)) {C : Finset (Edge (m + 1))} (hC : IsTour (by omega : 3 ≤ m + 1) C) :
     ∃ (σ : Equiv.Perm (Fin (m + 1))) (u₁ u₂ : Fin m),
@@ -198,13 +198,14 @@ theorem join_preserves_realizable_strict_uncrossing_and_subtour_exact
     (hK₁ : IsKynclRealizable R₁) (hK₂ : IsKynclRealizable R₂)
     {w₁ : Edge (m₁ + 1) → ℝ} {w₂ : Edge (m₂ + 1) → ℝ}
     (hS₁ : StrictUncrossing (rotCross R₁) w₁) (hS₂ : StrictUncrossing (rotCross R₂) w₂)
-    (hE₁ : IsSubtourExact (by omega : 3 ≤ m₁ + 1) w₁)
-    (hE₂ : IsSubtourExact (by omega : 3 ≤ m₂ + 1) w₂) :
+    (hE₁ : IsSubtourExact (Nat.succ_le_succ hm₁) w₁)
+    (hE₂ : IsSubtourExact (Nat.succ_le_succ hm₂) w₂) :
     IsValidRotSys (joinRot R₁ p R₂ q) ∧
     IsKynclRealizable (joinRot R₁ p R₂ q) ∧
     ∃ w : Edge (m₁ + m₂) → ℝ,
       StrictUncrossing (rotCross (joinRot R₁ p R₂ q)) w ∧
-      IsSubtourExact (by omega : 3 ≤ m₁ + m₂) w := by
+      IsSubtourExact
+        (Nat.le_trans (Nat.le_add_right 3 1) (Nat.add_le_add hm₁ hm₂ : 2 + 2 ≤ m₁ + m₂)) w := by
   classical
   refine ⟨joinRot_isValid hV₁ hV₂, joinRot_isKynclRealizable hV₁ hV₂ hK₁ hK₂, ?_⟩
   -- Step 1: Extract laminar optimal duals and normalized optimal tours from hE₁, hE₂!
@@ -1182,9 +1183,10 @@ lemma twistedTourFn_injective (m : ℕ) : Function.Injective (twistedTourFn m) :
     have := congrArg Fin.val hab; simp at this; exact Fin.ext (by omega)
 
 /-- **Section 5 Twisted Drawing Certificate:**
-For every `m ≥ 3`, the twisted rotation system `twistedRot m` is valid and Kynčl-realizable,
-and `twistedCost` satisfies strict uncrossing and exact subtour relaxation (attained by the
-parity-path tour of cost `4m - 6` against the prefix-cut dual `3(j - i) - 2`). -/
+For every `m ≥ 3`, the twisted rotation system `twistedRot m` is valid and Kynčl-realizable
+and admits strict uncrossing edge costs with an exact subtour relaxation. The proof uses
+`twistedCost`, with the parity-path tour of cost `4m - 6` against the prefix-cut dual
+`3(j - i) - 2`. -/
 theorem twistedRot_realizable_and_exact_strict_uncrossing {m : ℕ} (hm : 3 ≤ m) :
     IsValidRotSys (twistedRot m) ∧
     IsKynclRealizable (twistedRot m) ∧
@@ -1966,10 +1968,10 @@ theorem order_ge_32_all_crossed_no_plane_star_tour {n : ℕ} (hn : 32 ≤ n) :
       IsValidRotSys R ∧
       IsKynclRealizable R ∧
       StrictUncrossing (rotCross R) w ∧
-      IsSubtourExact (by omega : 3 ≤ n) w ∧
+      IsSubtourExact (Nat.le_trans (Nat.le_add_right 3 29) hn) w ∧
       (∀ e : Edge n, ∃ f : Edge n, rotCross R e f) ∧
       (∀ (v : Fin n) (C : Finset (Edge n)),
-        IsTour (by omega : 3 ≤ n) C →
+        IsTour (Nat.le_trans (Nat.le_add_right 3 29) hn) C →
         ¬ IsPlane (rotCross R) (starEdges v ∪ C)) := by
   obtain ⟨k, hk, rfl⟩ : ∃ k : ℕ, 18 ≤ k ∧ n = (k + 7) + 7 := ⟨n - 14, by omega, by omega⟩
   exact order_ge_32_aux hk

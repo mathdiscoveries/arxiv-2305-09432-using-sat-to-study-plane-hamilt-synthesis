@@ -179,7 +179,7 @@ lemma laminarDist_mem_laminarSpace {n : ℕ} [NeZero n]
   exact Submodule.sum_mem _ fun s hs =>
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨s, hs, rfl⟩)
 
-/-- Every `d ∈ laminarSpace 𝒯` has a unique representation as `laminarDist 𝒯 len`
+/-- For `n ≥ 3` and a laminar family `𝒯`, every `d ∈ laminarSpace 𝒯` has a unique representation as `laminarDist 𝒯 len`
 (zero outside `allSplits 𝒯`), extracted by dual functionals. -/
 lemma laminarSpace_exists_coords {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) :
@@ -315,9 +315,9 @@ lemma exists_linear_right_inverse {ι κ : Type} [Fintype ι] [Fintype κ] [Deci
 
 /-! ### Core Laminar Tight-Path Laman Completion Theorem -/
 
-/-- Laminar version of Section 1: given any laminar tree `(𝒯₀, len₀)` with nonnegative internal
-lengths dominated by strict uncrossing costs `w`, and a tight set `F` whose path incidence
-vectors are linearly independent, there exists a plane Laman graph `H` containing `F`. -/
+/-- Laminar version of Section 1: for `n ≥ 3` and a simple crossing relation `cross`, given any
+laminar tree `(𝒯₀, len₀)` with nonnegative internal lengths whose distances are at most the
+strict uncrossing costs `w`, and a tight set `F` whose path incidence vectors are linearly independent, there exists a plane Laman graph `H` containing `F`. -/
 theorem laminar_tightPath_laman_completion
     {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {cross : Edge n → Edge n → Prop} (hcross : IsSimpleCrossingRel cross)

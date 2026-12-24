@@ -353,7 +353,7 @@ lemma mem_children_iff_minimal_superset {n : ℕ} [NeZero n]
 
 /-! ### Explicit 4-Term Left Inverse and Linear Independence of Cut Vectors -/
 
-/-- Every split `s ∈ allSplits 𝒯` admits a linear functional extracting its coordinate
+/-- For `n ≥ 3` and a laminar family `𝒯`, every split `s ∈ allSplits 𝒯` admits a linear functional extracting its coordinate
 from any linear combination of `{cutVec t | t ∈ allSplits 𝒯}`. -/
 theorem exists_dual_coord {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯)
@@ -467,7 +467,7 @@ theorem exists_dual_coord {n : ℕ} [NeZero n] (hn : 3 ≤ n)
             exact hM₁max t ht hM₁lt htlts
           · exact hjM₁ (htM₁ hjt)
 
-/-- The cut vectors of `allSplits 𝒯` are linearly independent over `ℝ`. -/
+/-- For `n ≥ 3` and a laminar family `𝒯`, the cut vectors of `allSplits 𝒯` are linearly independent over `ℝ`. -/
 theorem cutVec_linearIndependent {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) :
     LinearIndependent ℝ (fun s : allSplits 𝒯 => cutVec s.1) := by
@@ -548,7 +548,8 @@ lemma children_disjoint_of_ne {n : ℕ} [NeZero n]
   have h2 := (mem_children_iff_minimal_superset h𝒯 hcall hU₂all).mp hc₂
   exact hne (Finset.Subset.antisymm (h1.2 U₂ hU₂all h2.1) (h2.2 U₁ hU₁all h1.1))
 
-/-- Degree-sum identity: `∑_{U ∈ internalNodes 𝒯} |children 𝒯 U| = n - 1 + |𝒯|`. -/
+/-- Degree-sum identity for `n ≥ 3` and a laminar family `𝒯`:
+`∑_{U ∈ internalNodes 𝒯} |children 𝒯 U| = n - 1 + |𝒯|`. -/
 theorem sum_card_children {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) :
     ∑ U ∈ internalNodes 𝒯, (children 𝒯 U).card = n - 1 + 𝒯.card := by
@@ -558,7 +559,7 @@ theorem sum_card_children {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     card_allSplits hn h𝒯]
   omega
 
-/-- Every laminar family of internal splits on `Fin n` has at most `n - 3` splits. -/
+/-- For `n ≥ 3`, every laminar family of internal splits on `Fin n` has at most `n - 3` splits. -/
 theorem laminar_card_le {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) :
     𝒯.card ≤ n - 3 := by
@@ -571,7 +572,7 @@ theorem laminar_card_le {n : ℕ} [NeZero n] (hn : 3 ≤ n)
   rw [Finset.sum_const, smul_eq_mul, card_internalNodes h𝒯, sum_card_children hn h𝒯] at hsum
   omega
 
-/-- If `|𝒯| < n - 3`, some internal node `U` has at least 3 children. -/
+/-- For `n ≥ 3` and a laminar family `𝒯` with `|𝒯| < n - 3`, some internal node `U` has at least 3 children. -/
 theorem exists_node_three_children {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) (hlt : 𝒯.card < n - 3) :
     ∃ U ∈ internalNodes 𝒯, 3 ≤ (children 𝒯 U).card := by
@@ -582,10 +583,10 @@ theorem exists_node_three_children {n : ℕ} [NeZero n] (hn : 3 ≤ n)
   rw [Finset.sum_const, smul_eq_mul, card_internalNodes h𝒯, sum_card_children hn h𝒯] at hle
   omega
 
-/-- Balanced degree-`r` split theorem (`r ≥ 4`): if `|𝒯| < n - 3`, there exist `r ≥ 4`
-branches partitioning `Fin n` whose cuts lie in `laminarSpace 𝒯`, and for every pair
-`i < j` a new internal split `S_{ij} ∉ allSplits 𝒯` preserving laminarity such that
-`∑_{i < j} cutVec S_{ij} = (r - 2) • ∑_i cutVec B_i ∈ laminarSpace 𝒯`. -/
+/-- Balanced degree-`r` split theorem: for `n ≥ 3` and a laminar family `𝒯` with
+`|𝒯| < n - 3`, there exist `r ≥ 4` and, for every pair `i < j` in `Fin r`, an internal split
+`S_{ij} ∉ allSplits 𝒯` whose insertion into `𝒯` stays laminar, such that
+`∑_{i < j} cutVec S_{ij} ∈ laminarSpace 𝒯`. -/
 theorem exists_balanced_splits_of_nonmaximal {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯) (hlt : 𝒯.card < n - 3) :
     ∃ (r : ℕ) (_hr : 4 ≤ r) (pairSplit : Fin r → Fin r → Finset (Fin n)),
@@ -1286,7 +1287,7 @@ lemma laminar_card_le_general {α : Type} [DecidableEq α] {K : Finset α}
     rw [← hcard]
     exact laminar_card_le hK3 h𝒯
 
-/-- Restriction of `laminarSpace 𝒯` to the edges induced by a vertex subset `K` with `|K| ≥ 2`
+/-- For a laminar family `𝒯`, the restriction of `laminarSpace 𝒯` to the edges induced by a vertex subset `K` with `|K| ≥ 2`
 has dimension at most `2 * |K| - 3`. -/
 theorem finrank_restrict_laminarSpace_le {n : ℕ} [NeZero n]
     {𝒯 : Finset (Finset (Fin n))} (h𝒯 : IsLaminar 𝒯)
@@ -1584,7 +1585,8 @@ theorem laminarDist_four_point {n : ℕ} [NeZero n]
       by_cases ha : a ∈ s <;> by_cases hb : b ∈ s <;> by_cases hc : c ∈ s <;> by_cases hd : d ∈ s <;>
         simp_all <;> norm_num
 
-/-- Every set of tight edges of a laminar tree distance dominated by strict uncrossing costs
+/-- For a simple crossing relation with strict uncrossing costs `w` and a laminar tree distance
+with nonnegative internal lengths that is at most `w` on every edge, every set of tight edges
 is plane. -/
 theorem laminar_tight_isPlane {n : ℕ} [NeZero n]
     {cross : Edge n → Edge n → Prop} (hcross : IsSimpleCrossingRel cross)

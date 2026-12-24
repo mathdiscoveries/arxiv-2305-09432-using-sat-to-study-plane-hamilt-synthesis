@@ -338,10 +338,10 @@ theorem order_ge_32_all_crossed_no_plane_star_tour {n : ℕ} (hn : 32 ≤ n) :
       IsValidRotSys R ∧
       IsKynclRealizable R ∧
       StrictUncrossing (rotCross R) w ∧
-      IsSubtourExact (by omega : 3 ≤ n) w ∧
+      IsSubtourExact (Nat.le_trans (Nat.le_add_right 3 29) hn) w ∧
       (∀ e : Edge n, ∃ f : Edge n, rotCross R e f) ∧
       (∀ (v : Fin n) (C : Finset (Edge n)),
-        IsTour (by omega : 3 ≤ n) C →
+        IsTour (Nat.le_trans (Nat.le_add_right 3 29) hn) C →
         ¬ IsPlane (rotCross R) (starEdges v ∪ C)) := by
   sorry
 
@@ -377,13 +377,14 @@ theorem join_preserves_realizable_strict_uncrossing_and_subtour_exact
     (hK₁ : IsKynclRealizable R₁) (hK₂ : IsKynclRealizable R₂)
     {w₁ : Edge (m₁ + 1) → ℝ} {w₂ : Edge (m₂ + 1) → ℝ}
     (hS₁ : StrictUncrossing (rotCross R₁) w₁) (hS₂ : StrictUncrossing (rotCross R₂) w₂)
-    (hE₁ : IsSubtourExact (by omega : 3 ≤ m₁ + 1) w₁)
-    (hE₂ : IsSubtourExact (by omega : 3 ≤ m₂ + 1) w₂) :
+    (hE₁ : IsSubtourExact (Nat.succ_le_succ hm₁) w₁)
+    (hE₂ : IsSubtourExact (Nat.succ_le_succ hm₂) w₂) :
     IsValidRotSys (joinRot R₁ p R₂ q) ∧
     IsKynclRealizable (joinRot R₁ p R₂ q) ∧
     ∃ w : Edge (m₁ + m₂) → ℝ,
       StrictUncrossing (rotCross (joinRot R₁ p R₂ q)) w ∧
-      IsSubtourExact (by omega : 3 ≤ m₁ + m₂) w := by
+      IsSubtourExact
+        (Nat.le_trans (Nat.le_add_right 3 1) (Nat.add_le_add hm₁ hm₂ : 2 + 2 ≤ m₁ + m₂)) w := by
   sorry
 
 /-- **Supporting Theorem 4 (Section 5 Twisted Drawing Certificate):**

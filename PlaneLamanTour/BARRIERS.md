@@ -1,19 +1,23 @@
 # Formalization Scope and Representation Boundary
 
 This standalone Lean 4 package (`PlaneLamanTour`, Lean `v4.35.0` + Mathlib `v4.35.0`)
-verifies 10 compared theorems (6 core and 4 supporting) with zero `sorry` in proof
-modules, zero `native_decide`, and only the three standard Lean axioms
+proves 10 compared theorems (6 core and 4 supporting). The proofs in the library use zero
+`sorry`, zero `native_decide`, and only the three standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Representation Boundary (Published Topological-to-Combinatorial Equivalence)
 
 - **Sections 1–2 (`tightPath_laman_completion` and `subtourExact_minTour_extends_to_plane_laman`):**
-  Proved in full generality for *any* symmetric endpoint-disjoint crossing relation
+  Proved for *any* symmetric endpoint-disjoint crossing relation
   `IsSimpleCrossingRel cross` on `Edge n` (`n ≥ 3`). Because every topological simple
   drawing of `K_n` on the plane or sphere induces a symmetric endpoint-disjoint pair
   crossing relation (`rotCross_isSimpleCrossingRel` verifies this for rotation systems),
-  these two core theorems apply directly to all topological simple drawings without any
-  combinatorial reduction. Moreover, `tightPath_laman_completion` is formulated directly on
+  these two core theorems apply to topological simple drawings without any combinatorial
+  reduction, under their stated hypotheses. Both need real costs `w` with strict uncrossing.
+  The tree theorem also needs a trivalent tree with real pendant and nonnegative internal
+  lengths, path lengths at most `w`, and a tight edge set with linearly independent path
+  vectors. The tour theorem also needs an exact subtour relaxation and a minimum-cost tour.
+  Moreover, `tightPath_laman_completion` is formulated directly on
   Mathlib's `SimpleGraph.IsTree` with explicit degree-1 leaves and degree-3 internal
   vertices.
 - **Sections 2–5 (`convex_sharpness_2n_minus_3`, `d6_no_strict_uncrossing`,

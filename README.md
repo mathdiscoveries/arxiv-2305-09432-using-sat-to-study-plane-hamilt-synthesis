@@ -4,7 +4,7 @@ Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of p
 
 > Every simple drawing of $K_n$ with $n \ge 3$ contains a plane Hamiltonian subdrawing on $2n - 3$ edges.
 
-Unrestricted Conjecture 1 remains open. This archive formalizes the full results of [Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness](https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis) (`10` compared theorems: `6` core and `4` supporting), with `0 sorry` in proof modules, `0 native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+Unrestricted Conjecture 1 remains open. This archive formalizes the full results of [Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness](https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis) (`10` compared theorems: `6` core and `4` supporting), each proved in the library with `0 sorry`, `0 native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 > Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -13,7 +13,7 @@ Unrestricted Conjecture 1 remains open. This archive formalizes the full results
 ### Core Theorems (`6`)
 
 1. `PlaneLamanTour.tightPath_laman_completion` — For any $n \ge 3$, simple crossing relation `cross`, strict uncrossing edge costs `w`, unrooted trivalent tree over Mathlib `SimpleGraph.IsTree` with leaf set `Fin n`, arbitrary real pendant lengths and nonnegative internal lengths whose leaf-to-leaf path distance array satisfies $d \le w$, and edge subset $F$ tight ($d = w$ on $F$) with linearly independent path incidence vectors, there exists a plane Laman graph $H \supseteq F$.
-2. `PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman` — Under any simple crossing relation `cross` and strict uncrossing edge costs `w` whose subtour elimination LP relaxation is exact, every minimum-cost Hamiltonian tour extends to a plane Laman graph (and hence yields a plane Hamiltonian subdrawing on $2n - 3$ edges).
+2. `PlaneLamanTour.subtourExact_minTour_extends_to_plane_laman` — For any $n \ge 3$, simple crossing relation `cross`, and strict uncrossing edge costs `w` whose subtour elimination LP relaxation is exact, every minimum-cost Hamiltonian tour extends to a plane Laman graph (and hence yields a plane Hamiltonian subdrawing on $2n - 3$ edges).
 3. `PlaneLamanTour.convex_sharpness_2n_minus_3` — For every $n \ge 3$, there exist a valid Kynčl-realizable rotation system `R` on `Fin n` and a strict uncrossing cost vector `w` with an exact subtour elimination LP relaxation such that every plane edge set of `rotCross R` has at most $2n - 3$ edges. The compared statement asserts existence only. The proof (`PlaneLamanTour/ConvexSharpness.lean`) constructs the witness as the regular convex $n$-gon rotation system `convexRot n` with chord-length costs `ngonCost n`; Comparator does not check that witness.
 4. `PlaneLamanTour.d6_no_strict_uncrossing` — The explicit 6-vertex rotation system `d6Rot` is valid and Kynčl-realizable, yet admits no strict uncrossing edge cost vector whatsoever.
 5. `PlaneLamanTour.small_orders_3_4_5_admit_exact_strict_uncrossing` — Every valid Kynčl-realizable rotation system on $n \in \{3, 4, 5\}$ vertices admits strict uncrossing costs with an exact subtour elimination LP relaxation (establishing $6$ as the sharp least order of an obstruction).

@@ -73,7 +73,8 @@ lemma d6Rot_isKynclRealizable : IsKynclRealizable d6Rot := by
       decide
     exact h5 (g 0) (g 1) (g 2) (g 3) (g 4) _ _ _ _
 
-/-- Helper to certify a specific crossing `rotCross R (a, b) (c, d)` from sorted 4-tuple + `decide`. -/
+/-- Helper for a valid rotation system `R`: certify a specific crossing under `rotCross R` from a
+sorted 4-tuple `v0 < v1 < v2 < v3` and the value of `quadCross4Fast` on its restriction. -/
 lemma rotCross_of_mkOrd4 {n : ℕ} {R : RotSys n} (hR : IsValidRotSys R)
     (v0 v1 v2 v3 : Fin n) (h01 : v0 < v1) (h12 : v1 < v2) (h23 : v2 < v3)
     (u₁ u₂ : Edge 4)
@@ -218,7 +219,8 @@ def a8StrictQuadOk (a b c d : Fin 8) : Bool :=
 
 /-- **Section 3 `A8` Certificate:**
 `a8Rot` is valid and Kynčl-realizable, every one of its 28 edges is crossed, and `a8Cost`
-satisfies strict uncrossing and exact subtour relaxation (attained by `a8TourPerm` of cost `2`). -/
+satisfies strict uncrossing and exact subtour relaxation (the proof uses the tour `a8TourPerm` of
+cost `2`). -/
 theorem a8_all_edges_crossed_exact_strict_uncrossing :
     IsValidRotSys a8Rot ∧
     IsKynclRealizable a8Rot ∧
@@ -350,7 +352,9 @@ theorem a8_all_edges_crossed_exact_strict_uncrossing :
       exact Finset.sum_le_sum fun e _ => mul_le_mul_of_nonneg_right (hcut_le e) (hx.1 e)
     linarith
 
-/-- Existential statement for `A8` matching the `Challenge.lean` specification. -/
+/-- **Supporting Theorem 2 (Section 3 `A8` Certificate):**
+`a8Rot` is valid and Kynčl-realizable, every one of its 28 edges is crossed, and it admits
+strict uncrossing edge costs with an exact subtour relaxation. -/
 theorem a8_exists_all_edges_crossed_exact_strict_uncrossing :
     IsValidRotSys a8Rot ∧
     IsKynclRealizable a8Rot ∧
@@ -752,7 +756,8 @@ theorem order5_admits_exact_strict_uncrossing
 /-- **Core Theorem 5 (Minimality at Order 6: Orders 3, 4, and 5 Always Admit Exact Strict Uncrossing Costs):**
 Every valid Kynčl-realizable rotation system of order `n ∈ {3, 4, 5}` admits strict uncrossing
 edge costs with an exact subtour relaxation. Together with `d6_no_strict_uncrossing`, six is the
-exact least order of a simple drawing admitting no strict uncrossing costs. -/
+least order at least three of a valid Kynčl-realizable rotation system admitting no strict
+uncrossing costs. -/
 theorem small_orders_3_4_5_admit_exact_strict_uncrossing
     {n : ℕ} (hn3 : 3 ≤ n) (hn5 : n ≤ 5)
     {R : RotSys n} (hV : IsValidRotSys R) (hK : IsKynclRealizable R) :

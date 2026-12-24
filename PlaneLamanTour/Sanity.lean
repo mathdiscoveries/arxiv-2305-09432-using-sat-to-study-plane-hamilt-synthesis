@@ -826,8 +826,8 @@ theorem witness_join_preserves :
       (_hK₁ : IsKynclRealizable R₁) (_hK₂ : IsKynclRealizable R₂)
       (w₁ : Edge (m₁ + 1) → ℝ) (w₂ : Edge (m₂ + 1) → ℝ)
       (_hS₁ : StrictUncrossing (rotCross R₁) w₁) (_hS₂ : StrictUncrossing (rotCross R₂) w₂)
-      (_hE₁ : IsSubtourExact (by omega : 3 ≤ m₁ + 1) w₁)
-      (_hE₂ : IsSubtourExact (by omega : 3 ≤ m₂ + 1) w₂),
+      (_hE₁ : IsSubtourExact (Nat.succ_le_succ hm₁) w₁)
+      (_hE₂ : IsSubtourExact (Nat.succ_le_succ hm₂) w₂),
       True :=
   ⟨2, 2, by decide, by decide, convexRot 3, 0, convexRot 3, 0,
     convexRot_isValid 3, convexRot_isValid 3,

@@ -457,7 +457,7 @@ lemma rotMin_isCyclicShift {k : ℕ} (l : List (Fin k)) : IsCyclicShift l (rotMi
   | nil => exact IsCyclicShift.refl []
   | cons a rest => exact ⟨_, rfl⟩
 
-/-- Every cyclic shift of a valid row has the same `rotMin`. -/
+/-- Every cyclic shift of a row without repeated entries has the same `rotMin`. -/
 lemma rotMin_eq_of_isCyclicShift {k : ℕ} {l₁ l₂ : List (Fin k)}
     (hnd : l₁.Nodup) (hc : IsCyclicShift l₁ l₂) : rotMin l₁ = rotMin l₂ := by
   have hp := hc.perm
@@ -2127,7 +2127,7 @@ lemma restrictRot_joinRot_left {m₁ m₂ k : ℕ} (R₁ : RotSys (m₁ + 1)) (p
       (fun x => ((List.finRange k).find? fun j => p.succAbove (f j) == x).toList) from funext hpiece]
   exact hflat _ _
 
-/-- Restriction of `joinRot R₁ p R₂ q` to `k` left vertices + 1 right vertex `w`
+/-- For valid `R₁` and `R₂`, the restriction of `joinRot R₁ p R₂ q` to `k` left vertices + 1 right vertex `w`
 equals the restriction of `R₁` to those `k` vertices + `p`! -/
 lemma restrictRot_joinRot_left_plus_one {m₁ m₂ k : ℕ}
     {R₁ : RotSys (m₁ + 1)} {p : Fin (m₁ + 1)}
@@ -2424,7 +2424,7 @@ lemma filterMap_triple_order {α β : Type} [DecidableEq α] {l : List α} (hnd 
             simp only [List.idxOf_cons, beq_iff_eq, hdb, hdc, ↓reduceIte] at hbc; omega
           exact ih hds ha' hb' hc' hab' hbc' (fun u hu => hother u (List.mem_cons_of_mem _ hu))
 
-/-- Exact `(2, 2)` restriction of `joinRot`: for `u₀, u₁` ordered in `R₁ p` and `w₀, w₁` ordered
+/-- Exact `(2, 2)` restriction of `joinRot` for valid `R₁` and `R₂`: for `u₀, u₁` ordered in `R₁ p` and `w₀, w₁` ordered
 in `R₂ q`, the induced 4-vertex system is cyclically equivalent to `![[1,2,3], [0,2,3], [3,0,1], [2,0,1]]`! -/
 lemma restrictRot_joinRot_two_two {m₁ m₂ : ℕ}
     {R₁ : RotSys (m₁ + 1)} {p : Fin (m₁ + 1)}
@@ -2710,7 +2710,9 @@ lemma restrictRot_joinRot_two_two {m₁ m₂ : ℕ}
       simp only [beq_self_eq_true, ↓reduceIte]; exact hpRow_filt
     rw [hF2, hFq] at hsh; exact hsh
 
-/-- The 4-case `(3, 2)` template for `joinRot` is never a forbidden 5-vertex rotation system! -/
+/-- Template for the rotation system induced by `joinRot` on three vertices of the first side and
+two of the second, indexed by three orientation bits. `join32Template_not_bad5` shows that it is
+not a forbidden 5-vertex rotation system when the exclusive or of the three bits is `false`. -/
 def join32Template (b0 b1 b2 : Bool) : RotSys 5
   | 0 => if b0 then [3, 4, 2, 1] else [3, 4, 1, 2]
   | 1 => if b1 then [3, 4, 2, 0] else [3, 4, 0, 2]
@@ -2722,8 +2724,10 @@ lemma join32Template_not_bad5 (b0 b1 b2 : Bool) (heven : xor (xor b0 b1) b2 = fa
     isBad5Fast (join32Template b0 b1 b2) = false := by
   revert b0 b1 b2 heven; decide
 
-/-- Helper: restrict a 3-element Nodup cyclic list `[a, b, c]` with `F a = [3, 4]`, `F b = [x]`, `F c = [y]`
-gives a cyclic shift of `[3, 4, x, y]` or `[3, 4, y, x]`, with bit matching the orientation of `[a, b, c]`! -/
+/-- Let `R₁` and `R₂` be valid rotation systems with `R₁` Kynčl-realizable. Take `u₀, u₁, u₂` in
+increasing `rowRank R₁ p` and `w₀, w₁` in increasing `rowRank R₂ q`. Then the restriction of
+`joinRot R₁ p R₂ q` to these five vertices contains neither `badRot5A` nor `badRot5B`, up to
+simultaneous reflection. -/
 lemma restrictRot_joinRot_three_two {m₁ m₂ : ℕ}
     {R₁ : RotSys (m₁ + 1)} {p : Fin (m₁ + 1)}
     {R₂ : RotSys (m₂ + 1)} {q : Fin (m₂ + 1)}
@@ -3132,7 +3136,7 @@ lemma restrictRot_joinRot_three_two {m₁ m₂ : ℕ}
   exact ⟨fun h => hnot_tpl (Or.inl (htrans _ h)), fun h => hnot_tpl (Or.inr (htrans _ h))⟩
 
 /-- **Universal Kynčl Realizability of `joinRot` (Section 4):**
-Joining any two valid Kynčl-realizable rotation systems yields a valid Kynčl-realizable rotation system! -/
+Joining any two valid Kynčl-realizable rotation systems yields a Kynčl-realizable rotation system. -/
 theorem joinRot_isKynclRealizable {m₁ m₂ : ℕ}
     {R₁ : RotSys (m₁ + 1)} {p : Fin (m₁ + 1)}
     {R₂ : RotSys (m₂ + 1)} {q : Fin (m₂ + 1)}
@@ -3594,7 +3598,7 @@ theorem joinRot_isKynclRealizable {m₁ m₂ : ℕ}
         ⟨Function.Embedding.refl _, rev, by cases rev <;> simpa [restrictRot_reverse, restrictRot_comp] using hrot_sw⟩
 
 set_option maxHeartbeats 600000 in
-/-- Exact crossing characterization of `joinRot R₁ p R₂ q` across all 6 endpoint patterns:
+/-- Exact crossing characterization of `joinRot R₁ p R₂ q`, for valid `R₁` and `R₂`, across all 6 endpoint patterns:
 (1) left-left vs left-left inherited from `R₁`,
 (2) right-right vs right-right inherited from `R₂`,
 (3) left-left vs cross-edge inherited from `R₁` spoke to `p`,
