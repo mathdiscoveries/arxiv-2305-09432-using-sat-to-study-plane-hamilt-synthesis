@@ -1,0 +1,247 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "perimeter_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plane_fan",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fan_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "induced_sparsity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exhaustion",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "labeled_coverage",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_symmetry",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_classes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_six",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comparison_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancellation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_eight",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_crossed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attainment",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "join_restrictions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "twisted_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "twisted_5",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "blocktour": "0,2,3,6,1,4,5,7,0",
+    "cancellation": "04+12>01+24 & 01+35>03+15 \\\\ 03+24>02+34 & 02+45>04+25 \\\\ 13+25>12+35 & 15+34>13+45",
+    "costs": "0 & 17 0 15 7 5 13 0 \\\\ 1 & 5 0 0 0 0 15 \\\\ 2 & 1 9 7 3 0 \\\\ 3 & 6 10 0 17 \\\\ 4 & 0 10 11 \\\\ 5 & 12 1 \\\\ 6 & 7",
+    "forbidden": "123 023 031 012 \\\\ 1234 0234 0314 0421 0312 \\\\ 1234 0243 0314 0421 0132",
+    "multiplicities": "5,\\,20,\\,20,\\,20,\\,4",
+    "rotations": "0 & 12345 & 1234567 \\\\ 1 & 05243 & 0657423 \\\\ 2 & 03541 & 0574631 \\\\ 3 & 02541 & 0267145 \\\\ 4 & 05213 & 0763125 \\\\ 5 & 01234 & 0346172 \\\\ 6 & -- & 0153427 \\\\ 7 & -- & 0153624",
+    "small": "01/23 & 0000000100 & 01243 \\\\ 01/23 01/24 03/14 & 0010000210 & 02134 \\\\ 01/23 01/24 03/24 & 1000000010 & 02134 \\\\ 01/23 01/24 01/34 02/34 13/24 & 3100010000 & 03214 \\\\ 01/23 01/24 03/14 03/24 14/23 & 1010001110 & 02134"
+  },
+  "values": {
+    "admissible": {
+      "auxiliary": false,
+      "key": "admissible",
+      "note": "Labeled survivors",
+      "ratio": null,
+      "raw": "414",
+      "tex": "414",
+      "word": "four hundred fourteen"
+    },
+    "assignments": {
+      "auxiliary": false,
+      "key": "assignments",
+      "note": "Normalized five-vertex rotations",
+      "ratio": null,
+      "raw": "1296",
+      "tex": "1296",
+      "word": "one thousand two hundred ninety-six"
+    },
+    "block_crossings": {
+      "auxiliary": false,
+      "key": "block_crossings",
+      "note": "Eight-vertex crossing count",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "block_edges": {
+      "auxiliary": false,
+      "key": "block_edges",
+      "note": "Edges participating in crossings",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "classes": {
+      "auxiliary": false,
+      "key": "classes",
+      "note": "Distinct crossing lists",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "fan_size": {
+      "auxiliary": false,
+      "key": "fan_size",
+      "note": "Rim and fan edges on the heptagon",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "labeled": {
+      "auxiliary": false,
+      "key": "labeled",
+      "note": "All labeled systems",
+      "ratio": null,
+      "raw": "7776",
+      "tex": "7776",
+      "word": "seven thousand seven hundred seventy-six"
+    },
+    "per_row": {
+      "auxiliary": false,
+      "key": "per_row",
+      "note": "Fixed row at zero",
+      "ratio": null,
+      "raw": "69",
+      "tex": "69",
+      "word": "sixty-nine"
+    },
+    "perimeter": {
+      "auxiliary": false,
+      "key": "perimeter",
+      "note": "Optimal heptagon tour cost",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "six_crossings": {
+      "auxiliary": false,
+      "key": "six_crossings",
+      "note": "Crossings of the obstruction",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    }
+  }
+}
