@@ -6,7 +6,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/compute.py` | Reproduce the planar fan and the finite rotation certificates. | Section 7 | 1 s |
 | `paper/figures/make_discovery_architecture.py` | Show why an optimal tour can be retained during Laman completion. | not named in the text | 2 s |
-| `paper/figures/make_hero.py` | A convex heptagon with integer costs and a fan completion. | not named in the text | 1 s |
+| `paper/figures/make_hero.py` | A convex heptagon with integer costs and a fan completion. | not named in the text | 2 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -18,7 +18,7 @@ The paper's list of its claims ties no statement to a program.
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
 They need Python 3 and matplotlib.
 
-These files belong to the edition 2026-12-22-v3 of the paper.
+These files belong to the edition 2026-12-27-v4 of the paper.
 
 ## Checksums
 
