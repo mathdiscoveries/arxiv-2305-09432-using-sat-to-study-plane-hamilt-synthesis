@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: Bergold et al.’s Conjecture 1 holds for strict uncrossing costs with an exact subtour relaxation
-Pod: arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -16,16 +16,16 @@ Written with the external script (the literature-search skill).
 | 2026-12-20T09:09:02Z | hexagon |  |  | simple drawings plane Hamiltonian cycle Rafla 2n-3 Laman subtour | 0 | 0 | records/20261220T090902Z-hexagon-simple-drawings-plane-hamiltonian-cycle.json |
 | 2026-12-20T09:09:04Z | datacite |  |  | simple drawings plane Hamiltonian cycle Rafla | 5 | 5 | records/20261220T090904Z-datacite-simple-drawings-plane-hamiltonian-cycle.json |
 | 2026-12-20T09:09:07Z | oeis |  |  | simple drawings complete graph plane Hamiltonian | 2 | 2 | records/20261220T090907Z-oeis-simple-drawings-complete-graph-plane-ham.json |
-| 2026-12-20T09:09:10Z | scholar | arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis | novelty | Using SAT to study plane Hamiltonian substructures in simple drawings |  | 1 | records/20261220T090910Z-scholar-using-sat-to-study-plane-hamiltonian-sub.json |
-| 2026-12-20T09:09:13Z | core | arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis | novelty | simple drawings plane Hamiltonian cycle Rafla | 6944227 | 10 | records/20261220T090913Z-core-simple-drawings-plane-hamiltonian-cycle.json |
+| 2026-12-20T09:09:10Z | scholar |  | novelty | Using SAT to study plane Hamiltonian substructures in simple drawings |  | 1 | records/20261220T090910Z-scholar-using-sat-to-study-plane-hamiltonian-sub.json |
+| 2026-12-20T09:09:13Z | core |  | novelty | simple drawings plane Hamiltonian cycle Rafla | 6944227 | 10 | records/20261220T090913Z-core-simple-drawings-plane-hamiltonian-cycle.json |
 | 2026-12-20T09:09:25Z | arxiv |  |  | Bergold simple drawings Hamiltonian | 4 | 4 | records/20261220T090925Z-arxiv-bergold-simple-drawings-hamiltonian.json |
 | 2026-12-20T09:09:28Z | arxiv |  |  | plane Hamiltonian simple drawings complete graph | 4 | 4 | records/20261220T090928Z-arxiv-plane-hamiltonian-simple-drawings-comple.json |
 | 2026-12-20T09:09:33Z | arxiv |  |  | subtour relaxation Laman plane Hamiltonian | 0 | 0 | records/20261220T090933Z-arxiv-subtour-relaxation-laman-plane-hamiltoni.json |
-| 2026-12-20T09:09:40Z | scholar | arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis | novelty | "Bergold" "2n-3" "simple drawings" Hamiltonian |  | 7 | records/20261220T090940Z-scholar-bergold-2n-3-simple-drawings-hamiltonian.json |
-| 2026-12-20T09:09:42Z | scholar | arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis | novelty | "subtour" "Laman" "plane" "Hamiltonian" |  | 2 | records/20261220T090942Z-scholar-subtour-laman-plane-hamiltonian.json |
+| 2026-12-20T09:09:40Z | scholar |  | novelty | "Bergold" "2n-3" "simple drawings" Hamiltonian |  | 7 | records/20261220T090940Z-scholar-bergold-2n-3-simple-drawings-hamiltonian.json |
+| 2026-12-20T09:09:42Z | scholar |  | novelty | "subtour" "Laman" "plane" "Hamiltonian" |  | 2 | records/20261220T090942Z-scholar-subtour-laman-plane-hamiltonian.json |
 | 2026-12-20T09:09:44Z | datacite |  |  | plane Hamiltonian Laman subtour uncrossing | 0 | 0 | records/20261220T090944Z-datacite-plane-hamiltonian-laman-subtour-uncrossi.json |
 | 2026-12-20T09:10:31Z | zbmath |  |  | simple drawings plane Hamiltonian 2n-3 | 1 | 1 | records/20261220T091031Z-zbmath-simple-drawings-plane-hamiltonian-2n-3.json |
-| 2026-12-20T09:10:34Z | scholar | arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis | novelty | "subtour" "2n-3" "Hamiltonian" OR "Laman" |  | 10 | records/20261220T091034Z-scholar-subtour-2n-3-hamiltonian-or-laman.json |
+| 2026-12-20T09:10:34Z | scholar |  | novelty | "subtour" "2n-3" "Hamiltonian" OR "Laman" |  | 10 | records/20261220T091034Z-scholar-subtour-2n-3-hamiltonian-or-laman.json |
 | 2026-12-20T09:10:49Z | arxiv |  |  | Twisted Ways to Find Plane Structures in Simple Drawings | 0 | 0 | records/20261220T091049Z-arxiv-twisted-ways-to-find-plane-structures-in.json |
 | 2026-12-20T09:10:51Z | arxiv |  |  | Towards crossing-free Hamiltonian cycles in simple drawings | 0 | 0 | records/20261220T091051Z-arxiv-towards-crossing-free-hamiltonian-cycles.json |
 | 2026-12-20T09:10:57Z | arxiv |  |  | Characterizing and Recognizing Twistedness | 1 | 1 | records/20261220T091057Z-arxiv-characterizing-and-recognizing-twistedne.json |

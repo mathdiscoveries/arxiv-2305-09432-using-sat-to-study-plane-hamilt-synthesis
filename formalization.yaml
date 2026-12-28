@@ -168,9 +168,9 @@ sources:
     id: "https://arxiv.org/abs/1612.06797"
     type: paper
     location: "https://arxiv.org/abs/1612.06797"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Sections 3 and 4 introduce the leaf-path matroid and discuss Laman bounds. The paper proves the needed counting argument directly."
+    note: "Sections 3 and 4 introduce the leaf-path matroid and discuss the Laman bounds for bases. tightPath_laman_completion needs such a bound, at most 2k-3 tight pairs among any k leaves. The library proves it by its own rank argument, as finrank_restrict_laminarSpace_le in LaminarTree.lean. No result of this paper is a hypothesis in Lean."
 
   - title: "Different Types of Isomorphisms of Drawings of Complete Multipartite Graphs"
     authors:
