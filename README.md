@@ -1,10 +1,10 @@
-# PlaneLamanTour
+# Extending optimal tours to plane Laman graphs
 
 Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of partial progress on Bergold, Felsner, Reddy, and Scheucher's Conjecture 1 ([arXiv:2305.09432v1](https://arxiv.org/abs/2305.09432), p. 3):
 
 > Every simple drawing of $K_n$ with $n \ge 3$ contains a plane Hamiltonian subdrawing on $2n - 3$ edges.
 
-Unrestricted Conjecture 1 remains open. This archive formalizes the full results of [Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness](https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis) (`10` compared theorems: `6` core and `4` supporting), each proved in the library with `0 sorry`, `0 native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+Unrestricted Conjecture 1 remains open. This archive formalizes the full results of [Extending optimal tours to plane Laman graphs](https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis) (`10` compared theorems: `6` core and `4` supporting), each proved in the library with `0 sorry`, `0 native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 > Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

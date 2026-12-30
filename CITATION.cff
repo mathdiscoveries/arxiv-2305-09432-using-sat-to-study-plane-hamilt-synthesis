@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness (Lean 4 Formalization)"
+title: "Extending optimal tours to plane Laman graphs"
 message: "If you use this formalization, please cite it as below."
 type: software
 authors:

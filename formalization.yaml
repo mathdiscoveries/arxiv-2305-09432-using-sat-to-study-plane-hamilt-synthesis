@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness"
+  name: "Extending optimal tours to plane Laman graphs"
   description: "We study a conjecture of Bergold and coauthors on plane Hamiltonian subdrawings of complete graphs. Consider a simple drawing on \\(n\\) vertices with \\(n>= 3\\), or any symmetric crossing relation between disjoint edges. Suppose each crossing pair costs strictly more than either reconnection and the subtour relaxation attains the minimum tour cost. Then every minimum tour extends to a plane Laman graph with \\(2n-3\\) edges. This bound is sharp at each order. More generally, retain the strict inequalities and label the leaves of a trivalent tree by the vertices. Allow real pendant lengths and nonnegative internal lengths, with every path length bounded above by its pair cost. Tight pairs with independent path vectors extend to a plane Laman graph. Every simple drawing on three to five vertices admits costs satisfying both conditions. A six-vertex example precludes strict uncrossing. For every \\(n>= 32\\) we construct simple drawings satisfying both conditions where every edge is crossed and no tour is compatible with any full vertex star. Companion page and archive: https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-synthesis"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C10", "52C10", "05C45", "90C05", "90C27"]
 
 sources:
-  - title: "Extending minimum tours to plane Laman graphs under strict uncrossing and subtour exactness"
+  - title: "Extending optimal tours to plane Laman graphs"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25519615"
